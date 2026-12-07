@@ -1,0 +1,905 @@
+{
+ "sumber": "Kepmendagri No 300.2.2-2138 Tahun 2025, disalin dari github.com/cahyadsn/wilayah",
+ "label_data": "AKTUAL",
+ "provinsi": {
+  "kode": "35",
+  "nama": "JAWA TIMUR"
+ },
+ "kota": {
+  "kode": "35.78",
+  "nama": "KOTA SURABAYA"
+ },
+ "kecamatan": [
+  {
+   "kode": "35.78.01",
+   "nama": "Karang Pilang"
+  },
+  {
+   "kode": "35.78.02",
+   "nama": "Wonocolo"
+  },
+  {
+   "kode": "35.78.03",
+   "nama": "Rungkut"
+  },
+  {
+   "kode": "35.78.04",
+   "nama": "Wonokromo"
+  },
+  {
+   "kode": "35.78.05",
+   "nama": "Tegalsari"
+  },
+  {
+   "kode": "35.78.06",
+   "nama": "Sawahan"
+  },
+  {
+   "kode": "35.78.07",
+   "nama": "Genteng"
+  },
+  {
+   "kode": "35.78.08",
+   "nama": "Gubeng"
+  },
+  {
+   "kode": "35.78.09",
+   "nama": "Sukolilo"
+  },
+  {
+   "kode": "35.78.10",
+   "nama": "Tambaksari"
+  },
+  {
+   "kode": "35.78.11",
+   "nama": "Simokerto"
+  },
+  {
+   "kode": "35.78.12",
+   "nama": "Pabean Cantian"
+  },
+  {
+   "kode": "35.78.13",
+   "nama": "Bubutan"
+  },
+  {
+   "kode": "35.78.14",
+   "nama": "Tandes"
+  },
+  {
+   "kode": "35.78.15",
+   "nama": "Krembangan"
+  },
+  {
+   "kode": "35.78.16",
+   "nama": "Semampir"
+  },
+  {
+   "kode": "35.78.17",
+   "nama": "Kenjeran"
+  },
+  {
+   "kode": "35.78.18",
+   "nama": "Lakarsantri"
+  },
+  {
+   "kode": "35.78.19",
+   "nama": "Benowo"
+  },
+  {
+   "kode": "35.78.20",
+   "nama": "Wiyung"
+  },
+  {
+   "kode": "35.78.21",
+   "nama": "Dukuh Pakis"
+  },
+  {
+   "kode": "35.78.22",
+   "nama": "Gayungan"
+  },
+  {
+   "kode": "35.78.23",
+   "nama": "Jambangan"
+  },
+  {
+   "kode": "35.78.24",
+   "nama": "Tenggilis Mejoyo"
+  },
+  {
+   "kode": "35.78.25",
+   "nama": "Gunung Anyar"
+  },
+  {
+   "kode": "35.78.26",
+   "nama": "Mulyorejo"
+  },
+  {
+   "kode": "35.78.27",
+   "nama": "Sukomanunggal"
+  },
+  {
+   "kode": "35.78.28",
+   "nama": "Asem Rowo"
+  },
+  {
+   "kode": "35.78.29",
+   "nama": "Bulak"
+  },
+  {
+   "kode": "35.78.30",
+   "nama": "Pakal"
+  },
+  {
+   "kode": "35.78.31",
+   "nama": "Sambikerep"
+  }
+ ],
+ "kelurahan": [
+  {
+   "kode": "35.78.01.1001",
+   "nama": "Karang Pilang",
+   "kecamatan_kode": "35.78.01"
+  },
+  {
+   "kode": "35.78.01.1002",
+   "nama": "Kebraon",
+   "kecamatan_kode": "35.78.01"
+  },
+  {
+   "kode": "35.78.01.1003",
+   "nama": "Kedurus",
+   "kecamatan_kode": "35.78.01"
+  },
+  {
+   "kode": "35.78.01.1004",
+   "nama": "Waru Gunung",
+   "kecamatan_kode": "35.78.01"
+  },
+  {
+   "kode": "35.78.02.1001",
+   "nama": "Sidosermo",
+   "kecamatan_kode": "35.78.02"
+  },
+  {
+   "kode": "35.78.02.1002",
+   "nama": "Bendul Merisi",
+   "kecamatan_kode": "35.78.02"
+  },
+  {
+   "kode": "35.78.02.1003",
+   "nama": "Margorejo",
+   "kecamatan_kode": "35.78.02"
+  },
+  {
+   "kode": "35.78.02.1004",
+   "nama": "Jemur Wonosari",
+   "kecamatan_kode": "35.78.02"
+  },
+  {
+   "kode": "35.78.02.1005",
+   "nama": "Siwalankerto",
+   "kecamatan_kode": "35.78.02"
+  },
+  {
+   "kode": "35.78.03.1001",
+   "nama": "Kalirungkut",
+   "kecamatan_kode": "35.78.03"
+  },
+  {
+   "kode": "35.78.03.1002",
+   "nama": "Rungkut Kidul",
+   "kecamatan_kode": "35.78.03"
+  },
+  {
+   "kode": "35.78.03.1003",
+   "nama": "Kedung Baruk",
+   "kecamatan_kode": "35.78.03"
+  },
+  {
+   "kode": "35.78.03.1004",
+   "nama": "Penjaringansari",
+   "kecamatan_kode": "35.78.03"
+  },
+  {
+   "kode": "35.78.03.1005",
+   "nama": "Wonorejo",
+   "kecamatan_kode": "35.78.03"
+  },
+  {
+   "kode": "35.78.03.1006",
+   "nama": "Medokan Ayu",
+   "kecamatan_kode": "35.78.03"
+  },
+  {
+   "kode": "35.78.04.1001",
+   "nama": "Wonokromo",
+   "kecamatan_kode": "35.78.04"
+  },
+  {
+   "kode": "35.78.04.1002",
+   "nama": "Jagir",
+   "kecamatan_kode": "35.78.04"
+  },
+  {
+   "kode": "35.78.04.1003",
+   "nama": "Ngagel",
+   "kecamatan_kode": "35.78.04"
+  },
+  {
+   "kode": "35.78.04.1004",
+   "nama": "Ngagel Rejo",
+   "kecamatan_kode": "35.78.04"
+  },
+  {
+   "kode": "35.78.04.1005",
+   "nama": "Darmo",
+   "kecamatan_kode": "35.78.04"
+  },
+  {
+   "kode": "35.78.04.1006",
+   "nama": "Sawunggaling",
+   "kecamatan_kode": "35.78.04"
+  },
+  {
+   "kode": "35.78.05.1001",
+   "nama": "Tegalsari",
+   "kecamatan_kode": "35.78.05"
+  },
+  {
+   "kode": "35.78.05.1002",
+   "nama": "Dr. Soetomo",
+   "kecamatan_kode": "35.78.05"
+  },
+  {
+   "kode": "35.78.05.1003",
+   "nama": "Kedungdoro",
+   "kecamatan_kode": "35.78.05"
+  },
+  {
+   "kode": "35.78.05.1004",
+   "nama": "Keputran",
+   "kecamatan_kode": "35.78.05"
+  },
+  {
+   "kode": "35.78.05.1005",
+   "nama": "Wonorejo",
+   "kecamatan_kode": "35.78.05"
+  },
+  {
+   "kode": "35.78.06.1001",
+   "nama": "Petemon",
+   "kecamatan_kode": "35.78.06"
+  },
+  {
+   "kode": "35.78.06.1002",
+   "nama": "Sawahan",
+   "kecamatan_kode": "35.78.06"
+  },
+  {
+   "kode": "35.78.06.1003",
+   "nama": "Banyu Urip",
+   "kecamatan_kode": "35.78.06"
+  },
+  {
+   "kode": "35.78.06.1004",
+   "nama": "Putat Jaya",
+   "kecamatan_kode": "35.78.06"
+  },
+  {
+   "kode": "35.78.06.1005",
+   "nama": "Kupang Krajan",
+   "kecamatan_kode": "35.78.06"
+  },
+  {
+   "kode": "35.78.06.1006",
+   "nama": "Pakis",
+   "kecamatan_kode": "35.78.06"
+  },
+  {
+   "kode": "35.78.07.1001",
+   "nama": "Embong Kaliasin",
+   "kecamatan_kode": "35.78.07"
+  },
+  {
+   "kode": "35.78.07.1002",
+   "nama": "Genteng",
+   "kecamatan_kode": "35.78.07"
+  },
+  {
+   "kode": "35.78.07.1003",
+   "nama": "Kapasari",
+   "kecamatan_kode": "35.78.07"
+  },
+  {
+   "kode": "35.78.07.1004",
+   "nama": "Ketabang",
+   "kecamatan_kode": "35.78.07"
+  },
+  {
+   "kode": "35.78.07.1005",
+   "nama": "Peneleh",
+   "kecamatan_kode": "35.78.07"
+  },
+  {
+   "kode": "35.78.08.1001",
+   "nama": "Gubeng",
+   "kecamatan_kode": "35.78.08"
+  },
+  {
+   "kode": "35.78.08.1002",
+   "nama": "Mojo",
+   "kecamatan_kode": "35.78.08"
+  },
+  {
+   "kode": "35.78.08.1003",
+   "nama": "Airlangga",
+   "kecamatan_kode": "35.78.08"
+  },
+  {
+   "kode": "35.78.08.1004",
+   "nama": "Kertajaya",
+   "kecamatan_kode": "35.78.08"
+  },
+  {
+   "kode": "35.78.08.1005",
+   "nama": "Baratajaya",
+   "kecamatan_kode": "35.78.08"
+  },
+  {
+   "kode": "35.78.08.1006",
+   "nama": "Pucang Sewu",
+   "kecamatan_kode": "35.78.08"
+  },
+  {
+   "kode": "35.78.09.1001",
+   "nama": "Keputih",
+   "kecamatan_kode": "35.78.09"
+  },
+  {
+   "kode": "35.78.09.1002",
+   "nama": "Gebang Putih",
+   "kecamatan_kode": "35.78.09"
+  },
+  {
+   "kode": "35.78.09.1003",
+   "nama": "Klampis Ngasem",
+   "kecamatan_kode": "35.78.09"
+  },
+  {
+   "kode": "35.78.09.1004",
+   "nama": "Menur Pumpungan",
+   "kecamatan_kode": "35.78.09"
+  },
+  {
+   "kode": "35.78.09.1005",
+   "nama": "Nginden Jangkungan",
+   "kecamatan_kode": "35.78.09"
+  },
+  {
+   "kode": "35.78.09.1006",
+   "nama": "Semolowaru",
+   "kecamatan_kode": "35.78.09"
+  },
+  {
+   "kode": "35.78.09.1007",
+   "nama": "Medokan Semampir",
+   "kecamatan_kode": "35.78.09"
+  },
+  {
+   "kode": "35.78.10.1001",
+   "nama": "Tambaksari",
+   "kecamatan_kode": "35.78.10"
+  },
+  {
+   "kode": "35.78.10.1002",
+   "nama": "Ploso",
+   "kecamatan_kode": "35.78.10"
+  },
+  {
+   "kode": "35.78.10.1003",
+   "nama": "Gading",
+   "kecamatan_kode": "35.78.10"
+  },
+  {
+   "kode": "35.78.10.1004",
+   "nama": "Pacarkembang",
+   "kecamatan_kode": "35.78.10"
+  },
+  {
+   "kode": "35.78.10.1005",
+   "nama": "Rangkah",
+   "kecamatan_kode": "35.78.10"
+  },
+  {
+   "kode": "35.78.10.1006",
+   "nama": "Pacarkeling",
+   "kecamatan_kode": "35.78.10"
+  },
+  {
+   "kode": "35.78.10.1007",
+   "nama": "Kapasmadya Baru",
+   "kecamatan_kode": "35.78.10"
+  },
+  {
+   "kode": "35.78.10.1008",
+   "nama": "Dukuh Setro",
+   "kecamatan_kode": "35.78.10"
+  },
+  {
+   "kode": "35.78.11.1001",
+   "nama": "Simokerto",
+   "kecamatan_kode": "35.78.11"
+  },
+  {
+   "kode": "35.78.11.1002",
+   "nama": "Kapasan",
+   "kecamatan_kode": "35.78.11"
+  },
+  {
+   "kode": "35.78.11.1003",
+   "nama": "Sidodadi",
+   "kecamatan_kode": "35.78.11"
+  },
+  {
+   "kode": "35.78.11.1004",
+   "nama": "Simolawang",
+   "kecamatan_kode": "35.78.11"
+  },
+  {
+   "kode": "35.78.11.1005",
+   "nama": "Tambakrejo",
+   "kecamatan_kode": "35.78.11"
+  },
+  {
+   "kode": "35.78.12.1001",
+   "nama": "Bongkaran",
+   "kecamatan_kode": "35.78.12"
+  },
+  {
+   "kode": "35.78.12.1002",
+   "nama": "Nyamplungan",
+   "kecamatan_kode": "35.78.12"
+  },
+  {
+   "kode": "35.78.12.1003",
+   "nama": "Krembangan Utara",
+   "kecamatan_kode": "35.78.12"
+  },
+  {
+   "kode": "35.78.12.1006",
+   "nama": "Tanjung Perak",
+   "kecamatan_kode": "35.78.12"
+  },
+  {
+   "kode": "35.78.13.1001",
+   "nama": "Alun-alun Contong",
+   "kecamatan_kode": "35.78.13"
+  },
+  {
+   "kode": "35.78.13.1002",
+   "nama": "Bubutan",
+   "kecamatan_kode": "35.78.13"
+  },
+  {
+   "kode": "35.78.13.1003",
+   "nama": "Gundih",
+   "kecamatan_kode": "35.78.13"
+  },
+  {
+   "kode": "35.78.13.1004",
+   "nama": "Jepara",
+   "kecamatan_kode": "35.78.13"
+  },
+  {
+   "kode": "35.78.13.1005",
+   "nama": "Tembok Dukuh",
+   "kecamatan_kode": "35.78.13"
+  },
+  {
+   "kode": "35.78.14.1002",
+   "nama": "Tandes",
+   "kecamatan_kode": "35.78.14"
+  },
+  {
+   "kode": "35.78.14.1006",
+   "nama": "Karang Poh",
+   "kecamatan_kode": "35.78.14"
+  },
+  {
+   "kode": "35.78.14.1007",
+   "nama": "Balongsari",
+   "kecamatan_kode": "35.78.14"
+  },
+  {
+   "kode": "35.78.14.1009",
+   "nama": "Manukan Kulon",
+   "kecamatan_kode": "35.78.14"
+  },
+  {
+   "kode": "35.78.14.1011",
+   "nama": "Manukan Wetan",
+   "kecamatan_kode": "35.78.14"
+  },
+  {
+   "kode": "35.78.14.1012",
+   "nama": "Banjar Sugihan",
+   "kecamatan_kode": "35.78.14"
+  },
+  {
+   "kode": "35.78.15.1001",
+   "nama": "Krembangan Selatan",
+   "kecamatan_kode": "35.78.15"
+  },
+  {
+   "kode": "35.78.15.1002",
+   "nama": "Kemayoran",
+   "kecamatan_kode": "35.78.15"
+  },
+  {
+   "kode": "35.78.15.1003",
+   "nama": "Perak Barat",
+   "kecamatan_kode": "35.78.15"
+  },
+  {
+   "kode": "35.78.15.1004",
+   "nama": "Dupak",
+   "kecamatan_kode": "35.78.15"
+  },
+  {
+   "kode": "35.78.15.1005",
+   "nama": "Morokrembangan",
+   "kecamatan_kode": "35.78.15"
+  },
+  {
+   "kode": "35.78.16.1001",
+   "nama": "Ampel",
+   "kecamatan_kode": "35.78.16"
+  },
+  {
+   "kode": "35.78.16.1002",
+   "nama": "Pegirian",
+   "kecamatan_kode": "35.78.16"
+  },
+  {
+   "kode": "35.78.16.1003",
+   "nama": "Wonokusumo",
+   "kecamatan_kode": "35.78.16"
+  },
+  {
+   "kode": "35.78.16.1004",
+   "nama": "Ujung",
+   "kecamatan_kode": "35.78.16"
+  },
+  {
+   "kode": "35.78.16.1005",
+   "nama": "Sidotopo",
+   "kecamatan_kode": "35.78.16"
+  },
+  {
+   "kode": "35.78.17.1001",
+   "nama": "Tanah Kali Kedinding",
+   "kecamatan_kode": "35.78.17"
+  },
+  {
+   "kode": "35.78.17.1002",
+   "nama": "Sidotopo Wetan",
+   "kecamatan_kode": "35.78.17"
+  },
+  {
+   "kode": "35.78.17.1003",
+   "nama": "Bulak Banteng",
+   "kecamatan_kode": "35.78.17"
+  },
+  {
+   "kode": "35.78.17.1004",
+   "nama": "Tambak Wedi",
+   "kecamatan_kode": "35.78.17"
+  },
+  {
+   "kode": "35.78.18.1001",
+   "nama": "Bangkingan",
+   "kecamatan_kode": "35.78.18"
+  },
+  {
+   "kode": "35.78.18.1002",
+   "nama": "Jeruk",
+   "kecamatan_kode": "35.78.18"
+  },
+  {
+   "kode": "35.78.18.1003",
+   "nama": "Lakarsantri",
+   "kecamatan_kode": "35.78.18"
+  },
+  {
+   "kode": "35.78.18.1004",
+   "nama": "Lidah kulon",
+   "kecamatan_kode": "35.78.18"
+  },
+  {
+   "kode": "35.78.18.1005",
+   "nama": "Lidah Wetan",
+   "kecamatan_kode": "35.78.18"
+  },
+  {
+   "kode": "35.78.18.1006",
+   "nama": "Sumurwelut",
+   "kecamatan_kode": "35.78.18"
+  },
+  {
+   "kode": "35.78.19.1001",
+   "nama": "Kandangan",
+   "kecamatan_kode": "35.78.19"
+  },
+  {
+   "kode": "35.78.19.1003",
+   "nama": "Sememi",
+   "kecamatan_kode": "35.78.19"
+  },
+  {
+   "kode": "35.78.19.1004",
+   "nama": "Tambak Oso Wilangun",
+   "kecamatan_kode": "35.78.19"
+  },
+  {
+   "kode": "35.78.19.1005",
+   "nama": "Romokalisari",
+   "kecamatan_kode": "35.78.19"
+  },
+  {
+   "kode": "35.78.20.1001",
+   "nama": "Wiyung",
+   "kecamatan_kode": "35.78.20"
+  },
+  {
+   "kode": "35.78.20.1002",
+   "nama": "Jajar Tunggal",
+   "kecamatan_kode": "35.78.20"
+  },
+  {
+   "kode": "35.78.20.1003",
+   "nama": "Babatan",
+   "kecamatan_kode": "35.78.20"
+  },
+  {
+   "kode": "35.78.20.1004",
+   "nama": "Balas Klumprik",
+   "kecamatan_kode": "35.78.20"
+  },
+  {
+   "kode": "35.78.21.1001",
+   "nama": "Dukuh Pakis",
+   "kecamatan_kode": "35.78.21"
+  },
+  {
+   "kode": "35.78.21.1002",
+   "nama": "Dukuh Kupang",
+   "kecamatan_kode": "35.78.21"
+  },
+  {
+   "kode": "35.78.21.1003",
+   "nama": "Gunung Sari",
+   "kecamatan_kode": "35.78.21"
+  },
+  {
+   "kode": "35.78.21.1004",
+   "nama": "Pradah Kalikendal",
+   "kecamatan_kode": "35.78.21"
+  },
+  {
+   "kode": "35.78.22.1001",
+   "nama": "Gayungan",
+   "kecamatan_kode": "35.78.22"
+  },
+  {
+   "kode": "35.78.22.1002",
+   "nama": "Menanggal",
+   "kecamatan_kode": "35.78.22"
+  },
+  {
+   "kode": "35.78.22.1003",
+   "nama": "Dukuh Menanggal",
+   "kecamatan_kode": "35.78.22"
+  },
+  {
+   "kode": "35.78.22.1004",
+   "nama": "Ketintang",
+   "kecamatan_kode": "35.78.22"
+  },
+  {
+   "kode": "35.78.23.1001",
+   "nama": "Jambangan",
+   "kecamatan_kode": "35.78.23"
+  },
+  {
+   "kode": "35.78.23.1002",
+   "nama": "Karah",
+   "kecamatan_kode": "35.78.23"
+  },
+  {
+   "kode": "35.78.23.1003",
+   "nama": "Kebonsari",
+   "kecamatan_kode": "35.78.23"
+  },
+  {
+   "kode": "35.78.23.1004",
+   "nama": "Pagesangan",
+   "kecamatan_kode": "35.78.23"
+  },
+  {
+   "kode": "35.78.24.1001",
+   "nama": "Kutisari",
+   "kecamatan_kode": "35.78.24"
+  },
+  {
+   "kode": "35.78.24.1002",
+   "nama": "Kendangsari",
+   "kecamatan_kode": "35.78.24"
+  },
+  {
+   "kode": "35.78.24.1003",
+   "nama": "Tenggilis Mejoyo",
+   "kecamatan_kode": "35.78.24"
+  },
+  {
+   "kode": "35.78.24.1004",
+   "nama": "Panjang Jiwo",
+   "kecamatan_kode": "35.78.24"
+  },
+  {
+   "kode": "35.78.25.1001",
+   "nama": "Gunung Anyar",
+   "kecamatan_kode": "35.78.25"
+  },
+  {
+   "kode": "35.78.25.1002",
+   "nama": "Rungkut Tengah",
+   "kecamatan_kode": "35.78.25"
+  },
+  {
+   "kode": "35.78.25.1003",
+   "nama": "Rungkut Menanggal",
+   "kecamatan_kode": "35.78.25"
+  },
+  {
+   "kode": "35.78.25.1004",
+   "nama": "Gunung Anyar Tambak",
+   "kecamatan_kode": "35.78.25"
+  },
+  {
+   "kode": "35.78.26.1001",
+   "nama": "Mulyorejo",
+   "kecamatan_kode": "35.78.26"
+  },
+  {
+   "kode": "35.78.26.1002",
+   "nama": "Manyar Sabrangan",
+   "kecamatan_kode": "35.78.26"
+  },
+  {
+   "kode": "35.78.26.1003",
+   "nama": "Kejawan Putih Tambak",
+   "kecamatan_kode": "35.78.26"
+  },
+  {
+   "kode": "35.78.26.1004",
+   "nama": "Kalisari",
+   "kecamatan_kode": "35.78.26"
+  },
+  {
+   "kode": "35.78.26.1005",
+   "nama": "Dukuh Sutorejo",
+   "kecamatan_kode": "35.78.26"
+  },
+  {
+   "kode": "35.78.26.1006",
+   "nama": "Kalijudan",
+   "kecamatan_kode": "35.78.26"
+  },
+  {
+   "kode": "35.78.27.1001",
+   "nama": "Sukomanunggal",
+   "kecamatan_kode": "35.78.27"
+  },
+  {
+   "kode": "35.78.27.1002",
+   "nama": "Tanjungsari",
+   "kecamatan_kode": "35.78.27"
+  },
+  {
+   "kode": "35.78.27.1003",
+   "nama": "Sonokwijenan",
+   "kecamatan_kode": "35.78.27"
+  },
+  {
+   "kode": "35.78.27.1004",
+   "nama": "Putat Gede",
+   "kecamatan_kode": "35.78.27"
+  },
+  {
+   "kode": "35.78.27.1005",
+   "nama": "Simomulyo",
+   "kecamatan_kode": "35.78.27"
+  },
+  {
+   "kode": "35.78.27.1006",
+   "nama": "Simomulyo Baru",
+   "kecamatan_kode": "35.78.27"
+  },
+  {
+   "kode": "35.78.28.1001",
+   "nama": "Asem Rowo",
+   "kecamatan_kode": "35.78.28"
+  },
+  {
+   "kode": "35.78.28.1002",
+   "nama": "Genting Kalianak",
+   "kecamatan_kode": "35.78.28"
+  },
+  {
+   "kode": "35.78.28.1005",
+   "nama": "Tambak Sarioso",
+   "kecamatan_kode": "35.78.28"
+  },
+  {
+   "kode": "35.78.29.1001",
+   "nama": "Kedung Cowek",
+   "kecamatan_kode": "35.78.29"
+  },
+  {
+   "kode": "35.78.29.1003",
+   "nama": "Kenjeran",
+   "kecamatan_kode": "35.78.29"
+  },
+  {
+   "kode": "35.78.29.1004",
+   "nama": "Bulak",
+   "kecamatan_kode": "35.78.29"
+  },
+  {
+   "kode": "35.78.29.1005",
+   "nama": "Sukolilo Baru",
+   "kecamatan_kode": "35.78.29"
+  },
+  {
+   "kode": "35.78.30.1001",
+   "nama": "Pakal",
+   "kecamatan_kode": "35.78.30"
+  },
+  {
+   "kode": "35.78.30.1002",
+   "nama": "Babat Jerawat",
+   "kecamatan_kode": "35.78.30"
+  },
+  {
+   "kode": "35.78.30.1004",
+   "nama": "Sumber Rejo",
+   "kecamatan_kode": "35.78.30"
+  },
+  {
+   "kode": "35.78.30.1005",
+   "nama": "Benowo",
+   "kecamatan_kode": "35.78.30"
+  },
+  {
+   "kode": "35.78.31.1001",
+   "nama": "Sambikerep",
+   "kecamatan_kode": "35.78.31"
+  },
+  {
+   "kode": "35.78.31.1002",
+   "nama": "Made",
+   "kecamatan_kode": "35.78.31"
+  },
+  {
+   "kode": "35.78.31.1003",
+   "nama": "Beringin",
+   "kecamatan_kode": "35.78.31"
+  },
+  {
+   "kode": "35.78.31.1004",
+   "nama": "Lontar",
+   "kecamatan_kode": "35.78.31"
+  }
+ ]
+}
