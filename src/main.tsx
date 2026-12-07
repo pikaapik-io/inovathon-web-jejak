@@ -1,13 +1,24 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import '@fontsource-variable/inter';
+import 'leaflet/dist/leaflet.css';
 import './index.css';
+import App from './App';
+import { aktifkanSinkronAntarTab } from './store/useJejak';
 
-// Kerangka proyek JEJAK. Fitur P0 dikembangkan di cabang feat/alur-inti.
+aktifkanSinkronAntarTab();
+
+// Cache offline hanya di build produksi (dev server memakai HMR, jangan di-cache).
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {
+      /* tanpa service worker aplikasi tetap jalan, hanya tidak bisa dimuat ulang saat offline */
+    });
+  });
+}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <main className="p-8">
-      <h1 className="text-2xl font-bold">JEJAK Surabaya</h1>
-      <p className="text-muted">Kerangka proyek: Vite + React 18 + TypeScript + Tailwind.</p>
-    </main>
+    <App />
   </StrictMode>,
 );
