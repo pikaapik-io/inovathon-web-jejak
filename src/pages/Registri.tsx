@@ -5,6 +5,7 @@ import { KETERANGAN_PARAMETER, NAMA_PD, PARAMS, SEMUA_PD } from '../config/param
 import { ASET, asetPerId, infoKelurahan } from '../data';
 import { useLangkahPerKejadian } from '../hooks/useData';
 import { isoWIB, tanggalJamWIB } from '../lib/waktu';
+import { periksaWebhook } from '../lib/webhook';
 import { NAMA_PERAN, useJejak, useToast } from '../store/useJejak';
 import type { Aset, KodePD, Langkah, PadananID } from '../types';
 
@@ -99,17 +100,10 @@ export default function Registri() {
     const pd = d.pd as KodePD;
     const langkah = d.langkah as Langkah;
     const waktu = d.waktu ? Date.parse(d.waktu) : Date.now();
-    const galat = !k
-      ? `event_id ${d.event_id} tidak dikenal di Registri`
-      : !SEMUA_PD.includes(pd)
-        ? `pd ${d.pd} tidak dikenal`
-        : !PARAMS.URUTAN_LANGKAH.includes(langkah)
-          ? `langkah ${d.langkah} tidak dikenal`
-          : !Number.isFinite(waktu)
-            ? 'waktu tidak valid (pakai ISO 8601, contoh 2026-12-08T16:42:00+07:00)'
-            : d.asset_id && !asetPerId.has(d.asset_id)
-              ? `asset_id ${d.asset_id} tidak dikenal`
-              : null;
+    const galat = periksaWebhook(d, {
+      eventId: (id) => kejadian.some((x) => x.event_id === id),
+      asetId: (id) => asetPerId.has(id),
+    });
     if (galat || !k) {
       tampilkan(`Webhook ditolak: ${galat}`, 'galat');
       return;

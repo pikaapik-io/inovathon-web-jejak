@@ -7,7 +7,7 @@ Prototipe Surabaya Innovathon 2026 (BPBD-01). Satu laporan genangan berupa teks 
 ```bash
 npm install          # butuh internet: SheetJS diambil dari cdn.sheetjs.com (versi npm 0.18.5 punya celah keamanan)
 npm run dev          # http://localhost:5173
-npm test             # 37 unit test fungsi inti (src/lib)
+npm test             # unit test fungsi inti (src/lib) + 11 uji kasus validasi
 npm run build        # cek tipe + bundle produksi ke dist/
 ```
 
@@ -23,7 +23,8 @@ Deploy Vercel: impor repo, preset Vite. `vercel.json` sudah mengarahkan semua ru
 | `/pd/dpkp`, `/pd/dsdabm`, `/pd/dinsos` | Mode PD (HP 390 px): satu ketukan per langkah | P0 selesai |
 | `/mutu` | Gerbang Mutu: unggah CSV/XLSX, skor 5 dimensi, karantina, temuan, konfirmasi/bantah + riwayat | P0 selesai, menunggu CSV asli |
 | `/registri` | Registri Kunci: 4 tab, PD terpetakan x/5, simulasi webhook, tabel parameter | P0 selesai |
-| `/analisis` | Peta Risiko dan Pos Pantau: gambar ilustrasi dari proposal | P2 statis |
+| `/analisis` | Peta Risiko dan Pos Pantau: analisis pos pantau dengan titik contoh | tambahan |
+| `/validasi` | Bahan Bimtek: lembar satu halaman, asumsi + konfirmasi PIC, 5 pertanyaan, kebutuhan data, sistem tiap dinas, 11 uji kasus biasa/sulit | untuk validasi 11 Des |
 
 Belum dikerjakan: rekap otomatis per kejadian dan bulanan (P1), Supabase Realtime (P1).
 

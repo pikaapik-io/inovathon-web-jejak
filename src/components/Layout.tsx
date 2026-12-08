@@ -7,14 +7,16 @@ import { KUNCI_PERAN_DIPILIH } from '../pages/Masuk';
 import { useJejak, useToast } from '../store/useJejak';
 import Ikon, { type NamaIkon } from './Ikon';
 
-const MENU: { ke: string; label: string; ket: string; ikon: NamaIkon }[] = [
-  { ke: '/', label: 'Peta Dispatch', ket: 'semua kejadian, langsung', ikon: 'monitor' },
-  { ke: '/lapor', label: 'Catat Laporan', ket: 'alamat teks → titik peta', ikon: 'telepon' },
-  { ke: '/jejak', label: 'Catatan Kejadian', ket: 'kronologi per kejadian', ikon: 'dokumen' },
-  { ke: '/mutu', label: 'Gerbang Mutu', ket: 'cek data sebelum terbit', ikon: 'perisai' },
-  { ke: '/registri', label: 'Registri Kunci', ket: 'padanan nomor antardinas', ikon: 'tautan' },
-  { ke: '/analisis', label: 'Analisis', ket: 'risiko & pos pantau', ikon: 'grafik' },
+/** inti = bagian dari alur inti yang diperagakan (Bimtek: satu alur yang dapat dicoba); tambahan = sudah ada, bukan inti. */
+const MENU: { ke: string; label: string; ket: string; ikon: NamaIkon; bagian?: 'inti' | 'tambahan' }[] = [
+  { ke: '/', label: 'Peta Dispatch', ket: 'semua kejadian, langsung', ikon: 'monitor', bagian: 'inti' },
+  { ke: '/lapor', label: 'Catat Laporan', ket: 'alamat teks → titik peta', ikon: 'telepon', bagian: 'inti' },
+  { ke: '/jejak', label: 'Catatan Kejadian', ket: 'kronologi per kejadian', ikon: 'dokumen', bagian: 'inti' },
+  { ke: '/mutu', label: 'Gerbang Mutu', ket: 'cek data sebelum terbit', ikon: 'perisai', bagian: 'tambahan' },
+  { ke: '/registri', label: 'Registri Kunci', ket: 'padanan nomor antardinas', ikon: 'tautan', bagian: 'tambahan' },
+  { ke: '/analisis', label: 'Analisis', ket: 'risiko & pos pantau', ikon: 'grafik', bagian: 'tambahan' },
   { ke: '/cara-kerja', label: 'Cara Kerja JEJAK', ket: 'bagaimana data masuk', ikon: 'tanya' },
+  { ke: '/validasi', label: 'Validasi & Uji', ket: 'asumsi, data, uji kasus', ikon: 'target' },
 ];
 
 const JUDUL: [RegExp, string][] = [
@@ -26,6 +28,7 @@ const JUDUL: [RegExp, string][] = [
   [/^\/mutu/, 'Gerbang Mutu Data Kebencanaan'],
   [/^\/registri/, 'Registri Kunci Bersama'],
   [/^\/analisis/, 'Analisis · Peta Risiko dan Pos Pantau'],
+  [/^\/validasi/, 'Validasi BPBD-01 · Asumsi, Data, Uji Kasus'],
 ];
 
 /** Buka Mode PD sebagai jendela seukuran HP di laptop yang sama (sinkron antar-tab). */
@@ -67,7 +70,7 @@ export default function Layout() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-[1100] flex h-14 shrink-0 items-center gap-4 bg-ink px-5 text-white">
+      <header className="sticky top-0 z-[1100] flex h-14 shrink-0 items-center gap-4 bg-ink px-5 text-white print:hidden">
         <NavLink to="/" className="text-[20px] font-extrabold tracking-wide">
           JEJAK
         </NavLink>
@@ -94,7 +97,7 @@ export default function Layout() {
       </header>
 
       <div className="flex min-h-0 flex-1">
-        <nav className="sticky top-14 flex h-[calc(100vh-56px)] w-[220px] shrink-0 flex-col border-r border-line bg-card">
+        <nav className="sticky top-14 flex h-[calc(100vh-56px)] w-[220px] shrink-0 flex-col border-r border-line bg-card print:hidden">
           <div className="px-5 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-muted">Untuk {info.judul}</div>
           <ul className="pb-2">
             {menuUtama.map((m) => (
@@ -145,11 +148,23 @@ export default function Layout() {
                 })}
               </div>
             </div>
+            <NavLink
+              to="/validasi"
+              className={({ isActive }) =>
+                `flex items-center gap-2 rounded-lg px-2 py-1.5 font-semibold ring-1 transition ${isActive ? 'bg-ink text-white ring-ink' : 'ring-line hover:bg-paper'}`
+              }
+            >
+              <Ikon nama="target" ukuran={14} />
+              <span className="leading-tight">
+                Lembar validasi BPBD-01
+                <span className="block text-[10.5px] font-normal opacity-70">asumsi · 5 pertanyaan · uji kasus</span>
+              </span>
+            </NavLink>
             <p className="leading-snug text-muted">Prototipe Surabaya Innovathon 2026 · BPBD-01. Data lokasi sementara dari OpenStreetMap.</p>
           </div>
         </nav>
 
-        <main className="min-w-0 flex-1 p-5">
+        <main className="min-w-0 flex-1 p-5 print:p-0">
           <Outlet />
         </main>
       </div>
@@ -176,6 +191,14 @@ function ItemMenu({ m, merah }: { m: (typeof MENU)[number]; merah: number }) {
               <span className={`block truncate text-[11px] ${isActive ? 'text-white/60' : 'text-muted'}`}>{m.ket}</span>
             </span>
             {merah > 0 && <span className="rounded-full bg-accent px-1.5 text-[11px] font-bold text-white tabular">{merah}</span>}
+            {m.bagian === 'tambahan' && (
+              <span
+                title="Tambahan: sudah berjalan, tetapi bukan bagian alur inti yang diperagakan"
+                className={`rounded px-1 text-[9.5px] font-bold uppercase leading-[15px] tracking-wide ${isActive ? 'bg-white/15 text-white/80' : 'bg-g1 text-g4'}`}
+              >
+                tambahan
+              </span>
+            )}
           </>
         )}
       </NavLink>
@@ -186,7 +209,7 @@ function ItemMenu({ m, merah }: { m: (typeof MENU)[number]; merah: number }) {
 export function Toasts() {
   const pesan = useToast((s) => s.pesan);
   return (
-    <div className="pointer-events-none fixed bottom-4 left-1/2 z-[2000] flex -translate-x-1/2 flex-col items-center gap-2">
+    <div className="pointer-events-none fixed bottom-4 left-1/2 z-[2000] flex -translate-x-1/2 flex-col items-center gap-2 print:hidden">
       {pesan.map((p) => (
         <div
           key={p.id}

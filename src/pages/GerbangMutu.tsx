@@ -137,7 +137,7 @@ export default function GerbangMutu() {
       <Kartu judul="Dataset yang dinilai" aksi={memuat && <span className="text-[12px] text-muted">memproses…</span>}>
         <div className="flex flex-wrap items-center gap-2">
           <button className="tombol" onClick={muatBPBD} disabled={!ADA_CSV_BPBD || memuat} title={ADA_CSV_BPBD ? '' : 'Taruh file asli di src/data/bpbd_kejadian_2026.csv'}>
-            Muat dataset BPBD 2026 (AKTUAL)
+            Muat dataset BPBD 2026 (FAKTA)
           </button>
           <button className="tombol tombol-garis" onClick={muatContoh} disabled={memuat}>
             Muat contoh sintetis (CONTOH)
@@ -150,14 +150,14 @@ export default function GerbangMutu() {
           <label className="flex items-center gap-1 text-[12px] text-muted">
             label
             <select className="isian !w-auto !py-1" value={labelUnggah} onChange={(e) => setLabelUnggah(e.target.value as LabelData)}>
-              <option value="AKTUAL">AKTUAL</option>
+              <option value="AKTUAL">FAKTA (data resmi)</option>
               <option value="CONTOH">CONTOH</option>
             </select>
           </label>
         </div>
         {!ADA_CSV_BPBD && (
           <p className="mt-2 text-[12px] text-muted">
-            File asli belum ada: taruh unduhan Satu Data apa adanya di <code>src/data/bpbd_kejadian_2026.csv</code>, lalu tombol AKTUAL aktif.
+            File asli belum ada: taruh unduhan Satu Data apa adanya di <code>src/data/bpbd_kejadian_2026.csv</code>, lalu tombol FAKTA aktif.
           </p>
         )}
         {datasets.length > 0 && (

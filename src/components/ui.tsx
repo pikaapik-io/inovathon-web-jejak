@@ -7,13 +7,16 @@ import { formatMenit } from '../lib/waktu';
 import type { KodePD, LabelTampil, Pita, StatusKejadian, StatusTemuan, Tingkat } from '../types';
 
 const KET_LABEL: Record<LabelTampil, string> = {
-  AKTUAL: 'Data asli dari sumber resmi',
-  ASUMSI: 'Rancangan tim, belum dikonfirmasi BPBD',
-  CONTOH: 'Data contoh/simulasi — bukan kondisi sebenarnya',
+  AKTUAL: 'FAKTA: data resmi dari sumber yang disebut (dataset BPBD 2026, kode wilayah Kemendagri), dicek langsung oleh tim',
+  ASUMSI: 'ASUMSI: rancangan tim, belum dikonfirmasi BPBD',
+  CONTOH: 'DATA CONTOH: data dummy atau simulasi, bukan kondisi sebenarnya',
   ILUSTRASI: 'Ilustrasi metode dengan data dummy',
 };
 
-/** Lencana label data (brief): AKTUAL hitam, ASUMSI bergaris, CONTOH garis putus-putus. */
+/** Teks label mengikuti istilah Bimtek Innovathon: FAKTA, ASUMSI, DATA CONTOH. Kode internal tetap AKTUAL/CONTOH. */
+const TEKS_LABEL: Record<LabelTampil, string> = { AKTUAL: 'FAKTA', ASUMSI: 'ASUMSI', CONTOH: 'DATA CONTOH', ILUSTRASI: 'ILUSTRASI' };
+
+/** Lencana label data: FAKTA hitam, ASUMSI bergaris, DATA CONTOH garis putus-putus. */
 export function LencanaLabel({ label, className = '' }: { label: LabelTampil; className?: string }) {
   const gaya: Record<LabelTampil, string> = {
     AKTUAL: 'bg-ink text-white border border-ink',
@@ -26,7 +29,7 @@ export function LencanaLabel({ label, className = '' }: { label: LabelTampil; cl
       title={KET_LABEL[label]}
       className={`inline-flex shrink-0 items-center rounded-[3px] px-1.5 text-[11px] font-semibold uppercase leading-[18px] tracking-wide ${gaya[label]} ${className}`}
     >
-      {label === 'CONTOH' ? 'DATA CONTOH' : label}
+      {TEKS_LABEL[label]}
     </span>
   );
 }

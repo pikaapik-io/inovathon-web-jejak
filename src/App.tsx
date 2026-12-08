@@ -10,6 +10,7 @@ import Lapor from './pages/Lapor';
 import Masuk from './pages/Masuk';
 import ModePD from './pages/ModePD';
 import Registri from './pages/Registri';
+import Validasi from './pages/Validasi';
 
 export default function App() {
   return (
@@ -24,6 +25,7 @@ export default function App() {
           <Route path="/registri" element={<Registri />} />
           <Route path="/analisis" element={<Analisis />} />
           <Route path="/cara-kerja" element={<CaraKerja />} />
+          <Route path="/validasi" element={<Validasi />} />
         </Route>
         <Route path="/masuk" element={<Masuk />} />
         <Route path="/pd/:kode" element={<ModePD />} />

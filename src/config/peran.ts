@@ -38,7 +38,7 @@ export const INFO_PERAN: Record<Peran, InfoPeran> = {
     tugas: 'Melihat gambaran situasi kota, kecepatan penanganan, dan letak pos pantau untuk mengambil keputusan.',
     tidakPerlu: 'Tidak perlu menunggu rekap manual berhari-hari.',
     beranda: '/',
-    menu: ['/', '/jejak', '/analisis', '/cara-kerja'],
+    menu: ['/', '/jejak', '/analisis', '/validasi'],
     ikon: 'grafik',
     warna: '#334155',
   },
