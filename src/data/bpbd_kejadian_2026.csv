@@ -1,0 +1,142 @@
+kode_propinsi;nama_propinsi;kode_kota;nama_kota;kejadian_kedaruratan;jenis_kejadian;jumlah_kejadian;periode;tahun
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Darurat Medis;1103;Januari;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Kecelakaan;608;Januari;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Penemuan Jenazah;13;Januari;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Rumah Rusak Akibat Lapuk;19;Januari;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Pohon Tumbang Akibat Lapuk;1;Januari;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Alam;Pohon Tumbang Akibat Angin Kencang;78;Januari;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Alam;Rumah Rusak Akibat Angin Kencang;8;Januari;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Alam;Genangan;52;Januari;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Non Alam;Kebakaran;31;Januari;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Sosial;Psikososial;11;Januari;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Non Bencana;Darurat Lainnya;8;Januari;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Non Bencana;Masalah Hewan;12;Januari;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Non Bencana;Orang Tersesat;1;Januari;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Darurat Medis;922;Februari;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Kecelakaan;634;Februari;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Penemuan Jenazah;21;Februari;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Rumah Rusak Akibat Lapuk;16;Februari;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Pohon Tumbang Akibat Lapuk;5;Februari;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Alam;Pohon Tumbang Akibat Angin Kencang;69;Februari;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Alam;Rumah Rusak Akibat Angin Kencang;17;Februari;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Alam;Kebakaran Lahan;1;Februari;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Alam;Genangan;36;Februari;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Non Alam;Kebakaran;31;Februari;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Sosial;Psikososial;3;Februari;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Non Bencana;Darurat Lainnya;12;Februari;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Non Bencana;Masalah Hewan;78;Februari;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Non Bencana;Orang Tersesat;2;Februari;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Darurat Medis;1148;Maret;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Kecelakaan;613;Maret;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Penemuan Jenazah;25;Maret;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Orang Tenggelam;2;Maret;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Rumah Rusak Akibat Lapuk;10;Maret;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Alam;Pohon Tumbang Akibat Angin Kencang;104;Maret;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Alam;Rumah Rusak Akibat Angin Kencang;16;Maret;2026
+28;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Alam;Genangan;28;Maret;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Non Alam;Kebakaran;36;Maret;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Sosial;Psikososial;4;Maret;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Non Bencana;Darurat Lainnya;10;Maret;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Non Bencana;Masalah Hewan;52;Maret;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Darurat Medis;1211;April;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Kecelakaan;746;April;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Penemuan Jenazah;30;April;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Orang Tenggelam;2;April;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Rumah Rusak Akibat Lapuk;6;April;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Pohon Tumbang Akibat Lapuk;1;April;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Alam;Pohon Tumbang Akibat Angin Kencang;7;April;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Alam;Genangan Rob;1;April;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Alam;Kebakaran Lahan;3;April;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Non Alam;Kebakaran;38;April;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Sosial;Psikososial;7;April;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Non Bencana;Darurat Lainnya;16;April;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Non Bencana;Masalah Hewan;34;April;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Darurat Medis;1336;Mei;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Kecelakaan;833;Mei;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Penemuan Jenazah;22;Mei;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Rumah Rusak Akibat Lapuk;12;Mei;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Pohon Tumbang Akibat Lapuk;2;Mei;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Alam;Pohon Tumbang Akibat Angin Kencang;5;Mei;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Alam;Genangan ;16;Mei;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Alam;Kebakaran Lahan;6;Mei;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Non Alam;Kebakaran;50;Mei;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Sosial;Psikososial;9;Mei;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Non Bencana;Darurat Lainnya;55;Mei;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Non Bencana;Masalah Hewan;51;Mei;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Darurat Medis;2356;Juni;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Kecelakaan;841;Juni;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Penemuan Jenazah;23;Juni;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Rumah Rusak Akibat Lapuk;6;Juni;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Pohon Tumbang Akibat Lapuk;9;Juni;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Orang Tenggelam;2;Juni;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Alam;Pohon Tumbang Akibat Angin Kencang;12;Juni;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Alam;Rumah Rusak Akibat Angin Kencang;3;Juni;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Alam;Genangan ;50;Juni;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Alam;Kebakaran Lahan;13;Juni;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Non Alam;Kebakaran;57;Juni;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Sosial;Psikososial;10;Juni;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Non Bencana;Darurat Lainnya;56;Juni;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Non Bencana;Masalah Hewan;40;Juni;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Darurat Medis;1190;Juli;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Kecelakaan;823;Juli;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Penemuan Jenazah;26;Juli;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Rumah Rusak Akibat Lapuk;8;Juli;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Pohon Tumbang Akibat Lapuk;12;Juli;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Alam;Kebakaran Lahan;43;Juli;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Non Alam;Kebakaran;65;Juli;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Sosial;Psikososial;6;Juli;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Non Bencana;Darurat Lainnya;44;Juli;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Non Bencana;Masalah Hewan;29;Juli;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Non Bencana;Orang Tersesat;1;Juli;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Darurat Medis;1244;Agustus;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Kecelakaan;868;Agustus;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Penemuan Jenazah;25;Agustus;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Rumah Rusak Akibat Lapuk;5;Agustus;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Orang Tenggelam;1;Agustus;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Pohon Tumbang Akibat Lapuk;12;Agustus;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Alam;Kebakaran Lahan;76;Agustus;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Non Alam;Kebakaran;65;Agustus;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Sosial;Psikososial;8;Agustus;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Non Bencana;Darurat Lainnya;43;Agustus;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Non Bencana;Masalah Hewan;26;Agustus;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Non Bencana;Orang Tersesat;2;Agustus;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Darurat Medis;1371;September;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Kecelakaan;832;September;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Pohon Tumbang;29;September;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Penemuan Jenazah;31;September;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Rumah Rusak Akibat Lapuk;4;September;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Orang Tenggelam;0;September;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana  Alam;Kebakaran Lahan;82;September;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Non Alam;Kebakaran;136;September;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Sosial;Psikososial;14;September;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Non Bencana;Darurat Lainnya;45;September;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Non Bencana;Masalah Hewan;31;September;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Non Bencana;Orang Tersesat;1;September;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Darurat Medis;1475;Oktober;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Kecelakaan;913;Oktober;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Pohon Tumbang;8;Oktober;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Penemuan Jenazah;30;Oktober;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Rumah Rusak Akibat Lapuk;14;Oktober;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Orang Tenggelam;3;Oktober;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Alam;Kebakaran Lahan;88;Oktober;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Alam;Genangan;2;Oktober;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Non Alam;Gagal Teknologi;1;Oktober;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Non Alam;Kebakaran;67;Oktober;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Sosial;Psikososial;13;Oktober;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Non Bencana;Darurat Lainnya;76;Oktober;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Non Bencana;Masalah Hewan;28;Oktober;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Non Bencana;Orang Tersesat;1;Oktober;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Darurat Medis;0;November;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Kecelakaan;0;November;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Pohon Tumbang;0;November;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Penemuan Jenazah;0;November;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Rumah Rusak Akibat Lapuk;0;November;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Kedaruratan;Orang Tenggelam;0;November;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Alam;Kebakaran Lahan;0;November;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Alam;Genangan;0;November;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Non Alam;Gagal Teknologi;0;November;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Non Alam;Kebakaran;0;November;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Bencana Sosial;Psikososial;0;November;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Non Bencana;Darurat Lainnya;0;November;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Non Bencana;Masalah Hewan;0;November;2026
+35;JAWA TIMUR;3578;KOTA SURABAYA;Non Bencana;Orang Tersesat;0;November;2026

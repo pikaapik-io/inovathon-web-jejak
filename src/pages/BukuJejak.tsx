@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import Ikon from '../components/Ikon';
 import Linimasa, { namaLangkah } from '../components/Linimasa';
 import PetaH3 from '../components/PetaH3';
 import { ChipPD, ChipPita, ChipSLA, ChipStatusKejadian, Info, Kartu, Kosong, LencanaLabel } from '../components/ui';
+import { infoJenis, langkahJenis } from '../config/jenis';
 import { NAMA_PD, PARAMS, SEMUA_PD } from '../config/params';
 import { ASET, asetPerId } from '../data';
 import { useRingkasanKejadian, useSekarang } from '../hooks/useData';
@@ -52,7 +54,7 @@ export default function BukuJejak() {
   }
 
   const k = r.k;
-  const saranLangkah = langkahBerikutnyaPD(r.langkah, pd) ?? langkahDitunggu(r.langkah)?.langkah ?? 'SELESAI';
+  const saranLangkah = langkahBerikutnyaPD(r.langkah, pd, k.jenis) ?? langkahDitunggu(r.langkah, k.jenis)?.langkah ?? 'SELESAI';
   const langkahForm = (langkahPilih || saranLangkah) as Langkah;
   const waktuForm = waktu || keInputWIB(sekarang);
   const asetPD = asetTerdekat(k, ASET.filter((a) => a.pd_pemilik === pd && (a.jenis === 'ARMADA' || a.jenis === 'RUMAH_POMPA')), ['ARMADA', 'RUMAH_POMPA'], { maks: 8 });
@@ -89,7 +91,7 @@ export default function BukuJejak() {
       catatan: catatan.trim() || undefined,
       kanal: 'FORMULIR',
     });
-    tampilkan(`Tercatat: ${namaLangkah(langkahForm)} · ${NAMA_PD[pd]}${drafTidakUrut ? ' (tidak urut)' : ''}`);
+    tampilkan(`Tercatat: ${namaLangkah(langkahForm, k.jenis)} · ${NAMA_PD[pd]}${drafTidakUrut ? ' (tidak urut)' : ''}`);
     setLangkahPilih('');
     setWaktu('');
     setCatatan('');
@@ -136,7 +138,12 @@ export default function BukuJejak() {
           </span>
         </div>
         <div className="mt-3 grid grid-cols-6 gap-4">
-          <Info label="Jenis">{k.jenis === 'BANJIR' ? 'Banjir' : 'Genangan'}</Info>
+          <Info label="Jenis">
+            <span className="inline-flex items-center gap-1.5">
+              <Ikon nama={infoJenis(k.jenis).ikon} ukuran={14} />
+              {infoJenis(k.jenis).label} · {infoJenis(k.jenis).kategori}
+            </span>
+          </Info>
           <Info label="Kelurahan">
             {r.kelurahan}, {r.kecamatan}
           </Info>
@@ -158,7 +165,7 @@ export default function BukuJejak() {
       <div className="grid grid-cols-[minmax(0,1fr)_420px] gap-3">
         <div className="space-y-3">
           <Kartu judul="Linimasa penanganan" label="CONTOH" isiClass="p-4">
-            <Linimasa langkah={r.langkah} sla={r.sla} tidakUrut={tidakUrut} />
+            <Linimasa langkah={r.langkah} sla={r.sla} tidakUrut={tidakUrut} jenis={k.jenis} />
             {tidakUrut.size > 0 && (
               <p className="mt-1 text-[12px] text-muted">
                 Tanda <b>tidak urut</b>: langkah prasyarat belum tercatat sebelumnya, atau PD yang sama mencatat tahap lebih lanjut lebih awal.
@@ -240,9 +247,9 @@ export default function BukuJejak() {
                 <label>
                   <span className="label-isian">Langkah</span>
                   <select className="isian" value={langkahForm} onChange={(e) => setLangkahPilih(e.target.value as Langkah)}>
-                    {PARAMS.URUTAN_LANGKAH.map((l) => (
+                    {langkahJenis(k.jenis).map((l) => (
                       <option key={l} value={l}>
-                        {l}
+                        {namaLangkah(l, k.jenis)} ({l})
                       </option>
                     ))}
                   </select>
@@ -285,7 +292,7 @@ export default function BukuJejak() {
                 </p>
               )}
               <button className="tombol w-full" onClick={simpanLangkah}>
-                Catat {namaLangkah(langkahForm)} · {NAMA_PD[pd]}
+                Catat {namaLangkah(langkahForm, k.jenis)} · {NAMA_PD[pd]}
               </button>
               <p className="text-[11px] text-muted">Peran aktif: {NAMA_PERAN[peran]}. PD bawaan mengikuti peran di header.</p>
             </div>

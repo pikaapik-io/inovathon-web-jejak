@@ -142,3 +142,158 @@ textarea {
   padding: 6px 8px;
   vertical-align: top;
 }
+
+/* ------------------------------------------------------------------ animasi
+   Halus dan pendek: gerak hanya untuk memberi tahu "ada yang berubah" atau "ini butuh perhatian". */
+@keyframes jejak-denyut {
+  0% { transform: scale(0.6); opacity: 0.75; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+@keyframes jejak-masuk {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes jejak-geser-kanan {
+  from { opacity: 0; transform: translateX(-14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes jejak-sorot {
+  0% { background-color: #fff4c2; }
+  100% { background-color: transparent; }
+}
+@keyframes jejak-alir {
+  to { stroke-dashoffset: -24; }
+}
+@keyframes jejak-kedip {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+@keyframes jejak-skala {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes jejak-gelombang {
+  0% { transform: scale(0.2); opacity: 0.9; }
+  100% { transform: scale(4); opacity: 0; }
+}
+
+.anim-masuk { animation: jejak-masuk 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.anim-geser { animation: jejak-geser-kanan 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.anim-sorot { animation: jejak-sorot 2.4s ease-out both; }
+.anim-kedip { animation: jejak-kedip 1.4s ease-in-out infinite; }
+.anim-skala { animation: jejak-skala 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.garis-alir { stroke-dasharray: 6 6; animation: jejak-alir 0.9s linear infinite; }
+
+/* Titik berdenyut (dipakai di daftar dan penanda peta). */
+.titik-denyut {
+  position: relative;
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: currentColor;
+  flex-shrink: 0;
+}
+.titik-denyut::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  animation: jejak-denyut 1.6s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+}
+
+/* Penanda kejadian di peta: inti + cincin berdenyut; warna lewat --w. */
+.penanda-kejadian {
+  position: relative;
+  width: 22px;
+  height: 22px;
+}
+.penanda-kejadian .inti {
+  position: absolute;
+  inset: 4px;
+  border-radius: 999px;
+  background: var(--w);
+  border: 2.5px solid #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+.penanda-kejadian .cincin {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--w);
+  animation: jejak-denyut 1.8s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+}
+.penanda-kejadian.tenang .cincin { animation-duration: 3s; opacity: 0.4; }
+.penanda-kejadian .gelombang {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 3px solid var(--w);
+  animation: jejak-gelombang 1.6s ease-out 3;
+}
+.penanda-kejadian.dipilih .inti { inset: 1px; border-width: 3px; }
+
+/* Batang progres yang bergerak halus saat nilainya berubah. */
+.batang-isi { transition: width 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Penanda kejadian v2: ikon jenis di tengah + lencana proses di pojok. */
+.penanda-kejadian.v2 { width: 34px; height: 34px; transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.3, 1.3); }
+.penanda-kejadian.v2 .inti { inset: 3px; display: flex; align-items: center; justify-content: center; border-width: 2.5px; }
+.penanda-kejadian.v2.dipilih .inti { inset: 0; border-width: 3px; box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.85), 0 3px 10px rgba(0, 0, 0, 0.35); }
+.penanda-kejadian.v2 .cincin { inset: -2px; }
+.penanda-kejadian .lencana {
+  position: absolute;
+  right: -7px;
+  top: -7px;
+  width: 19px;
+  height: 19px;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid var(--w);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  animation: jejak-letup 0.45s cubic-bezier(0.2, 0.8, 0.3, 1.3) both;
+}
+.penanda-kejadian .lencana.kedip { animation: jejak-letup 0.45s both, jejak-kedip-tegas 1s ease-in-out 0.45s infinite; }
+@keyframes jejak-kedip-tegas {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.15; transform: scale(0.85); }
+}
+.leaflet-marker-icon:hover .penanda-kejadian.v2,
+.penanda-disorot .penanda-kejadian.v2 { transform: scale(1.3); }
+.penanda-disorot { z-index: 2000 !important; }
+
+/* Ikon aset (rumah pompa, pos pantau) membesar saat disentuh; yang terkait kejadian terpilih berdenyut. */
+.ikon-aset .aset { transition: transform 0.15s ease; cursor: pointer; }
+.leaflet-marker-icon:hover .aset { transform: scale(1.35); }
+.aset-sorot { animation: jejak-cincin-aset 1.6s ease-out infinite; }
+@keyframes jejak-cincin-aset {
+  0% { box-shadow: 0 0 0 0 rgba(17, 17, 17, 0.55); }
+  100% { box-shadow: 0 0 0 12px rgba(17, 17, 17, 0); }
+}
+
+.tooltip-kejadian { padding: 6px 9px; border-radius: 8px; }
+
+@keyframes jejak-letup {
+  0% { transform: scale(0.4); }
+  60% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+.anim-letup { animation: jejak-letup 0.5s cubic-bezier(0.2, 0.8, 0.3, 1.2) both; }
+
+/* Deret yang bisa digeser tanpa bilah gulir. */
+.tanpa-gulir { scrollbar-width: none; }
+.tanpa-gulir::-webkit-scrollbar { display: none; }
+/* Titik kejadian yang belum terjangkau pos (halaman Analisis). */
+.titik-luput { animation: jejak-kedip 1.4s ease-in-out infinite; }

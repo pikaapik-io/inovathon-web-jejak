@@ -41,7 +41,7 @@ export function useRingkasanKejadian(sekarang: number): RingkasKejadian[] {
     () =>
       kejadian.map((k) => {
         const langkah = per.get(k.event_id) ?? [];
-        const sla = hitungSLA(langkah, sekarang);
+        const sla = hitungSLA(langkah, sekarang, k.jenis);
         const info = infoKelurahan(k.kelurahan_code);
         return {
           k,

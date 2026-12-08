@@ -10,7 +10,7 @@ export type Langkah = 'LAPOR' | 'BERANGKAT' | 'TIBA' | 'SEDOT' | 'SURUT' | 'BANT
 export type SumberLaporan = 'CC112' | 'WARGA_WA' | 'PETUGAS' | 'MEDSOS';
 export type JenisCocok = 'LANDMARK' | 'JALAN' | 'KELURAHAN' | 'MANUAL';
 export type Pita = 'TINGGI' | 'SEDANG' | 'RENDAH';
-export type Peran = 'OPERATOR' | 'DSDABM' | 'DPKP' | 'DINSOS' | 'WALI_DATA';
+export type Peran = 'OPERATOR' | 'PIMPINAN' | 'TRC' | 'DSDABM' | 'DPKP' | 'DINSOS' | 'WALI_DATA';
 
 export interface KandidatLokasi {
   nama: string;
@@ -57,9 +57,13 @@ export interface Laporan {
 
 export type StatusKejadian = 'AKTIF' | 'SURUT' | 'SELESAI';
 
+/** Jenis kejadian (dari kategori dataset BPBD 2026); rincian langkah di config/jenis.ts. */
+export type JenisKejadian =
+  | 'GENANGAN' | 'BANJIR' | 'KEBAKARAN' | 'KEBAKARAN_LAHAN' | 'POHON_TUMBANG' | 'RUMAH_RUSAK' | 'KECELAKAAN' | 'DARURAT_MEDIS';
+
 export interface Kejadian {
   event_id: string; // SBY-20261208-0047
-  jenis: 'GENANGAN' | 'BANJIR';
+  jenis: JenisKejadian;
   status: StatusKejadian;
   h3_cell: string;
   lat: number;

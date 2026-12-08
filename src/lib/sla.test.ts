@@ -41,9 +41,10 @@ describe('seed lima kejadian aktif (tabel brief)', () => {
   const cari = (no: string) => seed.kejadian.find((k) => k.event_id === `SBY-20261208-${no}`)!;
   const ringkas = (k: Kejadian) => ringkasSLA(hitungSLA(per.get(k.event_id) ?? [], SEKARANG));
 
-  it('ada 5 kejadian berstatus belum selesai dan 30 riwayat di 6–8 sel', () => {
-    const aktif = seed.kejadian.filter((k) => k.status !== 'SELESAI');
-    const riwayat = seed.kejadian.filter((k) => k.status === 'SELESAI');
+  it('ada 5 genangan berstatus belum selesai dan 30 riwayat genangan di 6–8 sel', () => {
+    const genangan = seed.kejadian.filter((k) => k.jenis === 'GENANGAN' || k.jenis === 'BANJIR');
+    const aktif = genangan.filter((k) => k.status !== 'SELESAI');
+    const riwayat = genangan.filter((k) => k.status === 'SELESAI');
     expect(aktif.map((k) => k.event_id.slice(-4)).sort()).toEqual(['0039', '0042', '0045', '0047', '0048']);
     expect(riwayat).toHaveLength(30);
     const sel = new Set(riwayat.map((k) => k.h3_cell));
@@ -82,6 +83,35 @@ describe('seed lima kejadian aktif (tabel brief)', () => {
     const pd = new Set(seed.padanan.map((p) => p.pd));
     expect(pd.has('DPKP') && pd.has('DSDABM')).toBe(true);
     expect(pd.has('DINSOS')).toBe(false);
+  });
+});
+
+describe('multi-bencana (jenis dari dataset BPBD 2026)', () => {
+  const seed = buatSeed(SEKARANG);
+  const per = kelompokLangkah(seed.langkah);
+
+  it('seed memuat kejadian aktif dan riwayat untuk tiap jenis selain genangan', () => {
+    for (const j of ['KEBAKARAN', 'KEBAKARAN_LAHAN', 'POHON_TUMBANG', 'RUMAH_RUSAK', 'KECELAKAAN', 'DARURAT_MEDIS'] as const) {
+      expect(seed.kejadian.some((k) => k.jenis === j && k.status !== 'SELESAI')).toBe(true);
+      expect(seed.kejadian.some((k) => k.jenis === j && k.status === 'SELESAI')).toBe(true);
+    }
+  });
+
+  it('batas waktu mengikuti jenis: darurat medis 5 menit tanpa ambulans berangkat sudah MERAH', () => {
+    const k = seed.kejadian.find((x) => x.jenis === 'DARURAT_MEDIS' && x.status !== 'SELESAI')!;
+    const lapor = per.get(k.event_id)!.filter((l) => l.langkah === 'LAPOR');
+    const nanti = Date.parse(lapor[0].waktu) + 6 * 60_000;
+    expect(ringkasSLA(hitungSLA(lapor, nanti, 'DARURAT_MEDIS')).status).toBe('MERAH');
+    // Untuk genangan, 6 menit tanpa berangkat masih NORMAL (batas 15 menit).
+    expect(ringkasSLA(hitungSLA(lapor, nanti, 'GENANGAN')).status).toBe('NORMAL');
+  });
+
+  it('tombol HP per jenis: DPKP pada kebakaran berakhir di "api padam", TRC BPBD pada kecelakaan mulai dari berangkat', () => {
+    const e = 'SBY-X';
+    const kebakaran = [langkah(e, 'LAPOR', 0), langkah(e, 'BERANGKAT', 2, 'DPKP'), langkah(e, 'TIBA', 9, 'DPKP'), langkah(e, 'SEDOT', 10, 'DPKP')];
+    expect(langkahBerikutnyaPD(kebakaran, 'DPKP', 'KEBAKARAN')).toBe('SURUT');
+    expect(langkahBerikutnyaPD(kebakaran, 'DSDABM', 'KEBAKARAN')).toBeNull();
+    expect(langkahBerikutnyaPD([langkah(e, 'LAPOR', 0)], 'BPBD', 'KECELAKAAN')).toBe('BERANGKAT');
   });
 });
 

@@ -1,4 +1,5 @@
 import Fuse from 'fuse.js';
+import { JENIS, URUTAN_JENIS } from '../config/jenis';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import PetaH3, { type SelPeta, type TitikPeta } from '../components/PetaH3';
@@ -250,7 +251,11 @@ export default function Lapor() {
               <label>
                 <span className="label-isian">Jenis</span>
                 <select className="isian" value={jenis} onChange={(e) => setJenis(e.target.value as Kejadian['jenis'])}>
-                  <option value="GENANGAN">Genangan</option>
+                  {URUTAN_JENIS.map((j) => (
+                    <option key={j} value={j}>
+                      {JENIS[j].label}
+                    </option>
+                  ))}
                   <option value="BANJIR">Banjir</option>
                 </select>
               </label>

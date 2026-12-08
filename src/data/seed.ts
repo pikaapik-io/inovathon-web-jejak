@@ -2,11 +2,12 @@
 // Lokasi diambil dari gazetteer (tidak ada koordinat baru di sini).
 
 import { ASET, GAZETTEER, namaEntri } from '.';
+import { infoJenis } from '../config/jenis';
 import { PARAMS } from '../config/params';
 import { asetTerdekat, jarakM, selH3 } from '../lib/geo';
 import { isoWIB, tanggalKunci } from '../lib/waktu';
 import type {
-  EntriGazetteer, HasilGeocode, Kejadian, KodePD, Langkah, LangkahJejak, Laporan, PadananID, SumberLaporan,
+  EntriGazetteer, HasilGeocode, JenisKejadian, Kejadian, KodePD, Langkah, LangkahJejak, Laporan, PadananID, SumberLaporan,
 } from '../types';
 
 interface Spot {
@@ -17,6 +18,8 @@ interface Spot {
 }
 
 function cariEntri(s: Spot): EntriGazetteer {
+  const landmark = GAZETTEER.find((e) => e.jenis === 'LANDMARK' && e.nama === s.nama);
+  if (landmark) return landmark;
   const jalan = GAZETTEER.filter((e) => e.jenis === 'JALAN' && e.nama === s.nama);
   if (jalan.length) {
     if (s.dekat) {
@@ -71,6 +74,7 @@ interface SpekAktif {
   tinggi?: number;
   noLaporan: number;
   langkah: LangkahSpek[];
+  jenis?: JenisKejadian;
 }
 
 /** Lima kejadian aktif sesuai tabel seed di brief. */
@@ -116,6 +120,75 @@ const AKTIF: SpekAktif[] = [
   },
 ];
 
+/**
+ * Kejadian aktif jenis lain (CONTOH). Nomor dan umur dipilih agar status SLA beragam saat demo:
+ * darurat medis 0044 menjadi MERAH ±1 menit setelah reset (batas berangkat 5 menit).
+ */
+const AKTIF_LAIN: (SpekAktif & { jenis: JenisKejadian })[] = [
+  {
+    no: 43, umur: 12, noLaporan: 67, jenis: 'KEBAKARAN',
+    spot: { nama: 'Pasar Kapasan', cadangan: 'Kapasan' },
+    sumber: 'CC112', teks: 'Rumah warga terbakar di belakang Pasar Kapasan, asap tebal',
+    langkah: [
+      ['BERANGKAT', 'DPKP', 2, 'Regu Damkar Pos Kapasan'],
+      ['TIBA', 'DPKP', 10, 'Regu Damkar Pos Kapasan'],
+      ['SEDOT', 'DPKP', 11, 'Regu Damkar Pos Kapasan'],
+    ],
+  },
+  {
+    no: 44, umur: 4, noLaporan: 68, jenis: 'DARURAT_MEDIS',
+    spot: { nama: 'Terminal Joyoboyo', cadangan: 'Sawunggaling' },
+    sumber: 'CC112', teks: 'Warga pingsan di Terminal Joyoboyo, butuh ambulans',
+    langkah: [],
+  },
+  {
+    no: 46, umur: 9, noLaporan: 72, jenis: 'KECELAKAAN',
+    spot: { nama: 'Jalan Ahmad Yani', dekat: 'Masjid Nasional Al-Akbar', cadangan: 'Gayungan' },
+    sumber: 'CC112', teks: 'Tabrakan motor dan mobil di Jl A Yani dekat Masjid Al-Akbar, 2 korban luka',
+    langkah: [['BERANGKAT', 'BPBD', 2, 'Ambulans BPBD 02', 'AST-BPBD-UNT02']],
+  },
+  {
+    no: 41, umur: 40, noLaporan: 63, jenis: 'POHON_TUMBANG',
+    spot: { nama: 'Jalan Raya Diponegoro', cadangan: 'Darmo' },
+    sumber: 'WARGA_WA', teks: 'Pohon tumbang melintang di Jl Raya Diponegoro, lalu lintas tersendat',
+    langkah: [
+      ['BERANGKAT', 'BPBD', 6, 'Unit reaksi cepat BPBD 03', 'AST-BPBD-UNT03'],
+      ['TIBA', 'BPBD', 21, 'Unit reaksi cepat BPBD 03', 'AST-BPBD-UNT03'],
+      ['SEDOT', 'BPBD', 27, 'Unit reaksi cepat BPBD 03'],
+    ],
+  },
+  {
+    no: 40, umur: 55, noLaporan: 62, jenis: 'RUMAH_RUSAK',
+    spot: { nama: '-', cadangan: 'Simokerto' },
+    sumber: 'WARGA_WA', teks: 'Atap rumah ambruk karena lapuk di Simokerto, penghuni mengungsi ke tetangga',
+    langkah: [
+      ['BERANGKAT', 'BPBD', 12, 'Tim asesmen BPBD'],
+      ['TIBA', 'BPBD', 31, 'Tim asesmen BPBD'],
+      ['SURUT', 'BPBD', 48, 'Tim asesmen BPBD'],
+    ],
+  },
+  {
+    no: 38, umur: 70, noLaporan: 60, jenis: 'KEBAKARAN_LAHAN',
+    spot: { nama: '-', cadangan: 'Romokalisari' },
+    sumber: 'CC112', teks: 'Lahan kosong terbakar di Romokalisari, asap mengarah ke permukiman',
+    langkah: [
+      ['BERANGKAT', 'DPKP', 6, 'Regu Damkar Pos Benowo'],
+      ['TIBA', 'DPKP', 24, 'Regu Damkar Pos Benowo'],
+      ['SEDOT', 'DPKP', 26, 'Regu Damkar Pos Benowo'],
+    ],
+  },
+];
+
+/** Riwayat 90 hari jenis lain (CONTOH). Proporsi diperkecil agar peta tetap terbaca. */
+const RIWAYAT_LAIN: [JenisKejadian, number][] = [
+  ['DARURAT_MEDIS', 34],
+  ['KECELAKAAN', 26],
+  ['KEBAKARAN', 14],
+  ['POHON_TUMBANG', 12],
+  ['KEBAKARAN_LAHAN', 6],
+  ['RUMAH_RUSAK', 6],
+];
+
 /** 30 kejadian riwayat 90 hari, terkumpul di 7 sel (bobot = jumlah kejadian). */
 const RIWAYAT: [Spot, number][] = [
   [{ nama: 'Jalan Raya Darmo', segmen: 1, cadangan: 'Darmo' }, 7],
@@ -133,6 +206,12 @@ export interface DataSeed {
   langkah: LangkahJejak[];
   padanan: PadananID[];
 }
+
+/**
+ * Cara tiap PD mengirim langkah dalam skenario demo: CC112, DPKP, dan DSDABM sudah punya aplikasi
+ * yang tersambung (WEBHOOK); Dinsos dan BPBD lapangan mencatat lewat HP (Mode PD = FORMULIR).
+ */
+const KANAL_SEED: Partial<Record<KodePD, LangkahJejak['kanal']>> = { CC112: 'WEBHOOK', DPKP: 'WEBHOOK', DSDABM: 'WEBHOOK' };
 
 const petugasLapor = (pd: KodePD) => (pd === 'CC112' ? 'Operator CC112' : 'Operator Pusdalops');
 
@@ -152,16 +231,17 @@ export function buatSeed(sekarang: number): DataSeed {
     teks: string,
     tinggi: number | undefined,
     spek: LangkahSpek[],
+    jenisTetap?: JenisKejadian,
   ) {
     const hasil = hasilSeed(e);
     const pdLapor: KodePD = sumber === 'CC112' ? 'CC112' : 'BPBD';
     const lapor: LangkahJejak = {
       id: idLangkah(), event_id, langkah: 'LAPOR', pd: pdLapor, waktu: isoWIB(tLapor),
-      petugas: petugasLapor(pdLapor), kanal: 'FORMULIR', label_data: 'CONTOH',
+      petugas: petugasLapor(pdLapor), kanal: pdLapor === 'CC112' ? 'WEBHOOK' : 'FORMULIR', label_data: 'CONTOH',
     };
     const rinci: LangkahJejak[] = spek.map(([l, pd, menit, petugas, asset_id]) => ({
       id: idLangkah(), event_id, langkah: l, pd, waktu: isoWIB(tLapor + menit * 60_000), petugas,
-      asset_id, kanal: pd === 'DPKP' ? 'WEBHOOK' : 'FORMULIR', label_data: 'CONTOH',
+      asset_id, kanal: KANAL_SEED[pd] ?? 'FORMULIR', label_data: 'CONTOH',
     }));
     const semua = [lapor, ...rinci];
     langkah.push(...semua);
@@ -171,11 +251,11 @@ export function buatSeed(sekarang: number): DataSeed {
     });
     kejadian.push({
       event_id,
-      jenis: (tinggi ?? 0) >= 50 ? 'BANJIR' : 'GENANGAN',
+      jenis: jenisTetap ?? ((tinggi ?? 0) >= 50 ? 'BANJIR' : 'GENANGAN'),
       status: semua.some((s) => s.langkah === 'SELESAI') ? 'SELESAI' : semua.some((s) => s.langkah === 'SURUT') ? 'SURUT' : 'AKTIF',
       h3_cell: hasil.h3_cell, lat: e.lat, lng: e.lng, kelurahan_code: e.kelurahan_code,
       waktu_lapor: isoWIB(tLapor), laporan_ids: [lap_id],
-      aset_terdekat: asetTerdekat(e, ASET, ['RUMAH_POMPA'], { radius_m: PARAMS.RADIUS_ASET_M, maks: PARAMS.ASET_TERDEKAT_MAKS }).map(
+      aset_terdekat: asetTerdekat(e, ASET, jenisTetap && jenisTetap !== 'GENANGAN' ? ['POS_PANTAU'] : ['RUMAH_POMPA'], { radius_m: PARAMS.RADIUS_ASET_M, maks: PARAMS.ASET_TERDEKAT_MAKS }).map(
         (x) => x.aset.asset_id,
       ),
       label_data: 'CONTOH',
@@ -229,6 +309,64 @@ export function buatSeed(sekarang: number): DataSeed {
       a.tinggi,
       a.langkah,
     );
+  }
+
+  // --- kejadian aktif jenis lain (multi-bencana, sesuai kategori dataset BPBD 2026)
+  for (const a of AKTIF_LAIN) {
+    const tLapor = sekarang - a.umur * 60_000;
+    const tgl = tanggalKunci(tLapor);
+    tambahKejadian(
+      `SBY-${tgl}-${String(a.no).padStart(4, '0')}`,
+      `LAP-${tgl}-${String(a.noLaporan).padStart(4, '0')}`,
+      cariEntri(a.spot),
+      tLapor,
+      a.sumber,
+      a.teks,
+      a.tinggi,
+      a.langkah,
+      a.jenis,
+    );
+  }
+
+  // --- riwayat 90 hari jenis lain: tersebar di kelurahan/jalan (CONTOH, untuk peta rawan dan analisis pos)
+  const rng2 = acak(777);
+  const kelurahan = GAZETTEER.filter((e) => e.jenis === 'KELURAHAN');
+  const jalan = GAZETTEER.filter((e) => e.jenis === 'JALAN');
+  for (const [jenis, jumlah] of RIWAYAT_LAIN) {
+    const info = infoJenis(jenis);
+    for (let k = 0; k < jumlah; k++) {
+      const sumberTitik = jenis === 'KECELAKAAN' || jenis === 'POHON_TUMBANG' ? jalan : kelurahan;
+      // condong ke sebagian kecil titik agar terbentuk "titik rawan berulang"
+      const idx = Math.floor(Math.pow(rng2(), 1.8) * sumberTitik.length);
+      const e = sumberTitik[(idx * 7 + jumlah) % sumberTitik.length];
+      const hari = 2 + Math.floor(rng2() * 87);
+      const tengahMalamWIB = Math.floor((sekarang + 7 * 3600_000) / 86400_000) * 86400_000 - 7 * 3600_000;
+      const tLapor = tengahMalamWIB - hari * 86400_000 + (7 + Math.floor(rng2() * 14)) * 3600_000 + Math.floor(rng2() * 60) * 60_000;
+      const tgl = tanggalKunci(tLapor);
+      const n = (pakai.get(tgl) ?? Math.floor(rng2() * 12)) + 1 + Math.floor(rng2() * 3);
+      pakai.set(tgl, n);
+      const pdUnit = info.langkah.BERANGKAT!.pd[0];
+      const brk = 2 + Math.floor(rng2() * info.batas.berangkat);
+      const tb = brk + 4 + Math.floor(rng2() * info.batas.tiba * 0.8);
+      const atasi = tb + 10 + Math.floor(rng2() * info.batas.teratasi * 0.7);
+      const spek: LangkahSpek[] = [
+        ['BERANGKAT', pdUnit, brk, 'Unit lapangan'],
+        ['TIBA', pdUnit, tb, 'Unit lapangan'],
+        ['SURUT', info.langkah.SURUT!.pd[0], atasi, 'Petugas lapangan'],
+        ['SELESAI', 'BPBD', atasi + 20 + Math.floor(rng2() * 30), 'Operator Pusdalops'],
+      ];
+      tambahKejadian(
+        `SBY-${tgl}-${String(n).padStart(4, '0')}`,
+        `LAP-${tgl}-${String(n * 2).padStart(4, '0')}`,
+        e,
+        tLapor,
+        rng2() < 0.7 ? 'CC112' : 'WARGA_WA',
+        `${info.label} di ${namaEntri(e)}`,
+        undefined,
+        spek,
+        jenis,
+      );
+    }
   }
 
   // --- padanan ID: DPKP dan DSDABM sudah dipetakan, Dinsos belum (brief)

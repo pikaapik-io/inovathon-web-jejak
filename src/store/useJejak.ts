@@ -20,6 +20,8 @@ export const KUNCI_PENYIMPANAN = 'jejak-demo-v1';
 
 export const NAMA_PERAN: Record<Peran, string> = {
   OPERATOR: 'Operator Pusdalops',
+  PIMPINAN: 'Pimpinan BPBD',
+  TRC: 'Tim Reaksi Cepat BPBD',
   DSDABM: 'Petugas DSDABM',
   DPKP: 'Petugas DPKP',
   DINSOS: 'Petugas Dinsos',
@@ -28,6 +30,8 @@ export const NAMA_PERAN: Record<Peran, string> = {
 
 export const PD_DARI_PERAN: Record<Peran, KodePD> = {
   OPERATOR: 'BPBD',
+  PIMPINAN: 'BPBD',
+  TRC: 'BPBD',
   DSDABM: 'DSDABM',
   DPKP: 'DPKP',
   DINSOS: 'DINSOS',
@@ -123,7 +127,7 @@ export const useJejak = create<StateJejak>()(
           waktu: isoWIB(input.waktu_lapor),
           petugas: pd === 'CC112' ? 'Operator CC112' : NAMA_PERAN[s.peran],
           catatan: `Laporan ${lap_id} (${input.sumber})`,
-          kanal: 'FORMULIR',
+          kanal: pd === 'CC112' ? 'WEBHOOK' : 'FORMULIR',
           label_data: 'CONTOH',
         };
         set({
@@ -151,7 +155,7 @@ export const useJejak = create<StateJejak>()(
               waktu: isoWIB(input.waktu_lapor),
               petugas: pd === 'CC112' ? 'Operator CC112' : NAMA_PERAN[s.peran],
               catatan: `Laporan susulan ${lap_id} digabung (laporan ganda)`,
-              kanal: 'FORMULIR',
+              kanal: pd === 'CC112' ? 'WEBHOOK' : 'FORMULIR',
               label_data: 'CONTOH',
             },
           ],
@@ -223,7 +227,7 @@ export const useJejak = create<StateJejak>()(
     }),
     {
       name: KUNCI_PENYIMPANAN,
-      version: 1,
+      version: 2,
       storage: createJSONStorage(() => localStorage),
       partialize: (s): DataJejak => ({
         dibuat: s.dibuat,

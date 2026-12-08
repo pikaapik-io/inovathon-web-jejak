@@ -3,9 +3,11 @@ import Layout from './components/Layout';
 import Analisis from './pages/Analisis';
 import BukuJejak from './pages/BukuJejak';
 import BukuJejakIndeks from './pages/BukuJejakIndeks';
+import CaraKerja from './pages/CaraKerja';
 import Dasbor from './pages/Dasbor';
 import GerbangMutu from './pages/GerbangMutu';
 import Lapor from './pages/Lapor';
+import Masuk from './pages/Masuk';
 import ModePD from './pages/ModePD';
 import Registri from './pages/Registri';
 
@@ -21,7 +23,9 @@ export default function App() {
           <Route path="/mutu" element={<GerbangMutu />} />
           <Route path="/registri" element={<Registri />} />
           <Route path="/analisis" element={<Analisis />} />
+          <Route path="/cara-kerja" element={<CaraKerja />} />
         </Route>
+        <Route path="/masuk" element={<Masuk />} />
         <Route path="/pd/:kode" element={<ModePD />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

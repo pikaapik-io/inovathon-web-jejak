@@ -1,8 +1,9 @@
+import { infoJenis, infoLangkah, langkahJenis } from '../config/jenis';
 import { NAMA_PD, PARAMS } from '../config/params';
 import { asetPerId } from '../data';
 import { PERINGKAT_STATUS, type HasilSLA } from '../lib/sla';
 import { formatMenit, jamWIB, menitAntara } from '../lib/waktu';
-import type { Langkah, LangkahJejak } from '../types';
+import type { JenisKejadian, Langkah, LangkahJejak } from '../types';
 import { ChipPD } from './ui';
 
 const NAMA_LANGKAH: Record<Langkah, string> = {
@@ -14,7 +15,8 @@ const NAMA_LANGKAH: Record<Langkah, string> = {
   BANTUAN: 'Bantuan',
   SELESAI: 'Selesai',
 };
-export const namaLangkah = (l: Langkah) => NAMA_LANGKAH[l];
+/** Nama langkah; dengan jenis kejadian memakai istilah jenis itu (mis. SURUT pada kebakaran = "Api padam"). */
+export const namaLangkah = (l: Langkah, jenis?: JenisKejadian) => (jenis ? infoLangkah(jenis, l).label : NAMA_LANGKAH[l]);
 
 type Baris =
   | { tipe: 'ada'; e: LangkahJejak }
@@ -31,17 +33,21 @@ export default function Linimasa({
   sla,
   ringkas = false,
   tidakUrut,
+  jenis,
 }: {
   langkah: LangkahJejak[];
   sla: HasilSLA[];
   ringkas?: boolean;
   tidakUrut?: Set<string>;
+  jenis?: JenisKejadian;
 }) {
   const baris: Baris[] = [];
-  for (const l of PARAMS.URUTAN_LANGKAH) {
+  const urutan = jenis ? langkahJenis(jenis) : PARAMS.URUTAN_LANGKAH;
+  const opsional = jenis ? infoJenis(jenis).opsional : PARAMS.LANGKAH_OPSIONAL;
+  for (const l of urutan) {
     const ada = langkah.filter((s) => s.langkah === l).sort((a, b) => Date.parse(a.waktu) - Date.parse(b.waktu));
     if (ada.length) baris.push(...ada.map((e) => ({ tipe: 'ada' as const, e })));
-    else baris.push({ tipe: 'tunggu', langkah: l, opsional: PARAMS.LANGKAH_OPSIONAL.includes(l) });
+    else baris.push({ tipe: 'tunggu', langkah: l, opsional: opsional.includes(l) });
   }
 
   // Versi ringkas (dasbor): langkah tercatat + satu langkah wajib berikutnya yang ditunggu.
@@ -67,7 +73,7 @@ export default function Linimasa({
               <span className={`absolute left-0 top-1.5 h-[11px] w-[11px] rounded-full ${salahUrut ? 'bg-warn' : 'bg-ink'}`} />
               <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                 <span className="tabular font-semibold">{jamWIB(b.e.waktu)}</span>
-                <span className="font-semibold">{namaLangkah(b.e.langkah)}</span>
+                <span className="font-semibold">{namaLangkah(b.e.langkah, jenis)}</span>
                 <ChipPD pd={b.e.pd} />
                 {durasi !== null && (
                   <span className="tabular text-[12px] text-muted">{durasi >= 0 ? `+${formatMenit(durasi)}` : `${formatMenit(-durasi)} lebih awal`}</span>
@@ -99,9 +105,9 @@ export default function Linimasa({
             />
             <div className={`flex flex-wrap items-center gap-x-2 ${warna}`}>
               <span className="tabular">—</span>
-              <span className="font-semibold">{namaLangkah(b.langkah)}</span>
+              <span className="font-semibold">{namaLangkah(b.langkah, jenis)}</span>
               <span className="text-[12px]">
-                {b.opsional ? 'opsional · ' : ''}menunggu {PARAMS.PD_LANGKAH[b.langkah].map((p) => NAMA_PD[p]).join('/')}
+                {b.opsional ? 'opsional · ' : ''}menunggu {(jenis ? infoLangkah(jenis, b.langkah).pd : PARAMS.PD_LANGKAH[b.langkah]).map((p) => NAMA_PD[p]).join('/')}
               </span>
             </div>
           </li>

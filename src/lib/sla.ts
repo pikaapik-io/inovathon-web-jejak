@@ -1,7 +1,8 @@
 // M4 Buku Jejak — hitung SLA, urutan langkah, dan peringatan.
 
+import { infoJenis, infoLangkah, langkahJenis } from '../config/jenis';
 import { PARAMS } from '../config/params';
-import type { Kejadian, KodePD, Langkah, LangkahJejak, StatusKejadian } from '../types';
+import type { JenisKejadian, Kejadian, KodePD, Langkah, LangkahJejak, StatusKejadian } from '../types';
 
 export type KodeSLA = keyof typeof PARAMS.SLA;
 export type StatusSLA = 'BELUM_MULAI' | 'NORMAL' | 'KUNING' | 'MERAH';
@@ -37,9 +38,21 @@ export function statusDariDurasi(durasi: number, target: number): StatusSLA {
   return 'NORMAL';
 }
 
-export function hitungSLA(langkah: LangkahJejak[], sekarang: number): HasilSLA[] {
+/** Batas per jenis kejadian (tanpa jenis = genangan, sesuai brief). */
+function targetSLA(kode: KodeSLA, jenis?: JenisKejadian): { menit: number; label: string } {
+  const dasar = PARAMS.SLA[kode];
+  if (!jenis) return { menit: dasar.menit, label: dasar.label };
+  const b = infoJenis(jenis).batas;
+  if (kode === 'RESPONS') return { menit: b.berangkat, label: dasar.label };
+  if (kode === 'TIBA') return { menit: b.tiba, label: dasar.label };
+  if (kode === 'SURUT') return { menit: b.teratasi, label: infoLangkah(jenis, 'SURUT').label };
+  return { menit: dasar.menit, label: dasar.label };
+}
+
+export function hitungSLA(langkah: LangkahJejak[], sekarang: number, jenis?: JenisKejadian): HasilSLA[] {
   return (Object.keys(PARAMS.SLA) as KodeSLA[]).map((kode) => {
-    const { dari, ke, menit, label } = PARAMS.SLA[kode];
+    const { dari, ke } = PARAMS.SLA[kode];
+    const { menit, label } = targetSLA(kode, jenis);
     const tDari = waktuPertama(langkah, dari);
     if (tDari === null) {
       return { kode, label, dari, ke, target_menit: menit, durasi_menit: null, selesai: false, status: 'BELUM_MULAI', rasio: 0 };
@@ -114,7 +127,15 @@ export function statusDariLangkah(langkah: LangkahJejak[]): StatusKejadian {
 }
 
 /** Langkah baku berikutnya yang ditunggu (langkah opsional dilewati). */
-export function langkahDitunggu(langkah: LangkahJejak[]): { langkah: Langkah; pd: KodePD[] } | null {
+export function langkahDitunggu(langkah: LangkahJejak[], jenis?: JenisKejadian): { langkah: Langkah; pd: KodePD[] } | null {
+  if (jenis) {
+    const info = infoJenis(jenis);
+    for (const l of langkahJenis(jenis)) {
+      if (info.opsional.includes(l)) continue;
+      if (!langkah.some((s) => s.langkah === l)) return { langkah: l, pd: info.langkah[l]!.pd };
+    }
+    return null;
+  }
   for (const l of PARAMS.URUTAN_LANGKAH) {
     if (PARAMS.LANGKAH_OPSIONAL.includes(l)) continue;
     if (!langkah.some((s) => s.langkah === l)) return { langkah: l, pd: PARAMS.PD_LANGKAH[l] };
@@ -123,8 +144,8 @@ export function langkahDitunggu(langkah: LangkahJejak[]): { langkah: Langkah; pd
 }
 
 /** Langkah berikutnya untuk satu PD di Mode PD: setelah langkah terakhir yang dicatat PD itu. */
-export function langkahBerikutnyaPD(langkah: LangkahJejak[], pd: KodePD): Langkah | null {
-  const urutanPD = PARAMS.MODE_PD_LANGKAH[pd] ?? [];
+export function langkahBerikutnyaPD(langkah: LangkahJejak[], pd: KodePD, jenis?: JenisKejadian): Langkah | null {
+  const urutanPD = (jenis ? infoJenis(jenis).modePD[pd] : PARAMS.MODE_PD_LANGKAH[pd]) ?? [];
   let terakhir = -1;
   urutanPD.forEach((l, i) => {
     if (langkah.some((s) => s.pd === pd && s.langkah === l)) terakhir = i;
@@ -158,7 +179,11 @@ export function peringatanSLA(kejadian: Kejadian, sla: HasilSLA[]): PeringatanSL
         kode: s.kode,
         status: s.status as 'KUNING' | 'MERAH',
         menit,
-        pesan: `${kejadian.event_id}: ${KALIMAT[s.kode](menit)}`,
+        pesan: `${kejadian.event_id}: ${
+          s.kode === 'SURUT' && kejadian.jenis !== 'GENANGAN' && kejadian.jenis !== 'BANJIR'
+            ? `${menit} menit, ${s.label.toLowerCase()} belum tercatat`
+            : KALIMAT[s.kode](menit)
+        }`,
       };
     })
     .sort((a, b) => PERINGKAT_STATUS[b.status] - PERINGKAT_STATUS[a.status] || b.menit - a.menit);

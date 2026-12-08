@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import Ikon from '../components/Ikon';
 import { namaLangkah } from '../components/Linimasa';
 import { ChipSLA, ChipStatusKejadian, Kartu } from '../components/ui';
+import { infoJenis } from '../config/jenis';
 import { NAMA_PD } from '../config/params';
 import { urutAktif, useRingkasanKejadian, useSekarang } from '../hooks/useData';
 import { formatUmur, tanggalJamWIB } from '../lib/waktu';
@@ -42,6 +44,7 @@ export default function BukuJejakIndeks() {
           <tr>
             <th>event_id</th>
             <th>Status</th>
+            <th>Jenis</th>
             <th>Kelurahan</th>
             <th>Waktu lapor</th>
             <th>Umur</th>
@@ -62,12 +65,18 @@ export default function BukuJejakIndeks() {
                 <ChipStatusKejadian status={r.k.status} />
               </td>
               <td>
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                  <Ikon nama={infoJenis(r.k.jenis).ikon} ukuran={14} />
+                  {infoJenis(r.k.jenis).label}
+                </span>
+              </td>
+              <td>
                 {r.kelurahan}
                 <div className="text-[12px] text-muted">{r.kecamatan}</div>
               </td>
               <td className="tabular">{tanggalJamWIB(r.k.waktu_lapor)}</td>
               <td className="tabular">{r.k.status === 'SELESAI' ? '—' : formatUmur(sekarang - Date.parse(r.k.waktu_lapor))}</td>
-              <td>{r.terakhir ? `${namaLangkah(r.terakhir.langkah)} · ${NAMA_PD[r.terakhir.pd]}` : '—'}</td>
+              <td>{r.terakhir ? `${namaLangkah(r.terakhir.langkah, r.k.jenis)} · ${NAMA_PD[r.terakhir.pd]}` : '—'}</td>
               <td>{r.k.status === 'SELESAI' ? <span className="text-muted">selesai</span> : <ChipSLA status={r.ringkas.status} label={r.ringkas.kritis?.label} menit={r.ringkas.kritis?.durasi_menit} />}</td>
               <td className="tabular">{r.k.laporan_ids.length}</td>
             </tr>
