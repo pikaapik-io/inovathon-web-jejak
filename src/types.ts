@@ -26,7 +26,7 @@ export interface KandidatLokasi {
 }
 
 /** Cara lokasi akhirnya ditetapkan (tambahan, untuk jejak audit). */
-export type MetodeLokasi = 'OTOMATIS' | 'PILIH_KANDIDAT' | 'KLIK_PETA' | 'CARI_GAZETTEER' | 'SEED';
+export type MetodeLokasi = 'OTOMATIS' | 'PILIH_KANDIDAT' | 'KLIK_PETA' | 'CARI_GAZETTEER' | 'KOORDINAT' | 'SEED';
 
 export interface HasilGeocode {
   lat: number;
@@ -216,6 +216,8 @@ export interface EntriGazetteer {
   sumber?: string;
   osm_ref?: string;
   panjang_ruas_m?: number;
+  /** tambahan: jenis tempat untuk entri dari gazetteer seluruh kota (sekolah, pasar, kampung, …) */
+  kategori?: string;
 }
 
 export interface Wilayah {

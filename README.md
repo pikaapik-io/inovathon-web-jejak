@@ -38,6 +38,18 @@ Belum dikerjakan: rekap otomatis per kejadian dan bulanan (P1), Supabase Realtim
    - Cocokan terpanjang menang: "dukuh pakis" → Kel. Dukuh Pakis, bukan Kel. Pakis.
    - Arah mata angin sesudah nama tempat ikut dihitung sebagai bagian nama ("Krembangan Utara").
    - **Aturan ambigu**: kandidat berjauhan (> 300 m) dengan keyakinan mirip dikali 0,8. Tanpa aturan ini, nama jalan yang cocok persis langsung bernilai 0,85 (TINGGI), sehingga contoh no. 3 (Ahmad Yani) tidak akan pernah SEDANG.
+   - **Lokasi berlapis di Catat Laporan** (`geocodeBerlapis`, `src/lib/koordinat.ts`):
+     1. Koordinat dari pelapor (share-lokasi WhatsApp, tautan Google Maps/OSM, angka desimal, derajat-menit-detik, plus code) dipakai langsung, keyakinan 1,0.
+     2. Gazetteer kurasi seperti di atas.
+     3. Bila belum TINGGI, cari juga di gazetteer seluruh kota (±21 ribu jalan dan tempat dari OSM). Hasil lapis ini tidak pernah diterima otomatis; operator memilih kandidat.
+     4. Klik peta atau kotak cari di peta, kapan saja.
+     - Kelurahan untuk titik bebas diambil dari poligon batas kelurahan; titik di luar batas kota ditolak.
+   - Aturan tambahan untuk daftar seluruh kota:
+     - Angka/angka romawi/huruf tunggal ("Gang II", "XXV") hanya dihitung bila berdekatan dengan nama jalannya, sehingga "rt 2" tidak menunjuk "Gang II".
+     - Kata umum di laporan ("jalan") tidak boleh cocok lewat salah ketik dengan nama khas ("Jagalan").
+     - Ejaan lama disamakan ("Kendjeran" = "Kenjeran").
+     - Kata nama yang ditemukan tidak berurutan dikali `FAKTOR_TIDAK_URUT`.
+     - Nama yang juga nama kecamatan ("Tandes") hanya mengurangi sedikit (`PENALTI_KECAMATAN_SAMA`).
 3. **Gerbang Mutu disamakan dengan proposal (Gambar 10: 73 = 71/89/95/91/20)**:
    - "57 dari 198 sel" ternyata grid bulan × jenis kejadian, jadi kelengkapan data panel dihitung dari grid itu.
    - Ketepatan waktu = porsi bulan berisi data valid × faktor kesegaran dari tabel brief.
@@ -56,7 +68,7 @@ Lihat `src/data/README.md`. Ringkasnya:
 
 - Kode wilayah berlabel AKTUAL (Kepmendagri 2025).
 - Gazetteer dan aset berlabel CONTOH, dari OpenStreetMap, dan **belum dicek visual**.
-- Tidak ada koordinat yang dikarang. Asal-usulnya bisa diulang dengan `scripts/build_data_osm.py`.
+- Tidak ada koordinat yang dikarang. Asal-usulnya bisa diulang dengan `scripts/build_data_osm.py` dan `scripts/build_gazetteer_luas.py` (gazetteer seluruh kota + batas kelurahan).
 
 ## Catatan demo
 

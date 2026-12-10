@@ -172,8 +172,8 @@ export default function Dasbor() {
           asetSorot={terpilih?.k.aset_terdekat}
         />
 
-        {/* ---------------- bilah situasi */}
-        <div className="pointer-events-none absolute inset-x-3 top-3 z-[600] flex items-start gap-3">
+        {/* ---------------- bilah situasi (di atas panel samping agar menu simulasi tidak tertutup panel kanan) */}
+        <div className="pointer-events-none absolute inset-x-3 top-3 z-[650] flex items-start gap-3">
           <section className="pointer-events-auto anim-masuk flex min-w-0 flex-1 items-center gap-4 rounded-xl bg-white/95 px-4 py-3 shadow-lg ring-1 ring-black/5 backdrop-blur">
             <span className="titik-denyut !h-3 !w-3" style={{ color: WARNA_NADA[nadaSituasi] }} />
             <div className="min-w-0 flex-1">
@@ -354,8 +354,9 @@ export default function Dasbor() {
 
         {/* ---------------- narasi simulasi */}
         {sim.berjalan && sim.adegan >= 0 && sim.daftar[sim.adegan] && (
-          <div className="pointer-events-none absolute bottom-16 left-1/2 z-[700] w-[min(540px,calc(100%-720px))] min-w-[340px] -translate-x-1/2">
-            <div key={sim.adegan} className="anim-masuk pointer-events-auto rounded-2xl bg-ink/95 px-5 py-4 text-white shadow-2xl">
+          // Diletakkan di celah antara panel kiri (330 px) dan panel kanan (350 px) agar tidak menimpa keduanya.
+          <div className="pointer-events-none absolute bottom-[92px] left-[354px] right-[374px] z-[700] flex justify-center">
+            <div key={sim.adegan} className="anim-masuk pointer-events-auto w-full max-w-[540px] rounded-2xl bg-ink/95 px-5 py-4 text-white shadow-2xl">
               <div className="flex items-start gap-3">
                 <span className="anim-letup mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15">
                   <Ikon nama={sim.daftar[sim.adegan].ikon} ukuran={18} />

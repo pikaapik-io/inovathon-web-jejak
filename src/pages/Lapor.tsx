@@ -1,20 +1,33 @@
-import Fuse from 'fuse.js';
 import { JENIS, URUTAN_JENIS } from '../config/jenis';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import PetaH3, { type SelPeta, type TitikPeta } from '../components/PetaH3';
 import { ChipPita, Kartu } from '../components/ui';
 import { PARAMS } from '../config/params';
-import { ASET, GAZETTEER, namaEntri } from '../data';
+import { ASET, GARIS_KOTA, namaEntri } from '../data';
 import { CONTOH_LAPORAN } from '../data/contohLaporan';
+import { muatGazetteerLuas } from '../data/gazetteerLuas';
 import { useSekarang } from '../hooks/useData';
 import { cariDuplikat } from '../lib/dedup';
-import { geocode, hasilDariEntri, hasilDariKandidat, hasilManual, type AnalisisGeocode } from '../lib/geocode';
+import {
+  analisisKoordinat,
+  cariTempat,
+  entriDariId,
+  geocodeBerlapis,
+  hasilDariEntri,
+  hasilDariKandidat,
+  hasilKoordinat,
+  hasilManual,
+  indeksSeluruhKota,
+  type AnalisisGeocode,
+  type EntriTerindeks,
+} from '../lib/geocode';
 import { asetTerdekat, formatJarak } from '../lib/geo';
+import { bacaKoordinat, NAMA_ASAL } from '../lib/koordinat';
 import { ambilTinggiCm } from '../lib/teks';
 import { dariInputWIB, keInputWIB, selisihKata } from '../lib/waktu';
 import { useJejak, useToast, type InputLaporan } from '../store/useJejak';
-import type { HasilGeocode, Kejadian, SumberLaporan } from '../types';
+import type { EntriGazetteer, HasilGeocode, Kejadian, SumberLaporan } from '../types';
 
 const NAMA_SUMBER: Record<SumberLaporan, string> = {
   CC112: 'Command Center 112',
@@ -27,9 +40,16 @@ const NAMA_METODE: Record<string, string> = {
   OTOMATIS: 'diterima otomatis (pita TINGGI)',
   PILIH_KANDIDAT: 'dipilih operator dari kandidat',
   KLIK_PETA: 'ditunjuk operator di peta',
-  CARI_GAZETTEER: 'dipilih operator dari gazetteer',
+  CARI_GAZETTEER: 'dipilih operator dari daftar tempat',
+  KOORDINAT: 'dari koordinat yang dikirim pelapor',
   SEED: 'data seed',
 };
+
+/** Contoh isian kolom titik (titik di Kel. Babat Jerawat, Pakal: jauh dari daftar tempat kurasi). */
+const CONTOH_TITIK = 'https://maps.google.com/?q=-7.236300,112.629000';
+
+const ketJenis = (e: Pick<EntriGazetteer, 'jenis' | 'kategori'>) =>
+  e.kategori ?? (e.jenis === 'JALAN' ? 'jalan' : e.jenis === 'KELURAHAN' ? 'kelurahan' : 'tempat');
 
 const koma = (x: number) => x.toFixed(2).replace('.', ',');
 
@@ -57,12 +77,6 @@ function MeteranKeyakinan({ nilai }: { nilai: number }) {
   );
 }
 
-const fuse = new Fuse(GAZETTEER, {
-  keys: ['nama', 'alias', 'segmen', 'kelurahan_nama'],
-  threshold: PARAMS.FUSE_THRESHOLD,
-  ignoreLocation: true,
-});
-
 export default function Lapor() {
   const navigasi = useNavigate();
   const kejadian = useJejak((s) => s.kejadian);
@@ -82,14 +96,32 @@ export default function Lapor() {
   const [hasil, setHasil] = useState<HasilGeocode | null>(null);
   const [modeKlik, setModeKlik] = useState(false);
   const [cari, setCari] = useState('');
+  const [titikTeks, setTitikTeks] = useState('');
   const aksiRef = useRef<HTMLDivElement>(null);
+
+  // Gazetteer seluruh kota (±21 ribu jalan dan tempat, OSM) dimuat sesudah halaman tampil.
+  const [luas, setLuas] = useState<{ indeks: EntriTerindeks[]; jumlah: number } | 'memuat' | 'gagal'>('memuat');
+  useEffect(() => {
+    let hidup = true;
+    muatGazetteerLuas()
+      .then((l) => hidup && setLuas({ indeks: indeksSeluruhKota(l), jumlah: l.length }))
+      .catch(() => hidup && setLuas('gagal'));
+    return () => {
+      hidup = false;
+    };
+  }, []);
+  const indeksLuas = typeof luas === 'object' ? luas.indeks : undefined;
 
   const waktuMs = waktuManual ? dariInputWIB(waktuManual) : sekarang;
   const duplikat = useMemo(() => (hasil ? cariDuplikat(hasil, waktuMs, kejadian) : []), [hasil, waktuMs, kejadian]);
-  const hasilCari = cari.trim().length >= 3 ? fuse.search(cari.trim()).slice(0, 6) : [];
+  const hasilCari = useMemo(() => (cari.trim().length >= 3 ? cariTempat(cari, indeksLuas) : []), [cari, indeksLuas]);
+
+  // Kolom titik dari pelapor dibaca langsung saat diketik/ditempel.
+  const bacaanTitik = useMemo(() => bacaKoordinat(titikTeks), [titikTeks]);
+  const titikSiap = bacaanTitik && 'titik' in bacaanTitik ? hasilKoordinat(bacaanTitik.titik) : null;
 
   useEffect(() => {
-    if (analisis) aksiRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (analisis || hasil) aksiRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }, [analisis, hasil, duplikat.length]);
 
   function bersihkan() {
@@ -106,22 +138,60 @@ export default function Lapor() {
     setDeskripsi('');
     setTinggi('');
     setWaktuManual(null);
+    setTitikTeks('');
     bersihkan();
   }
 
   function terjemahkan() {
+    if (!teks.trim() && !titikTeks.trim()) return;
+    const cm = ambilTinggiCm(teks);
+    if (!tinggi && cm) setTinggi(String(cm));
+    setCari('');
+    // 1. Koordinat / tautan peta / plus code (kolom titik dulu, lalu teks laporan): paling pasti.
+    const bacaan = [bacaKoordinat(titikTeks), bacaKoordinat(teks)].find((b) => b && 'titik' in b);
+    if (bacaan && 'titik' in bacaan) {
+      const a = analisisKoordinat(teks.trim() || titikTeks.trim(), bacaan.titik);
+      if ('galat' in a) {
+        tampilkan(a.galat, 'galat');
+        return;
+      }
+      setAnalisis(a);
+      setHasil(a.hasil);
+      setModeKlik(false);
+      return;
+    }
+    const galatTitik = [bacaKoordinat(titikTeks), bacaKoordinat(teks)].find((b) => b && 'galat' in b);
+    if (galatTitik && 'galat' in galatTitik) tampilkan(galatTitik.galat, 'galat');
     if (!teks.trim()) return;
-    const a = geocode(teks);
+    // 2. Nama tempat: gazetteer kurasi, lalu gazetteer seluruh kota.
+    const a = geocodeBerlapis(teks, indeksLuas);
     setAnalisis(a);
     setHasil(a.hasil);
     setModeKlik(a.pita === 'RENDAH');
-    setCari('');
-    const cm = ambilTinggiCm(teks);
-    if (!tinggi && cm) setTinggi(String(cm));
   }
 
+  function pakaiTitik() {
+    if (!bacaanTitik || !('titik' in bacaanTitik)) return;
+    const a = analisisKoordinat(teks.trim() || titikTeks.trim(), bacaanTitik.titik);
+    if ('galat' in a) {
+      tampilkan(a.galat, 'galat');
+      return;
+    }
+    setAnalisis(a);
+    setHasil(a.hasil);
+    setModeKlik(false);
+    setCari('');
+  }
+
+  function pilihDariCari(e: EntriGazetteer) {
+    setHasil(hasilDariEntri(e, analisis?.kandidat ?? []));
+    setModeKlik(false);
+    setCari('');
+  }
+
+  // Peta bisa diklik kapan saja selama titik belum ditetapkan; sesudahnya lewat "Ubah titik".
   function klikPeta(lat: number, lng: number) {
-    if (!modeKlik) return;
+    if (hasil && !modeKlik) return;
     const m = hasilManual(lat, lng, analisis?.kandidat ?? []);
     if ('galat' in m) {
       tampilkan(m.galat, 'galat');
@@ -134,7 +204,7 @@ export default function Lapor() {
   function input(): InputLaporan {
     return {
       sumber,
-      teks_alamat: teks.trim(),
+      teks_alamat: teks.trim() || titikTeks.trim() || (hasil ? hasil.cocok_dengan : ''),
       deskripsi: deskripsi.trim(),
       tinggi_genangan_cm: tinggi ? Number(tinggi) : undefined,
       waktu_lapor: waktuManual ? dariInputWIB(waktuManual) : Date.now(),
@@ -236,9 +306,60 @@ export default function Lapor() {
                   setTeks(e.target.value);
                   bersihkan();
                 }}
-                placeholder='contoh: "banjir depan SD Kertajaya gang 3"'
+                placeholder='contoh: "banjir depan SD Kertajaya gang 3" atau "pohon tumbang jl manukan lor 4 tandes"'
               />
             </label>
+            <div>
+              <div className="flex items-baseline justify-between">
+                <span className="label-isian">Titik dari pelapor (bila ada)</span>
+                {!titikTeks && (
+                  <button className="text-[11px] font-semibold text-muted underline hover:text-ink" onClick={() => setTitikTeks(CONTOH_TITIK)}>
+                    isi contoh
+                  </button>
+                )}
+              </div>
+              <input
+                className="isian"
+                value={titikTeks}
+                onChange={(e) => {
+                  setTitikTeks(e.target.value);
+                  bersihkan();
+                }}
+                placeholder="tempel share-lokasi WhatsApp, tautan Google Maps, -7.2575, 112.7521, atau plus code"
+              />
+              {titikTeks.trim() && (
+                <div
+                  className={`mt-1 flex items-center gap-2 rounded-md px-2 py-1.5 text-[12px] ${
+                    titikSiap && !('galat' in titikSiap) ? 'bg-paper' : 'bg-accent-soft text-accent'
+                  }`}
+                >
+                  {titikSiap && !('galat' in titikSiap) && bacaanTitik && 'titik' in bacaanTitik ? (
+                    <>
+                      <span className="min-w-0 flex-1">
+                        <b>Terbaca dari {NAMA_ASAL[bacaanTitik.titik.asal]}:</b>{' '}
+                        <span className="tabular">
+                          {titikSiap.lat.toFixed(5)}, {titikSiap.lng.toFixed(5)}
+                        </span>{' '}
+                        · Kel. {titikSiap.kelurahan_nama}, Kec. {titikSiap.kecamatan_nama}
+                      </span>
+                      {hasil?.metode !== 'KOORDINAT' && (
+                        <button className="tombol tombol-kecil shrink-0" onClick={pakaiTitik}>
+                          Pakai titik ini
+                        </button>
+                      )}
+                    </>
+                  ) : (
+                    <span>
+                      {titikSiap && 'galat' in titikSiap
+                        ? titikSiap.galat
+                        : bacaanTitik && 'galat' in bacaanTitik
+                          ? bacaanTitik.galat
+                          : 'Belum terbaca sebagai koordinat. Contoh: -7.2575, 112.7521 · tautan maps.google.com/?q=… · 7°15\'27"S 112°45\'07"E · P6V2+4X'}
+                    </span>
+                  )}
+                </div>
+              )}
+            </div>
             <div className="grid grid-cols-[minmax(0,1fr)_92px_112px] gap-2">
               <label>
                 <span className="label-isian">Deskripsi</span>
@@ -261,83 +382,85 @@ export default function Lapor() {
               </label>
             </div>
             <div className="flex gap-2">
-              <button className="tombol flex-1" onClick={terjemahkan} disabled={!teks.trim()}>
+              <button className="tombol flex-1" onClick={terjemahkan} disabled={!teks.trim() && !titikTeks.trim()}>
                 Terjemahkan lokasi
               </button>
               <button
                 className="tombol tombol-garis"
                 onClick={() => {
                   setTeks('');
+                  setTitikTeks('');
                   bersihkan();
                 }}
               >
                 Bersihkan
               </button>
             </div>
+            <p className="text-[11px] leading-snug text-muted">
+              Urutan pencarian: koordinat/tautan dari pelapor → daftar kurasi (landmark, jalan rawan, 153 kelurahan) →{' '}
+              {luas === 'memuat'
+                ? 'memuat daftar jalan & tempat seluruh kota…'
+                : luas === 'gagal'
+                  ? 'daftar seluruh kota gagal dimuat'
+                  : `${luas.jumlah.toLocaleString('id-ID')} jalan & tempat seluruh kota (OpenStreetMap, data contoh)`}{' '}
+              → klik peta.
+            </p>
           </div>
         </Kartu>
 
-        {analisis && (
-          <Kartu judul="Hasil penerjemah lokasi" aksi={<ChipPita pita={analisis.pita} />}>
+        {(analisis || hasil) && (
+          <Kartu judul="Hasil penerjemah lokasi" aksi={analisis && <ChipPita pita={analisis.pita} />}>
             <div className="space-y-3">
-              <div>
-                <div className="mb-1 flex items-baseline justify-between">
-                  <span className="text-[12px] text-muted">Keyakinan mesin</span>
-                  <span className="tabular text-[18px] font-bold">{koma(analisis.keyakinan)}</span>
-                </div>
-                <MeteranKeyakinan nilai={analisis.keyakinan} />
-              </div>
-
-              {analisis.pita === 'SEDANG' && !hasil && (
+              {analisis && (
                 <div>
-                  <p className="mb-1.5 text-[13px] font-semibold">Pilih salah satu kandidat (keyakinan sedang):</p>
+                  <div className="mb-1 flex items-baseline justify-between">
+                    <span className="text-[12px] text-muted">
+                      Keyakinan mesin
+                      {analisis.lapis === 'SELURUH_KOTA' && ' · daftar seluruh kota'}
+                      {analisis.lapis === 'KOORDINAT' && ' · koordinat pelapor'}
+                    </span>
+                    <span className="tabular text-[18px] font-bold">{koma(analisis.keyakinan)}</span>
+                  </div>
+                  <MeteranKeyakinan nilai={analisis.keyakinan} />
+                </div>
+              )}
+
+              {analisis && !hasil && analisis.kandidat.length > 0 && (analisis.pita === 'SEDANG' || analisis.lapis === 'SELURUH_KOTA') && (
+                <div>
+                  <p className="mb-1.5 text-[13px] font-semibold">
+                    {analisis.lapis === 'SELURUH_KOTA'
+                      ? 'Ditemukan di daftar jalan & tempat seluruh kota (OSM, belum diverifikasi). Pilih yang benar:'
+                      : 'Pilih salah satu kandidat (keyakinan sedang):'}
+                  </p>
                   <ul className="space-y-1.5">
-                    {analisis.kandidat.map((k, i) => (
-                      <li key={k.entri_id}>
-                        <button
-                          className="flex w-full items-start gap-2 rounded-md border border-line p-2 text-left hover:border-ink"
-                          onClick={() => k.entri_id && setHasil(hasilDariKandidat(analisis, k.entri_id))}
-                        >
-                          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ink text-[11px] font-bold text-white">{i + 1}</span>
-                          <span className="min-w-0 flex-1">
-                            <span className="block font-semibold">{k.nama}</span>
-                            <span className="text-[12px] text-muted">
-                              {k.jenis} · Kel. {k.kelurahan_nama}, Kec. {k.kecamatan_nama}
+                    {analisis.kandidat.map((k, i) => {
+                      const e = k.entri_id ? entriDariId(k.entri_id) : undefined;
+                      return (
+                        <li key={k.entri_id}>
+                          <button
+                            className="flex w-full items-start gap-2 rounded-md border border-line p-2 text-left hover:border-ink"
+                            onClick={() => k.entri_id && setHasil(hasilDariKandidat(analisis, k.entri_id))}
+                          >
+                            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ink text-[11px] font-bold text-white">{i + 1}</span>
+                            <span className="min-w-0 flex-1">
+                              <span className="block font-semibold">{k.nama}</span>
+                              <span className="text-[12px] text-muted">
+                                {e ? ketJenis(e) : k.jenis} · Kel. {k.kelurahan_nama}, Kec. {k.kecamatan_nama}
+                              </span>
                             </span>
-                          </span>
-                          <span className="tabular text-[13px] font-semibold">{koma(k.keyakinan)}</span>
-                        </button>
-                      </li>
-                    ))}
+                            <span className="tabular text-[13px] font-semibold">{koma(k.keyakinan)}</span>
+                          </button>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               )}
 
-              {!hasil && (analisis.pita === 'RENDAH' || modeKlik) && (
+              {analisis && !hasil && (analisis.pita === 'RENDAH' || modeKlik) && (
                 <div className="rounded-md border-2 border-dashed border-accent bg-accent-soft p-2.5 text-[13px]">
-                  <b className="text-accent">Klik lokasi di peta.</b> Penerjemah tidak cukup yakin; operator wajib menunjuk titik (jenis MANUAL,
-                  keyakinan 1,0).
-                </div>
-              )}
-
-              {!hasil && (
-                <div>
-                  <label className="label-isian">Atau cari tempat di gazetteer</label>
-                  <input className="isian" value={cari} onChange={(e) => setCari(e.target.value)} placeholder="ketik nama jalan, landmark, kelurahan…" />
-                  {hasilCari.length > 0 && (
-                    <ul className="mt-1 divide-y divide-line rounded-md border border-line">
-                      {hasilCari.map(({ item }) => (
-                        <li key={item.id}>
-                          <button className="w-full px-2 py-1.5 text-left hover:bg-paper" onClick={() => setHasil(hasilDariEntri(item, analisis.kandidat))}>
-                            <span className="font-semibold">{namaEntri(item)}</span>{' '}
-                            <span className="text-[12px] text-muted">
-                              {item.jenis} · {item.kelurahan_nama}
-                            </span>
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
+                  <b className="text-accent">Tunjuk lokasinya.</b> Penerjemah tidak cukup yakin. Klik titik di peta, cari nama tempat di kotak
+                  pencarian peta, atau minta pelapor mengirim share-lokasi WhatsApp lalu tempel tautannya di kolom <i>Titik dari pelapor</i>.
                 </div>
               )}
 
@@ -367,12 +490,12 @@ export default function Lapor() {
                       setModeKlik(true);
                     }}
                   >
-                    Ubah lokasi (klik peta)
+                    Ubah lokasi (klik peta atau cari)
                   </button>
                 </div>
               )}
 
-              {(analisis.kata_arah.length > 0 || analisis.catatan.length > 0) && (
+              {analisis && (analisis.kata_arah.length > 0 || analisis.catatan.length > 0) && (
                 <ul className="list-disc space-y-0.5 pl-4 text-[12px] text-muted">
                   {analisis.kata_arah.length > 0 && <li>Kata penunjuk arah dicatat, tidak dipakai mencocokkan: {analisis.kata_arah.join(', ')}</li>}
                   {analisis.catatan.map((c) => (
@@ -415,10 +538,10 @@ export default function Lapor() {
       </div>
 
       <Kartu
-        judul={modeKlik ? 'Klik lokasi di peta' : 'Peta'}
+        judul={hasil && !modeKlik ? 'Peta' : 'Peta · klik untuk menandai lokasi kejadian'}
         aksi={
-          !modeKlik &&
-          analisis && (
+          hasil &&
+          !modeKlik && (
             <button
               className="tombol tombol-garis tombol-kecil"
               onClick={() => {
@@ -426,14 +549,72 @@ export default function Lapor() {
                 setModeKlik(true);
               }}
             >
-              Tunjuk di peta
+              Ubah titik
             </button>
           )
         }
         isiClass="p-0"
         className="sticky top-[76px] h-[calc(100vh-96px)]"
       >
-        <PetaH3 sel={sel} aset={asetPeta} titik={titik} pusat={pusat} zoom={zoom} tinggi="100%" onKlikPeta={klikPeta} kursorSilang={modeKlik} />
+        <div className="relative h-full">
+          <PetaH3
+            sel={sel}
+            aset={asetPeta}
+            titik={titik}
+            pusat={pusat}
+            zoom={zoom}
+            tinggi="100%"
+            onKlikPeta={klikPeta}
+            kursorSilang={!hasil || modeKlik}
+            posisiZoom="bottomright"
+            garisBatas={GARIS_KOTA}
+          />
+          {(!hasil || modeKlik) && (
+            <div className="absolute left-3 top-3 z-[1100] w-[min(380px,calc(100%-24px))]">
+              <div className="flex items-center gap-2 rounded-lg bg-white px-3 shadow-lg ring-1 ring-black/10">
+                <span className="text-muted" aria-hidden>
+                  ⌕
+                </span>
+                <input
+                  className="min-w-0 flex-1 bg-transparent py-2.5 text-[14px] outline-none"
+                  value={cari}
+                  onChange={(e) => setCari(e.target.value)}
+                  placeholder="Cari jalan, sekolah, masjid, pasar, kampung, kelurahan…"
+                />
+                {cari && (
+                  <button className="text-[12px] text-muted hover:text-ink" onClick={() => setCari('')} aria-label="Hapus pencarian">
+                    ✕
+                  </button>
+                )}
+              </div>
+              {cari.trim().length >= 3 && (
+                <ul className="anim-masuk mt-1 max-h-[340px] divide-y divide-line overflow-auto rounded-lg bg-white shadow-xl ring-1 ring-black/10">
+                  {hasilCari.length === 0 && (
+                    <li className="px-3 py-2.5 text-[12px] text-muted">
+                      Tidak ditemukan{luas === 'memuat' ? ' (daftar seluruh kota masih dimuat)' : ''}. Klik langsung di peta.
+                    </li>
+                  )}
+                  {hasilCari.map((item) => (
+                    <li key={item.id}>
+                      <button className="w-full px-3 py-2 text-left hover:bg-paper" onClick={() => pilihDariCari(item)}>
+                        <span className="block text-[13px] font-semibold leading-tight">{namaEntri(item)}</span>
+                        <span className="text-[11px] text-muted">
+                          {ketJenis(item)} · Kel. {item.kelurahan_nama}, Kec. {item.kecamatan_nama}
+                          {item.id.startsWith('GZ-OSM') ? ' · OSM' : ''}
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
+          {(!hasil || modeKlik) && !cari && (
+            <div className="pointer-events-none absolute bottom-4 left-1/2 z-[1100] -translate-x-1/2 rounded-full bg-ink/90 px-4 py-2 text-[12px] font-semibold text-white shadow-lg">
+              Klik peta untuk menandai lokasi · garis putus-putus = batas Kota Surabaya
+            </div>
+          )}
+        </div>
       </Kartu>
     </div>
   );
