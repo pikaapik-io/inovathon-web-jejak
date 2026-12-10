@@ -1,6 +1,6 @@
 import L from 'leaflet';
 import { useEffect, useMemo, useRef, type ReactNode } from 'react';
-import { CircleMarker, MapContainer, Marker, Polygon, Popup, TileLayer, Tooltip, useMap, useMapEvents, ZoomControl } from 'react-leaflet';
+import { CircleMarker, MapContainer, Marker, Polygon, Polyline, Popup, TileLayer, Tooltip, useMap, useMapEvents, ZoomControl } from 'react-leaflet';
 import { NAMA_PD, PARAMS } from '../config/params';
 import { batasSel, pusatSel } from '../lib/geo';
 import { WARNA_NADA, type Nada } from '../lib/kalimat';
@@ -137,6 +137,7 @@ export default function PetaH3({
   posisiZoom = 'topleft',
   sorotH3 = null,
   asetSorot = [],
+  garisBatas,
 }: {
   sel?: SelPeta[];
   aset?: Aset[];
@@ -154,6 +155,8 @@ export default function PetaH3({
   sorotH3?: string | null;
   /** Aset yang disorot (mis. rumah pompa terdekat kejadian terpilih): diberi cincin berdenyut. */
   asetSorot?: string[];
+  /** Garis putus-putus batas wilayah (mis. batas Kota Surabaya), [lat, lng][] per cincin. */
+  garisBatas?: [number, number][][];
 }) {
   const urutSel = useMemo(() => {
     const rank = { RIWAYAT: 0, AKTIF: 1, SOROT: 2 };
@@ -190,6 +193,9 @@ export default function PetaH3({
         <PindahPandang pusat={pusat} zoom={zoom} />
         {onKlikPeta && <PenangkapKlik onKlik={onKlikPeta} />}
         <PantauUkuran kunci={ukuranKunci} />
+        {garisBatas && (
+          <Polyline positions={garisBatas} interactive={false} pathOptions={{ color: '#111', weight: 2, opacity: 0.7, dashArray: '6 5' }} />
+        )}
 
         {urutSel.map((s) => (
           <Polygon

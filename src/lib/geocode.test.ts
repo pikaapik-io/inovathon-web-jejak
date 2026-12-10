@@ -114,3 +114,38 @@ describe('aturan tambahan', () => {
     expect(jarakM(a.hasil!, { lat: a.kandidat[0].lat, lng: a.kandidat[0].lng })).toBeLessThan(PARAMS.GEOCODE_BENAR_M);
   });
 });
+
+describe('gazetteer seluruh kota (OSM, CONTOH)', async () => {
+  const { muatGazetteerLuas } = await import('../data/gazetteerLuas');
+  const { cariTempat, geocodeBerlapis, indeksSeluruhKota } = await import('./geocode');
+  const luas = indeksSeluruhKota(await muatGazetteerLuas());
+
+  it('lima contoh brief tetap memakai gazetteer kurasi', () => {
+    for (const c of CONTOH_LAPORAN) expect(geocodeBerlapis(c.teks, luas).lapis).toBe('KURASI');
+    expect(geocodeBerlapis(CONTOH_LAPORAN[0].teks, luas).hasil?.cocok_dengan).toBe('SD Negeri Kertajaya');
+  });
+
+  it('jalan kampung di luar daftar kurasi ditemukan, tetapi wajib dikonfirmasi operator', () => {
+    const a = geocodeBerlapis('pohon tumbang jl manukan lor 4 tandes', luas);
+    expect(a.lapis).toBe('SELURUH_KOTA');
+    expect(a.kandidat[0].nama).toBe('Jalan Manukan Lor IV');
+    expect(a.kandidat[0].kecamatan_nama).toBe('Tandes');
+    expect(a.hasil).toBeNull();
+  });
+
+  it('angka biasa dibaca sebagai angka romawi nama gang, hanya bila dekat nama jalannya', () => {
+    expect(geocodeBerlapis('genangan di jl dukuh kupang 25', luas).kandidat[0].nama).toBe('Jalan Dukuh Kupang XXV');
+    expect(geocodeBerlapis('kebakaran rumah di gang kenjeran 2', luas).kandidat[0].kelurahan_nama).toBe('Simokerto');
+  });
+
+  it('kosakata kejadian dan kata umum tidak menjadi nama tempat lewat salah ketik', () => {
+    const a = geocodeBerlapis('kebakaran di jalan kenjeran', luas);
+    expect(a.kandidat.some((k) => k.nama.includes('Kemayoran') || k.nama.includes('Jagalan'))).toBe(false);
+  });
+
+  it('sekolah bernomor dan pencarian ketik-langsung', () => {
+    expect(geocodeBerlapis('banjir dekat smpn 12 surabaya', luas).kandidat[0].nama).toMatch(/^SMP negeri 12 Surabaya$/i);
+    expect(cariTempat('smpn 12', luas)[0].nama).toMatch(/^SMP negeri 12 Surabaya$/i);
+    expect(cariTempat('tunjungan pl', luas)[0].nama).toContain('Tunjungan Plaza');
+  });
+});

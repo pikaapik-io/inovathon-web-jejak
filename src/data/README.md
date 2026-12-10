@@ -6,10 +6,14 @@ Semua data di folder ini dibaca saat build, tanpa server. Setiap record membawa 
 | --- | --- | --- | --- |
 | `wilayah.json` | Kode provinsi, kota, 31 kecamatan, 153 kelurahan | AKTUAL | Kepmendagri No. 300.2.2-2138 Tahun 2025, disalin dari github.com/cahyadsn/wilayah |
 | `gazetteer.json` | 153 kelurahan, 25 landmark, 45 segmen dari 24 jalan rawan genangan | CONTOH | OpenStreetMap, diambil 8 Des 2026, **belum dicek visual** (`terverifikasi: false`) |
+| `gazetteer_luas.json` | Seluruh kota: 14.294 titik ruas jalan bernama (jalan > 1,2 km dipecah per ±1 km) dan 6.777 tempat (sekolah, tempat ibadah, kantor, pasar, RS, perumahan/kampung, dll.) di 153 kelurahan | CONTOH | OpenStreetMap, diambil 10 Des 2026, **belum dicek visual**. Dimuat belakangan (±474 KB gzip) hanya di Catat Laporan |
+| `batas_wilayah.json` | Batas Kota Surabaya dan 153 kelurahan, disederhanakan ±25 m | CONTOH | Batas administratif OpenStreetMap. Dipakai untuk menentukan kelurahan dari titik dan menolak titik di luar kota |
 | `assets.json` | 15 rumah pompa + pompa, 22 pos pantau, 4 truk DPKP, 3 unit BPBD | CONTOH | Rumah pompa dan pos pemadam dari OSM; jumlah pompa, status, pos pantau, unit BPBD = ilustrasi |
 | `bpbd_kejadian_2026.csv` | **Belum ada.** Unduhan Satu Data asli, 141 baris, tanpa dibersihkan | AKTUAL | Taruh di sini; tombol "Muat dataset BPBD 2026 (AKTUAL)" dan uji kalibrasi aktif otomatis |
 
 `gazetteer.json`, `assets.json`, dan `wilayah.json` dibuat oleh `scripts/build_data_osm.py` (lihat docstring di skrip untuk cara mengunduh masukannya).
+
+`gazetteer_luas.json` dan `batas_wilayah.json` dibuat oleh `scripts/build_gazetteer_luas.py` dari tiga unduhan Overpass API (bbox `-7.36,112.58,-7.14,112.86`; query tertulis di docstring skrip). Nama yang sudah ada di `gazetteer.json` dilewati agar tidak ganda. Nama tanpa kata khas ("Jalan Masjid", "Gang Buntu") dibuang karena tidak bisa menunjuk satu tempat. Untuk produksi, ganti dengan gazetteer resmi Pemkot (nama jalan dan kampung dari DSDABM/Bappedalitbang, POI dari Satu Data) dengan format yang sama.
 
 ## Mengganti dengan file tim
 

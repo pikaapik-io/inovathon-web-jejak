@@ -34,6 +34,12 @@ export const PARAMS = {
   BOBOT_KATA_UMUM: 0.3,
   BONUS_KELURAHAN_SAMA: 0.1,
   PENALTI_KELURAHAN_BEDA: 0.2,
+  /** Nama yang disebut juga nama kecamatan ("Tandes", "Gayungan"): tempat lain di kecamatan itu hanya dikurangi sedikit. */
+  PENALTI_KECAMATAN_SAMA: 0.05,
+  /** Kata khas nama ditemukan tidak berurutan / terpencar di laporan ("Tandes ... Lor" untuk "Raya Tandes Lor"). */
+  FAKTOR_TIDAK_URUT: 0.85,
+  /** Gazetteer seluruh kota dipakai bila keyakinannya melebihi hasil gazetteer kurasi sebanyak ini. */
+  SELISIH_LAPIS_KOTA: 0.05,
   /** Kandidat berjauhan (> GEOCODE_BENAR_M) dengan selisih keyakinan ≤ margin dianggap ambigu. */
   MARGIN_AMBIGU: 0.1,
   /** Keyakinan kandidat ambigu dikali faktor ini (contoh: 5 segmen Jl. Ahmad Yani). */
@@ -130,6 +136,9 @@ export const KETERANGAN_PARAMETER: Record<string, { ket: string; asal: 'BRIEF' |
   BOBOT_KATA_UMUM: { ket: 'Bobot kata umum (jalan, pasar, masjid, sd) dalam nama tempat', asal: 'TAMBAHAN' },
   BONUS_KELURAHAN_SAMA: { ket: 'Tambahan keyakinan jika teks menyebut kelurahan yang sama', asal: 'BRIEF' },
   PENALTI_KELURAHAN_BEDA: { ket: 'Pengurangan keyakinan jika teks menyebut kelurahan lain', asal: 'BRIEF' },
+  PENALTI_KECAMATAN_SAMA: { ket: 'Pengurangan kecil bila nama yang disebut juga nama kecamatan tempat itu', asal: 'TAMBAHAN' },
+  FAKTOR_TIDAK_URUT: { ket: 'Pengali keyakinan bila kata nama tempat ditemukan tidak berurutan di laporan', asal: 'TAMBAHAN' },
+  SELISIH_LAPIS_KOTA: { ket: 'Gazetteer seluruh kota (OSM) dipakai bila lebih yakin dari gazetteer kurasi sebesar ini', asal: 'TAMBAHAN' },
   MARGIN_AMBIGU: { ket: 'Selisih keyakinan maksimum agar dua kandidat berjauhan dianggap ambigu', asal: 'TAMBAHAN' },
   FAKTOR_AMBIGU: { ket: 'Pengali keyakinan bila kandidat ambigu', asal: 'TAMBAHAN' },
   KANDIDAT_MAKS: { ket: 'Jumlah kandidat yang ditampilkan', asal: 'BRIEF' },

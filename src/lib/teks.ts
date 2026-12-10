@@ -65,7 +65,14 @@ export const KATA_KEJADIAN = new Set([
   'parah', 'sudah', 'belum', 'sejak', 'jam', 'pagi', 'siang', 'sore', 'malam', 'tadi', 'sekarang', 'masih',
   'sangat', 'banyak', 'sekali', 'lapor', 'laporan', 'info', 'ada', 'yang', 'di', 'ke', 'dari', 'dan', 'atau',
   'itu', 'ini', 'nya', 'juga', 'tidak', 'bisa', 'dilewati', 'lewat', 'lajur', 'kiri', 'kanan', 'masuk', 'sampai',
+  // jenis kejadian lain (data BPBD 2026): tanpa ini "kebakaran" ≈ "Kemayoran", "tumbang" ≈ "Tambang"
+  'kebakaran', 'terbakar', 'kebakar', 'api', 'asap', 'pohon', 'tumbang', 'roboh', 'ambruk', 'rusak', 'longsor',
+  'angin', 'kencang', 'puting', 'beliung', 'kecelakaan', 'tabrakan', 'laka', 'korban', 'luka', 'darurat', 'medis',
+  'pingsan', 'evakuasi', 'terjebak', 'tenggelam', 'hanyut', 'ular', 'karhutla', 'lahan', 'ilalang',
 ]);
+
+/** Ejaan lama di nama tempat Surabaya ("Kendjeran", "Soetomo", "Tjandra") disamakan dengan ejaan baru. */
+const ejaanBaru = (w: string) => (/tj|dj|oe/.test(w) ? w.replace(/tj/g, 'c').replace(/dj/g, 'j').replace(/oe/g, 'u') : w);
 
 /** Pecah teks menjadi token baku: huruf kecil, tanpa tanda baca, singkatan diperluas. */
 export function tokenisasi(teks: string): string[] {
@@ -78,7 +85,7 @@ export function tokenisasi(teks: string): string[] {
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
   if (!bersih) return [];
-  return bersih.split(/\s+/).flatMap((w) => (SINGKATAN[w] ?? w).split(' '));
+  return bersih.split(/\s+/).flatMap((w) => (SINGKATAN[w] ?? ejaanBaru(w)).split(' '));
 }
 
 /** Jarak edit Levenshtein. */
