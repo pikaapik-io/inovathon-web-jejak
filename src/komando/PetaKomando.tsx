@@ -12,7 +12,8 @@ import { BATAS_RASTER, INFO_UNIT, PATAHAN, POSKO, RIWAYAT_GENANGAN, RUMAH_POMPA,
 import { TOMTOM_KEY } from './rute';
 import type { StatusUnit } from './useKomando';
 
-export type PetaDasar = 'gelap' | 'satelit' | 'jalan';
+export type PetaDasar = 'terang' | 'gelap' | 'satelit' | 'jalan';
+export type Tema = 'terang' | 'gelap';
 
 export interface Lapisan {
   risiko: string | null;
@@ -58,6 +59,7 @@ export interface PosPantauPeta {
 }
 
 interface Props {
+  tema: Tema;
   dasar: PetaDasar;
   lapisan: Lapisan;
   kejadian: TitikKejadian[];
@@ -99,6 +101,9 @@ function lingkaran(lng: number, lat: number, m: number, n = 48): number[][] {
   }
   return out;
 }
+
+/** Peta jalan asli yang diredam ke nuansa sage (tema terang). */
+const TERANG = { 'raster-saturation': -0.6, 'raster-brightness-min': 0.12, 'raster-contrast': -0.08, 'raster-hue-rotate': 15 };
 
 const tomtomRaster = (gaya: 'night' | 'main') => `https://api.tomtom.com/map/1/tile/basic/${gaya}/{z}/{x}/{y}.png?key=${TOMTOM_KEY}&tileSize=256`;
 
@@ -157,8 +162,12 @@ function gayaAwal(): maplibregl.StyleSpecification {
         ? ([
             { id: 'dasar-tt-gelap', type: 'raster', source: 'tt_gelap', paint: { 'raster-brightness-max': 0.9, 'raster-saturation': -0.3 } },
             { id: 'dasar-tt-jalan', type: 'raster', source: 'tt_jalan', layout: { visibility: 'none' } },
+            { id: 'dasar-tt-terang', type: 'raster', source: 'tt_jalan', layout: { visibility: 'none' }, paint: TERANG },
           ] as maplibregl.LayerSpecification[])
-        : [{ id: 'dasar-osm-jalan', type: 'raster', source: 'osm', layout: { visibility: 'none' } } as maplibregl.LayerSpecification]),
+        : ([
+            { id: 'dasar-osm-jalan', type: 'raster', source: 'osm', layout: { visibility: 'none' } },
+            { id: 'dasar-osm-terang', type: 'raster', source: 'osm', layout: { visibility: 'none' }, paint: TERANG },
+          ] as maplibregl.LayerSpecification[])),
       { id: 'dasar-satelit', type: 'raster', source: 'esri', layout: { visibility: 'none' } },
       { id: 'dasar-satelit-label', type: 'raster', source: 'esri_label', layout: { visibility: 'none' } },
       { id: 'risiko', type: 'raster', source: 'risiko', layout: { visibility: 'none' }, paint: { 'raster-opacity': 0.55, 'raster-fade-duration': 0, 'raster-resampling': 'linear' } },
@@ -340,15 +349,30 @@ export default function PetaKomando(p: Props) {
     saatSiap((m) => {
       const gelap = p.dasar === 'gelap';
       const jalan = p.dasar === 'jalan';
+      const terang = p.dasar === 'terang';
+      setTampil(m, 'dasar-tt-terang', terang);
+      setTampil(m, 'dasar-osm-terang', terang);
       setTampil(m, 'dasar-tt-gelap', gelap);
       setTampil(m, 'dasar-osm-gelap', gelap && !TOMTOM_KEY);
       setTampil(m, 'dasar-tt-jalan', jalan);
       setTampil(m, 'dasar-osm-jalan', jalan);
       setTampil(m, 'dasar-satelit', p.dasar === 'satelit');
       setTampil(m, 'dasar-satelit-label', p.dasar === 'satelit');
-      m.setPaintProperty('kel-garis', 'line-opacity', p.dasar === 'satelit' ? 0.35 : 0.14);
     });
   }, [p.dasar]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    saatSiap((m) => {
+      const t = p.tema === 'terang';
+      m.setPaintProperty('latar', 'background-color', t ? '#dfe6e3' : '#05080f');
+      m.setPaintProperty('kota', 'line-color', t ? '#24504a' : '#67e8f9');
+      m.setPaintProperty('kota-glow', 'line-color', t ? '#2a7a70' : '#22d3ee');
+      m.setPaintProperty('kota-glow', 'line-opacity', t ? 0.18 : 0.35);
+      m.setPaintProperty('kel-garis', 'line-color', t ? '#24504a' : '#7dd3fc');
+      m.setPaintProperty('kel-garis', 'line-opacity', p.dasar === 'satelit' ? 0.35 : t ? 0.22 : 0.14);
+      m.setPaintProperty('kel-isi', 'fill-opacity', t ? 0.32 : 0.42);
+    });
+  }, [p.tema, p.dasar]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     saatSiap((m) => {

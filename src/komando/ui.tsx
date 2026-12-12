@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import type { LabelData } from '../types';
 
 export function Kaca({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={`rounded-2xl border border-white/10 bg-[#0b1324]/80 shadow-[0_10px_40px_rgba(0,0,0,.45)] backdrop-blur-xl ${className}`}>{children}</div>;
+  return <div className={`kaca rounded-2xl border border-white/10 bg-[#0b1324]/80 shadow-[0_10px_40px_rgba(0,0,0,.45)] backdrop-blur-xl ${className}`}>{children}</div>;
 }
 
 export function JudulPanel({ judul, sub, aksi }: { judul: string; sub?: ReactNode; aksi?: ReactNode }) {

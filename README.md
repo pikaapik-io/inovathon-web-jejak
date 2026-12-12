@@ -19,7 +19,7 @@ Deploy Vercel: impor repo, preset Vite. `vercel.json` sudah mengarahkan semua ru
 
 Hasil survei BPBD: keputusan "siapa berangkat, bawa apa, lewat mana" masih bergantung pada operator. Halaman ini memberi rekomendasi itu dalam satu layar.
 
-- **Peta** MapLibre (WebGL): gelap (TomTom night), satelit HD (Esri), jalan; gedung 3D (OpenFreeMap); lalu lintas langsung TomTom; 11 peta risiko BPBD sebagai overlay; rumah pompa, posko, patahan.
+- **Tema terang (bawaan) dan gelap** (tombol bulan/matahari di kanan atas). **Peta** MapLibre (WebGL): terang (peta jalan asli diredam), jalan warna penuh, satelit HD (Esri), gelap (TomTom night); gedung 3D (OpenFreeMap); lalu lintas langsung TomTom; 11 peta risiko BPBD sebagai overlay; rumah pompa, posko, patahan.
 - **Tab Kejadian**: tiket aktif urut SLA. Klik → laci kanan: tiket, unit yang sudah jalan, **rekomendasi pengerahan** per kebutuhan (unit terdekat yang siap, ETA dengan macet, jarak, kapasitas, personel), sarpras yang dibawa (stok Darlog BPBD), pesan siap tempel untuk WA/HT berisi tautan rute.
 - **Tab Unit**: 56 unit lintas PD (BPBD, DPKP, DSDABM, Dinkes, Dinsos, Dishub) dengan status siap / menuju / di lokasi / siaga / perawatan. Unit bergerak di sepanjang rute; tiba otomatis mencatat langkah TIBA di Buku Jejak.
 - **Tab Prediksi**: prakiraan BMKG per kecamatan (cadangan Open-Meteo) × kerawanan genangan per kelurahan (riwayat musim hujan + indeks peta risiko banjir BPBD) → status SIAGA / WASPADA, alarm, dan tombol "siagakan unit" ke kelurahan rawan sebelum hujan. Tombol simulasi hujan lebat untuk demo.

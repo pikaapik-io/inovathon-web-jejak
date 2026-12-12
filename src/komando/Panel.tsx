@@ -458,20 +458,24 @@ export function PanelLapisan({
     <>
       <JudulPanel judul="Lapisan peta" sub="Atur peta dasar dan data yang tampil." />
       <div className="space-y-4 overflow-y-auto p-4">
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-4 gap-1.5">
           {(
             [
+              ['terang', 'Terang', 'linear-gradient(135deg,#e8eeeb,#c9d6d1 60%,#b7c9c2)'],
+              ['jalan', 'Jalan', 'linear-gradient(135deg,#fef3c7,#e5e7eb 50%,#bfdbfe)'],
+              ['satelit', 'Satelit', 'linear-gradient(135deg,#365314,#78350f 60%,#1e3a8a)'],
               ['gelap', 'Gelap', 'linear-gradient(135deg,#0f172a,#1e293b)'],
-              ['satelit', 'Satelit HD', 'linear-gradient(135deg,#365314,#78350f 60%,#1e3a8a)'],
-              ['jalan', 'Jalan', 'linear-gradient(135deg,#f1f5f9,#cbd5e1)'],
             ] as const
           ).map(([v, t, bg]) => (
             <button key={v} onClick={() => onDasar(v)} className={`overflow-hidden rounded-xl text-left ring-2 transition ${dasar === v ? 'ring-cyan-400' : 'ring-white/10 hover:ring-white/30'}`}>
               <div className="h-12" style={{ background: bg }} />
-              <div className="bg-black/40 px-2 py-1 text-[11.5px] font-semibold text-slate-100">{t}</div>
+              <div className="bg-black/40 px-1.5 py-1 text-[11px] font-semibold text-slate-100">{t}</div>
             </button>
           ))}
         </div>
+        <p className="-mt-2 text-[11px] leading-snug text-slate-500">
+          Terang & Jalan = peta jalan asli ({adaTomTom ? 'TomTom' : 'OpenStreetMap'}). Satelit = citra foto udara asli (Esri). Gelap untuk ruang kontrol / layar besar.
+        </p>
 
         <div>
           <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Operasional</div>

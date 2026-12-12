@@ -11,7 +11,7 @@ import { Toasts } from '../components/Layout';
 import { INFO_UNIT, KERAWANAN, UNIT, unitPerId } from './data';
 import { hitungPeringatan, muatCuaca, simulasiHujan, LABEL_HUJAN, hujanKedepan, type DataCuaca } from './cuaca';
 import DetailKejadian from './DetailKejadian';
-import PetaKomando, { type GarisRute, type Lapisan, type PetaDasar, type PosPantauPeta } from './PetaKomando';
+import PetaKomando, { type GarisRute, type Lapisan, type PetaDasar, type PosPantauPeta, type Tema } from './PetaKomando';
 import { PanelKejadian, PanelLapisan, PanelMenu, PanelPosPantau, PanelPrediksi, PanelUnit, WARNA_SIAGA, hitungPosPantau, type PengaturanPos } from './Panel';
 import { TOMTOM_KEY } from './rute';
 import { posisiSekarang, statusUnit, tugasAktif, useKomando } from './useKomando';
@@ -81,7 +81,14 @@ export default function PusatKomando() {
 
   const [tab, setTab] = useState<Tab | null>('kejadian');
   const [terpilih, setTerpilih] = useState<string | null>(null);
-  const [dasar, setDasar] = useState<PetaDasar>('gelap');
+  const [tema, setTemaState] = useState<Tema>(() => (localStorage.getItem('jejak-tema') === 'gelap' ? 'gelap' : 'terang'));
+  const [dasar, setDasar] = useState<PetaDasar>(() => (localStorage.getItem('jejak-tema') === 'gelap' ? 'gelap' : 'terang'));
+  function gantiTema() {
+    const t: Tema = tema === 'terang' ? 'gelap' : 'terang';
+    setTemaState(t);
+    localStorage.setItem('jejak-tema', t);
+    if (dasar === 'terang' || dasar === 'gelap') setDasar(t);
+  }
   const [lapisan, setLapisan] = useState<Lapisan>({
     risiko: null,
     risikoOpasitas: 0.55,
@@ -209,8 +216,9 @@ export default function PusatKomando() {
   const hujanPusat = hujanKedepan(cuaca, '35.78.07', sekarang, 3);
 
   return (
-    <div className="komando fixed inset-0 overflow-hidden bg-[#05080f] text-slate-200">
+    <div className={`komando fixed inset-0 overflow-hidden bg-[#05080f] text-slate-200 ${tema === 'terang' ? 'terang' : ''}`}>
       <PetaKomando
+        tema={tema}
         dasar={dasar}
         lapisan={lapisan}
         kejadian={titikKejadian}
@@ -231,7 +239,7 @@ export default function PusatKomando() {
             112
           </div>
           <div className="leading-tight">
-            <div className="text-[15px] font-bold tracking-wide text-white">JEJAK · Pusat Komando</div>
+            <div className="judul-merek text-[15px] font-bold tracking-wide text-white">JEJAK · Pusat Komando</div>
             <div className="text-[11px] text-slate-400">BPBD Kota Surabaya · Command Center 112</div>
           </div>
         </Kaca>
@@ -255,6 +263,17 @@ export default function PusatKomando() {
             </div>
           </button>
           <div className="h-8 w-px bg-white/10" />
+          <button
+            onClick={gantiTema}
+            title={tema === 'terang' ? 'Ganti ke tema gelap' : 'Ganti ke tema terang'}
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-300 hover:bg-white/10 hover:text-white"
+          >
+            {tema === 'terang' ? (
+              <Ikon d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" ukuran={17} />
+            ) : (
+              <Ikon d="M12 4V2m0 20v-2m8-8h2M2 12h2m13.7-5.7 1.4-1.4M4.9 19.1l1.4-1.4m0-11.4L4.9 4.9m14.2 14.2-1.4-1.4M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10z" ukuran={17} />
+            )}
+          </button>
           <button onClick={reset} className="rounded-lg px-2 py-1 text-[11.5px] font-semibold text-slate-400 hover:bg-white/10 hover:text-white">
             Reset demo
           </button>

@@ -352,3 +352,52 @@ textarea {
 .popup-gelap .maplibregl-popup-content { background: #0b1324; color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 10px; font-size: 12px; padding: 8px 10px; }
 .popup-gelap .maplibregl-popup-tip { border-top-color: #0b1324 !important; border-bottom-color: #0b1324 !important; }
 .popup-gelap i, .popup-gelap span { color: #94a3b8; }
+
+/* ===================================================================== Pusat Komando: tema terang (bawaan)
+   Nuansa sage/abu kehijauan seperti referensi; kelas warna gelap dipetakan ulang di sini. */
+.komando.terang { background: #dfe6e3; color: #22312e; }
+.komando.terang .kaca {
+  background: rgba(248, 250, 249, 0.86); border-color: rgba(36, 80, 74, 0.14);
+  box-shadow: 0 8px 30px rgba(36, 60, 55, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+.komando.terang h2, .komando.terang .judul-merek { font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; letter-spacing: 0.01em; }
+.komando.terang .text-white:not([class*='bg-rose']):not([class*='bg-cyan']):not(.anim-alarm) { color: #1d2b29; }
+.komando.terang .hover\:text-white:hover { color: #1d2b29; }
+.komando.terang .text-slate-100, .komando.terang .text-slate-200 { color: #22312e; }
+.komando.terang .text-slate-300 { color: #3c4d49; }
+.komando.terang .text-slate-400 { color: #5b6c68; }
+.komando.terang .text-slate-500, .komando.terang .text-slate-600 { color: #7d8c88; }
+.komando.terang .bg-white\/5, .komando.terang .bg-white\/8 { background: rgba(36, 80, 74, 0.06); }
+.komando.terang .bg-white\/\[\.03\] { background: rgba(36, 80, 74, 0.035); }
+.komando.terang .bg-white\/\[\.06\], .komando.terang .bg-white\/10 { background: rgba(36, 80, 74, 0.09); }
+.komando.terang .bg-white\/15 { background: rgba(36, 80, 74, 0.16); }
+.komando.terang .hover\:bg-white\/5:hover, .komando.terang .hover\:bg-white\/\[\.06\]:hover { background: rgba(36, 80, 74, 0.07); }
+.komando.terang .hover\:bg-white\/10:hover, .komando.terang .hover\:bg-white\/15:hover, .komando.terang .hover\:bg-white\/20:hover { background: rgba(36, 80, 74, 0.12); }
+.komando.terang .border-white\/10, .komando.terang .border-white\/5 { border-color: rgba(36, 80, 74, 0.12); }
+.komando.terang .border-white\/15, .komando.terang .hover\:border-white\/15:hover { border-color: rgba(36, 80, 74, 0.2); }
+.komando.terang .ring-white\/10, .komando.terang .ring-white\/15 { --tw-ring-color: rgba(36, 80, 74, 0.16); }
+.komando.terang .hover\:ring-white\/30:hover { --tw-ring-color: rgba(36, 80, 74, 0.35); }
+.komando.terang .bg-white.text-slate-900 { background: #24504a; color: #fff; }
+.komando.terang .bg-cyan-400 { background: #2a7a70; color: #fff; }
+.komando.terang .hover\:bg-cyan-300:hover { background: #24685f; }
+.komando.terang .bg-cyan-400\/10, .komando.terang .bg-cyan-400\/15 { background: rgba(42, 122, 112, 0.12); }
+.komando.terang .border-cyan-400\/60 { border-color: rgba(42, 122, 112, 0.5); }
+.komando.terang .ring-cyan-400 { --tw-ring-color: #2a7a70; }
+.komando.terang .text-cyan-300, .komando.terang .hover\:text-cyan-300:hover, .komando.terang .hover\:text-cyan-200:hover { color: #1f6f66; }
+.komando.terang .text-emerald-300, .komando.terang .text-emerald-300\/90 { color: #15803d; }
+.komando.terang .text-amber-300\/90 { color: #b45309; }
+.komando.terang .text-rose-300 { color: #be123c; }
+.komando.terang .bg-slate-900 { background: #fff; color: #22312e; }
+.komando.terang .bg-black\/40 { background: rgba(255, 255, 255, 0.75); color: #22312e; }
+.komando.terang .accent-cyan-400 { accent-color: #2a7a70; }
+/* teks berwarna terang (inline style) digelapkan agar terbaca di latar terang */
+.komando.terang [style^='color'], .komando.terang [style*='; color'] { filter: brightness(0.62) saturate(1.35); }
+.komando.terang .maplibregl-ctrl-group { background: rgba(248, 250, 249, 0.9); border-color: rgba(36, 80, 74, 0.15); }
+.komando.terang .maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: none; }
+.komando.terang .maplibregl-ctrl-scale { background: rgba(248, 250, 249, 0.85); color: #3c4d49; border-color: #7d8c88; }
+.komando.terang .maplibregl-ctrl-attrib { background: rgba(248, 250, 249, 0.8) !important; color: #5b6c68; }
+.komando.terang .maplibregl-ctrl-attrib a { color: #24504a; }
+.komando.terang .maplibregl-ctrl-attrib-button { filter: none; }
+.komando.terang .popup-gelap .maplibregl-popup-content { background: #f8faf9; color: #22312e; border-color: rgba(36, 80, 74, 0.15); }
+.komando.terang .popup-gelap .maplibregl-popup-tip { border-top-color: #f8faf9 !important; border-bottom-color: #f8faf9 !important; }
+.komando.terang .mk-unit { border-color: rgba(255, 255, 255, 0.95); box-shadow: 0 0 0 1px rgba(29, 43, 41, 0.35), 0 2px 6px rgba(0, 0, 0, 0.25); }

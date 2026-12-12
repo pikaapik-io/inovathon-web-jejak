@@ -115,7 +115,7 @@ export const INFO_UNIT: Record<JenisUnit, { label: string; pd: KodePD; warna: st
   DAMKAR: { label: 'Mobil pemadam', pd: 'DPKP', warna: '#ef4444', moda: 'truck', ikon: 'D' },
   TANGKI: { label: 'Tangki air', pd: 'DPKP', warna: '#fb7185', moda: 'truck', ikon: 'T' },
   POMPA_MOBILE: { label: 'Pompa mobile', pd: 'DSDABM', warna: '#22d3ee', moda: 'truck', ikon: 'S' },
-  AMBULANS: { label: 'Ambulans', pd: 'DINKES', warna: '#f8fafc', moda: 'car', ikon: '+' },
+  AMBULANS: { label: 'Ambulans', pd: 'DINKES', warna: '#f472b6', moda: 'car', ikon: '+' },
   DAPUR_UMUM: { label: 'Dapur umum', pd: 'DINSOS', warna: '#a78bfa', moda: 'truck', ikon: 'U' },
   PATROLI: { label: 'Patroli lalu lintas', pd: 'DISHUB', warna: '#4ade80', moda: 'car', ikon: 'J' },
 };
@@ -125,7 +125,7 @@ export const WARNA_PD: Record<KodePD, string> = {
   DPKP: '#ef4444',
   DSDABM: '#22d3ee',
   DINSOS: '#a78bfa',
-  DINKES: '#f8fafc',
+  DINKES: '#f472b6',
   DISHUB: '#4ade80',
   CC112: '#facc15',
 };
