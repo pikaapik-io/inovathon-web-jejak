@@ -1,5 +1,6 @@
 // Panel kiri Pusat Komando: Kejadian, Unit, Prediksi & Peringatan, Pos Pantau, Lapisan.
 
+import { jalurIkon } from './ikon';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { infoJenis } from '../config/jenis';
@@ -45,7 +46,7 @@ export function PanelKejadian({
         judul="Kejadian aktif"
         sub="Urut dari SLA paling kritis. Klik untuk melihat tiket dan rekomendasi unit."
         aksi={
-          <Link to="/lapor" className="rounded-lg bg-cyan-400 px-3 py-1.5 text-[12.5px] font-bold text-slate-950 hover:bg-cyan-300">
+          <Link to="/lapor" className="rounded-lg bg-cyan-400 px-3 py-1.5 text-[13px] font-bold text-slate-950 hover:bg-cyan-300">
             + Tiket
           </Link>
         }
@@ -69,13 +70,14 @@ export function PanelKejadian({
             >
               <div className="flex items-center gap-2">
                 <Titik warna={w} denyut={r.ringkas.status === 'MERAH'} />
-                <span className="text-[13px] font-semibold text-white">{infoJenis(r.k.jenis).label}</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0 text-slate-300"><path d={jalurIkon(r.k.jenis)} /></svg>
+                <span className="text-[14px] font-semibold text-white">{infoJenis(r.k.jenis).label}</span>
                 <span className="truncate text-[12px] text-slate-400">Kel. {r.kelurahan}</span>
-                <span className="tabular ml-auto shrink-0 text-[11.5px] text-slate-400">{formatUmur(umur)}</span>
+                <span className="tabular ml-auto shrink-0 text-[12px] text-slate-400">{formatUmur(umur)}</span>
               </div>
-              <div className="mt-0.5 pl-[18px] font-mono text-[11px] text-slate-500">{r.k.event_id}</div>
+              <div className="tabular mt-0.5 pl-[18px] text-[12px] text-slate-500">{r.k.event_id}</div>
               {r.peringatan[0] && (
-                <div className="truncate pl-[18px] text-[11.5px]" style={{ color: w }}>
+                <div className="truncate pl-[18px] text-[12px]" style={{ color: w }}>
                   {r.peringatan[0].pesan.replace(`${r.k.event_id}: `, '')}
                 </div>
               )}
@@ -86,7 +88,7 @@ export function PanelKejadian({
                   unit.map((t) => {
                     const u = UNIT.find((x) => x.id === t.unit_id);
                     return u ? (
-                      <Chip key={t.id} warna={INFO_UNIT[u.jenis].warna} title={`${u.nama} · ${LABEL_STATUS[t.status as StatusUnit]?.teks ?? t.status}`}>
+                      <Chip key={t.id} warna={INFO_UNIT[u.jenis].warna} title={`${u.nama}: ${LABEL_STATUS[t.status as StatusUnit]?.teks ?? t.status}`}>
                         {INFO_UNIT[u.jenis].ikon} {t.status === 'MENUJU' ? 'menuju' : 'di lokasi'}
                       </Chip>
                     ) : null;
@@ -124,7 +126,7 @@ export function PanelUnit({ sekarang, onPilihUnit }: { sekarang: number; onPilih
           <button
             key={p}
             onClick={() => setFilter(p)}
-            className={`rounded-full px-2.5 py-0.5 text-[11.5px] font-semibold transition ${filter === p ? 'bg-white text-slate-900' : 'text-slate-400 hover:bg-white/10'}`}
+            className={`rounded-full px-2.5 py-0.5 text-[12px] font-semibold transition ${filter === p ? 'bg-white text-slate-900' : 'text-slate-400 hover:bg-white/10'}`}
           >
             {p === 'SEMUA' ? 'Semua' : NAMA_PD[p]}
           </button>
@@ -133,7 +135,7 @@ export function PanelUnit({ sekarang, onPilihUnit }: { sekarang: number; onPilih
       <div className="min-h-0 flex-1 overflow-y-auto p-3">
         {URUT_PD.filter((p) => filter === 'SEMUA' || filter === p).map((pd) => (
           <div key={pd} className="mb-3">
-            <div className="mb-1 flex items-center gap-2 px-1 text-[11px] font-bold uppercase tracking-wider" style={{ color: WARNA_PD[pd] }}>
+            <div className="mb-1 flex items-center gap-2 px-1 text-[12px] font-bold" style={{ color: WARNA_PD[pd] }}>
               {NAMA_PD[pd]} <span className="text-slate-600">{UNIT.filter((u) => u.pd === pd).length} unit</span>
             </div>
             {UNIT.filter((u) => u.pd === pd).map((u) => {
@@ -141,16 +143,16 @@ export function PanelUnit({ sekarang, onPilihUnit }: { sekarang: number; onPilih
               const t = tugasAktif(u.id, tugas);
               return (
                 <button key={u.id} onClick={() => onPilihUnit(u)} className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left hover:bg-white/5">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[11px] font-black text-slate-950" style={{ background: INFO_UNIT[u.jenis].warna }}>
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[12px] font-black text-slate-950" style={{ background: INFO_UNIT[u.jenis].warna }}>
                     {INFO_UNIT[u.jenis].ikon}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[12.5px] font-medium text-slate-100">{u.nama}</span>
-                    <span className="block truncate text-[11px] text-slate-500">
-                      {t && s !== 'SIAP' ? `${t.jenis === 'SIAGA' ? 'siaga' : '→'} ${t.tujuan.nama}${s === 'MENUJU' ? ` · ${formatDurasi(sisaETA(t, sekarang, percepat))}` : ''}` : u.markas}
+                    <span className="block truncate text-[13px] font-medium text-slate-100">{u.nama}</span>
+                    <span className="block truncate text-[12px] text-slate-500">
+                      {t && s !== 'SIAP' ? `${t.jenis === 'SIAGA' ? 'Siaga di' : 'Ke'} ${t.tujuan.nama}${s === 'MENUJU' ? `, tiba ±${formatDurasi(sisaETA(t, sekarang, percepat))}` : ''}` : u.markas}
                     </span>
                   </span>
-                  <span className="shrink-0 text-[11px] font-semibold" style={{ color: LABEL_STATUS[s].warna }}>
+                  <span className="shrink-0 text-[12px] font-semibold" style={{ color: LABEL_STATUS[s].warna }}>
                     {LABEL_STATUS[s].teks}
                   </span>
                 </button>
@@ -159,7 +161,7 @@ export function PanelUnit({ sekarang, onPilihUnit }: { sekarang: number; onPilih
           </div>
         ))}
       </div>
-      <div className="border-t border-white/10 px-4 py-2.5 text-[11.5px] text-slate-400">
+      <div className="border-t border-white/10 px-4 py-2.5 text-[12px] text-slate-400">
         <div className="flex items-center gap-2">
           <span className="flex-1">Kecepatan simulasi gerak unit</span>
           {[1, 4, 8, 20].map((x) => (
@@ -277,21 +279,21 @@ export function PanelPrediksi({
                 <button key={p.kel.kode} onClick={() => onTerbang(p.kel.lat, p.kel.lng, 14.5)} className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left hover:bg-white/5">
                   <Titik warna={WARNA_SIAGA[p.status]} denyut={p.status === 'SIAGA'} />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[12.5px] font-semibold text-slate-100">
-                      Kel. {p.kel.nama} <span className="font-normal text-slate-500">· {p.kel.kecamatan}</span>
+                    <span className="block truncate text-[13px] font-semibold text-slate-100">
+                      Kel. {p.kel.nama} <span className="font-normal text-slate-500">Kec. {p.kel.kecamatan}</span>
                     </span>
-                    <span className="block truncate text-[11px] text-slate-400">
+                    <span className="block truncate text-[12px] text-slate-400">
                       {LABEL_HUJAN[p.hujan.level]}
-                      {p.hujan.mulai ? ` ±${jamWIB(p.hujan.mulai)}` : ''} · rawan {Math.round(p.kerawanan * 100)}
+                      {p.hujan.mulai ? ` ±${jamWIB(p.hujan.mulai)}` : ''}, kerawanan {Math.round(p.kerawanan * 100)}
                     </span>
                   </span>
-                  <span className="text-[11px] font-bold" style={{ color: WARNA_SIAGA[p.status] }}>
-                    {p.status}
+                  <span className="text-[12px] font-bold" style={{ color: WARNA_SIAGA[p.status] }}>
+                    {p.status === 'SIAGA' ? 'Siaga' : p.status === 'WASPADA' ? 'Waspada' : 'Normal'}
                   </span>
                 </button>
               ))}
               {siaga.length + waspada.length === 0 && (
-                <p className="rounded-lg bg-emerald-400/5 px-3 py-3 text-[12.5px] text-emerald-300/90">
+                <p className="rounded-lg bg-emerald-400/5 px-3 py-3 text-[13px] text-emerald-300/90">
                   Tidak ada hujan sedang/lebat diprakirakan 6 jam ke depan di kelurahan rawan. Coba tombol “Simulasi hujan lebat” untuk melihat alur peringatan.
                 </p>
               )}
@@ -302,7 +304,7 @@ export function PanelPrediksi({
         {mode === 'kerawanan' && (
           <>
             <div className="rounded-xl bg-white/5 p-3">
-              <div className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              <div className="mb-2 flex items-center gap-2 text-[13px] font-semibold text-slate-200">
                 Rata-rata genangan per bulan <Label label="CONTOH" />
               </div>
               <div className="flex h-24 items-end gap-1">
@@ -313,22 +315,22 @@ export function PanelPrediksi({
                       style={{ height: `${(n / maksBulan) * 80}px`, background: i === bulanIni ? '#22d3ee' : POLA_MUSIM[i] >= 1 ? '#0e7490' : '#334155' }}
                       title={`${NAMA_BULAN[i]}: ${n.toFixed(0)} kejadian/tahun`}
                     />
-                    <span className={`text-[9px] ${i === bulanIni ? 'font-bold text-cyan-300' : 'text-slate-500'}`}>{NAMA_BULAN[i][0]}</span>
+                    <span className={`text-[12px] ${i === bulanIni ? 'font-bold text-cyan-300' : 'text-slate-500'}`}>{NAMA_BULAN[i][0]}</span>
                   </div>
                 ))}
               </div>
-              <p className="mt-2 text-[11px] leading-snug text-slate-500">
+              <p className="mt-2 text-[12px] leading-snug text-slate-500">
                 {RIWAYAT_GENANGAN.length.toLocaleString('id-ID')} titik riwayat {TAHUN_RIWAYAT[0]}–{TAHUN_RIWAYAT.at(-1)} (dummy dari indeks risiko banjir BPBD × pola musim). Ganti dengan
                 riwayat SIAGA 112 ber-lokasi untuk prediksi asli.
               </p>
             </div>
             <div>
-              <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Kelurahan paling rawan saat musim hujan</div>
+              <div className="mb-1 text-[13px] font-semibold text-slate-200">Kelurahan paling rawan saat musim hujan</div>
               {rawan.map((k, i) => (
                 <button key={k.kode} onClick={() => onTerbang(k.lat, k.lng, 14.5)} className="flex w-full items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-white/5">
-                  <span className="w-4 text-[11px] font-bold text-slate-500">{i + 1}</span>
-                  <span className="min-w-0 flex-1 truncate text-[12.5px] text-slate-100">
-                    {k.nama} <span className="text-slate-500">· {k.kecamatan}</span>
+                  <span className="w-4 text-[13px] font-semibold text-slate-200">{i + 1}</span>
+                  <span className="min-w-0 flex-1 truncate text-[13px] text-slate-100">
+                    {k.nama} <span className="text-slate-500">Kec. {k.kecamatan}</span>
                   </span>
                   <span className="h-1.5 w-16 overflow-hidden rounded-full bg-white/10">
                     <span className="block h-full rounded-full bg-gradient-to-r from-amber-400 to-rose-500" style={{ width: `${(KERAWANAN.get(k.kode) ?? 0) * 100}%` }} />
@@ -338,7 +340,7 @@ export function PanelPrediksi({
             </div>
           </>
         )}
-        <p className="text-[10.5px] leading-snug text-slate-500">
+        <p className="text-[12px] leading-snug text-slate-500">
           Aturan (ASUMSI): SIAGA = hujan lebat/petir ≤ 6 jam lagi dan kerawanan ≥ 45. WASPADA = hujan lebat dan kerawanan ≥ 25, atau hujan sedang dan kerawanan ≥ 55. Sumber cuaca: BMKG.
         </p>
       </div>
@@ -390,7 +392,7 @@ export function PanelPosPantau({ atur, onAtur, hasil }: { atur: PengaturanPos; o
             </button>
           ))}
         </div>
-        <div className="flex items-center gap-2 text-[11px]">
+        <div className="flex items-center gap-2 text-[12px]">
           <Label label={atur.himpunan === 'POSKO' ? 'AKTUAL' : 'CONTOH'} />
           <span className="text-slate-500">titik permintaan: riwayat genangan</span>
           <Label label="CONTOH" />
@@ -413,25 +415,25 @@ export function PanelPosPantau({ atur, onAtur, hasil }: { atur: PengaturanPos; o
             <Angka nilai={`${hasil.usulan.persen.toFixed(0)}%`} label="Setelah dipindah" warna="#4ade80" sub={naik > 0 ? `+${naik.toFixed(0)} poin` : 'sudah optimal'} />
           </div>
         </div>
-        <div className="text-[11.5px] text-slate-400">
-          Batas atas (semua pos ditempatkan ulang): <b className="text-slate-200">{hasil.ideal.persen.toFixed(0)}%</b> · radius ±{(hasil.radiusM / 1000).toFixed(1)} km
+        <div className="text-[12px] text-slate-400">
+          Batas atas (semua pos ditempatkan ulang): <b className="text-slate-200">{hasil.ideal.persen.toFixed(0)}%</b>, radius ±{(hasil.radiusM / 1000).toFixed(1)} km
         </div>
         {hasil.pindah.length > 0 && (
           <div>
-            <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Usulan pemindahan (urut dampak)</div>
+            <div className="mb-1 text-[13px] font-semibold text-slate-200">Usulan pemindahan (urut dampak)</div>
             {hasil.pindah.map((p, i) => (
               <div key={p.dari.id} className="mb-1 rounded-lg bg-white/5 px-2.5 py-1.5 text-[12px]">
                 <span className="font-bold text-emerald-300">{i + 1}.</span> <span className="text-slate-300">{p.dari.nama}</span>
-                <span className="text-slate-500"> → </span>
+                <span className="text-slate-500"> pindah ke </span>
                 <span className="font-semibold text-white">{p.ke.nama}</span>
-                <span className="block text-[11px] text-slate-500">
-                  +{p.tambah} kejadian terjangkau · total {p.persenSesudah.toFixed(0)}%
+                <span className="block text-[12px] text-slate-500">
+                  +{p.tambah} kejadian terjangkau, total {p.persenSesudah.toFixed(0)}%
                 </span>
               </div>
             ))}
           </div>
         )}
-        <p className="text-[10.5px] leading-snug text-slate-500">
+        <p className="text-[12px] leading-snug text-slate-500">
           ASUMSI: kecepatan unit 24 km/jam, jarak jalan = 1,3 × garis lurus. Bahan rapat penempatan pos, bukan keputusan otomatis.
         </p>
       </div>
@@ -469,32 +471,32 @@ export function PanelLapisan({
           ).map(([v, t, bg]) => (
             <button key={v} onClick={() => onDasar(v)} className={`overflow-hidden rounded-xl text-left ring-2 transition ${dasar === v ? 'ring-cyan-400' : 'ring-white/10 hover:ring-white/30'}`}>
               <div className="h-12" style={{ background: bg }} />
-              <div className="bg-black/40 px-1.5 py-1 text-[11px] font-semibold text-slate-100">{t}</div>
+              <div className="bg-black/40 px-1.5 py-1 text-[12px] font-semibold text-slate-100">{t}</div>
             </button>
           ))}
         </div>
-        <p className="-mt-2 text-[11px] leading-snug text-slate-500">
-          Terang & Jalan = peta jalan asli ({adaTomTom ? 'TomTom' : 'OpenStreetMap'}). Satelit = citra foto udara asli (Esri). Gelap untuk ruang kontrol / layar besar.
+        <p className="-mt-2 text-[12px] leading-snug text-slate-500">
+          Terang dan Jalan memakai peta jalan asli ({adaTomTom ? 'TomTom' : 'OpenStreetMap'}), Satelit memakai foto udara asli (Esri), dan Gelap cocok untuk layar besar di ruang kontrol.
         </p>
 
         <div>
-          <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Operasional</div>
-          <Saklar nyala={lapisan.lalin} onUbah={(v) => ubah({ lalin: v })} label="Lalu lintas langsung" ket={adaTomTom ? 'TomTom · hijau lancar, merah macet' : 'butuh API key TomTom'} />
+          <div className="mb-1 text-[13px] font-semibold text-slate-200">Operasional</div>
+          <Saklar nyala={lapisan.lalin} onUbah={(v) => ubah({ lalin: v })} label="Lalu lintas langsung" ket={adaTomTom ? 'TomTom: hijau lancar, merah macet' : 'butuh API key TomTom'} />
           <Saklar nyala={lapisan.peringatan} onUbah={(v) => ubah({ peringatan: v })} label="Peringatan per kelurahan" ket="warna siaga / waspada atau kerawanan" />
           <Saklar nyala={lapisan.unitDiMarkas} onUbah={(v) => ubah({ unitDiMarkas: v })} label="Unit siap di markas" ket="matikan agar hanya unit bergerak yang tampil" />
           <Saklar nyala={lapisan.posko} onUbah={(v) => ubah({ posko: v })} label={<>Posko Terpadu <Label label="AKTUAL" /></>} ket="10 posko BPBD" />
           <Saklar nyala={lapisan.rumahPompa} onUbah={(v) => ubah({ rumahPompa: v })} label={<>Rumah pompa <Label label="AKTUAL" /></>} ket="83 rumah pompa DSDABM 2025" />
-          <Saklar nyala={lapisan.gedung3d} onUbah={(v) => ubah({ gedung3d: v })} label="Gedung 3D" ket="zoom dekat (≥ 14) · OpenFreeMap" />
+          <Saklar nyala={lapisan.gedung3d} onUbah={(v) => ubah({ gedung3d: v })} label="Gedung 3D" ket="Tampil saat zoom dekat (14 ke atas), OpenFreeMap" />
         </div>
 
         <div>
-          <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Analisis</div>
+          <div className="mb-1 text-[13px] font-semibold text-slate-200">Analisis</div>
           <Saklar nyala={lapisan.riwayat} onUbah={(v) => ubah({ riwayat: v })} label={<>Riwayat genangan (heatmap) <Label label="CONTOH" /></>} />
           <Saklar nyala={lapisan.patahan} onUbah={(v) => ubah({ patahan: v })} label={<>Patahan aktif <Label label="AKTUAL" /></>} ket="Sesar Kendeng: Kali Jagir, Lidah, Warugunung" />
         </div>
 
         <div>
-          <div className="mb-1 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+          <div className="mb-1 flex items-center gap-2 text-[13px] font-semibold text-slate-200">
             Peta risiko BPBD <Label label="AKTUAL" />
           </div>
           <select
@@ -521,22 +523,22 @@ export function PanelLapisan({
                 className="mt-2 w-full accent-cyan-400"
               />
               <div className="mt-1 h-2 rounded-full" style={{ background: 'linear-gradient(90deg,#22c55e,#a3ce28 35%,#facc15 50%,#f97316 70%,#dc2626)' }} />
-              <div className="mt-0.5 flex justify-between text-[10px] text-slate-500">
+              <div className="mt-0.5 flex justify-between text-[12px] text-slate-500">
                 <span>rendah</span>
                 <span>sedang</span>
                 <span>tinggi</span>
               </div>
-              <p className="mt-1 text-[10.5px] text-slate-500">Diolah dari Peta Risiko BPBD (Juli 2026, metodologi BNPB). Posisi diselaraskan dari grid peta; selisih ±30 m.</p>
+              <p className="mt-1 text-[12px] text-slate-500">Diolah dari Peta Risiko BPBD (Juli 2026, metodologi BNPB). Posisi diselaraskan dari grid peta; selisih ±30 m.</p>
             </>
           )}
         </div>
 
         <div>
-          <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Simbol unit</div>
+          <div className="mb-1 text-[13px] font-semibold text-slate-200">Simbol unit</div>
           <div className="grid grid-cols-2 gap-1">
             {Object.entries(INFO_UNIT).map(([k, v]) => (
-              <div key={k} className="flex items-center gap-1.5 text-[11.5px] text-slate-300">
-                <span className="flex h-4 w-4 items-center justify-center rounded text-[9px] font-black text-slate-950" style={{ background: v.warna }}>
+              <div key={k} className="flex items-center gap-1.5 text-[12px] text-slate-300">
+                <span className="flex h-4 w-4 items-center justify-center rounded text-[12px] font-black text-slate-950" style={{ background: v.warna }}>
                   {v.ikon}
                 </span>
                 {v.label}
@@ -551,7 +553,7 @@ export function PanelLapisan({
 
 export function PanelMenu() {
   const tautan: [string, string, string][] = [
-    ['/lapor', 'Catat laporan / tiket baru', 'alamat teks → titik peta → event_id'],
+    ['/lapor', 'Catat laporan / tiket baru', 'Alamat teks jadi titik peta dan event_id'],
     ['/jejak', 'Buku Jejak', 'kronologi penanganan per kejadian'],
     ['/ringkasan', 'Ringkasan SLA (dasbor lama)', 'kartu SLA, sel H3, peringatan'],
     ['/mutu', 'Gerbang Mutu', 'cek dataset sebelum terbit'],
@@ -566,16 +568,16 @@ export function PanelMenu() {
         {tautan.map(([ke, t, k]) => (
           <Link key={ke} to={ke} className="block rounded-xl px-3 py-2 hover:bg-white/5">
             <span className="block text-[13px] font-semibold text-slate-100">{t}</span>
-            <span className="block text-[11.5px] text-slate-500">{k}</span>
+            <span className="block text-[12px] text-slate-500">{k}</span>
           </Link>
         ))}
-        <div className="mt-3 border-t border-white/10 pt-3 text-[11.5px] text-slate-500">
+        <div className="mt-3 border-t border-white/10 pt-3 text-[12px] text-slate-500">
           Tampilan HP petugas:{' '}
           {(['trc', 'dpkp', 'dsdabm', 'dinsos'] as const).map((k) => (
             <button
               key={k}
               onClick={() => window.open(`/pd/${k}`, `jejak-pd-${k}`, 'width=410,height=860')}
-              className="mr-1 rounded bg-white/10 px-1.5 py-0.5 font-semibold uppercase text-slate-200 hover:bg-white/20"
+              className="mr-1 rounded bg-white/10 px-1.5 py-0.5 font-semibold text-slate-200 hover:bg-white/20"
             >
               {k}
             </button>

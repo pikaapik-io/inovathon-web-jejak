@@ -91,7 +91,7 @@ export default function DetailKejadian({
 
   function kirim(c: Kandidat, peran: string) {
     kerahkan(c.unit, { lat: k.lat, lng: k.lng, nama: k.event_id }, c.rute, { event_id: k.event_id, peran });
-    tampilkan(`${c.unit.nama} dikerahkan · ETA ${formatDurasi(c.rute.detik)}`);
+    tampilkan(`${c.unit.nama} dikerahkan, tiba ±${formatDurasi(c.rute.detik)}`);
   }
   function kirimSemua(hanyaWajib: boolean) {
     const daftar = semuaTerpilih.filter((x) => !hanyaWajib || x.h.peran.wajib);
@@ -143,17 +143,17 @@ export default function DetailKejadian({
               {tinggi > 0 && <Chip warna="#38bdf8">±{tinggi} cm</Chip>}
               <Label label={k.label_data} />
             </div>
-            <div className="mt-1.5 font-mono text-[17px] font-bold tracking-wide text-white">{k.event_id}</div>
+            <div className="mt-1.5 judul-tiket tabular text-[22px] font-semibold text-white">{k.event_id}</div>
             <div className="text-[13px] text-slate-300">
-              {lap?.teks_alamat ? `${lap.teks_alamat} · ` : ''}Kel. {r.kelurahan}, Kec. {r.kecamatan}
+              {lap?.teks_alamat ? `${lap.teks_alamat}, ` : ''}Kel. {r.kelurahan}, Kec. {r.kecamatan}
             </div>
             <div className="mt-1 text-[12px] text-slate-400">
-              Lapor {jamWIB(k.waktu_lapor)} WIB · {formatUmur(umurMs)} lalu · {laporan.length} laporan
-              {r.ringkas.kritis ? ` · ${r.ringkas.kritis.label}` : ''}
+              Dilaporkan {jamWIB(k.waktu_lapor)} WIB ({formatUmur(umurMs)} lalu), {laporan.length} laporan masuk
+              {r.ringkas.kritis ? `. Tahap kritis: ${r.ringkas.kritis.label.toLowerCase()}` : ''}
             </div>
           </div>
-          <button onClick={onTutup} className="rounded-lg p-1.5 text-slate-400 hover:bg-white/10 hover:text-white" title="Tutup">
-            ✕
+          <button onClick={onTutup} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-white/10 hover:text-white" title="Tutup detail" aria-label="Tutup detail">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
           </button>
         </div>
         <div className="mt-3 flex flex-wrap gap-1.5">
@@ -169,19 +169,19 @@ export default function DetailKejadian({
           >
             Salin pesan WA/HT
           </Tombol>
-          <Link to={`/jejak/${k.event_id}`} className="inline-flex items-center rounded-lg px-3 py-1.5 text-[12.5px] font-semibold text-slate-300 hover:bg-white/10">
-            Buku Jejak →
+          <Link to={`/jejak/${k.event_id}`} className="inline-flex items-center rounded-lg px-3 py-1.5 text-[13px] font-semibold text-slate-300 hover:bg-white/10">
+            Buka Buku Jejak
           </Link>
         </div>
       </div>
 
       <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4">
-        {lap?.deskripsi && <p className="rounded-lg bg-white/5 px-3 py-2 text-[12.5px] italic leading-snug text-slate-300">“{lap.deskripsi}”</p>}
+        {lap?.deskripsi && <p className="rounded-lg bg-white/5 px-3 py-2 text-[13px] italic leading-snug text-slate-300">“{lap.deskripsi}”</p>}
 
         {/* --------------------------------------------- unit di lapangan */}
         {diKejadian.length > 0 && (
           <section>
-            <h3 className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Unit untuk kejadian ini ({diKejadian.length})</h3>
+            <h3 className="mb-2 text-slate-100">Unit untuk kejadian ini ({diKejadian.length})</h3>
             <div className="space-y-1.5">
               {diKejadian.map(({ u, t }) => {
                 const s = LABEL_STATUS[t!.status === 'MENUJU' ? 'MENUJU' : t!.status === 'DI_LOKASI' ? 'DI_LOKASI' : 'KEMBALI'];
@@ -193,10 +193,10 @@ export default function DetailKejadian({
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="truncate text-[13px] font-semibold text-white">{u.nama}</div>
-                      <div className="text-[11.5px]" style={{ color: s.warna }}>
+                      <div className="text-[12px]" style={{ color: s.warna }}>
                         {s.teks}
-                        {t!.status === 'MENUJU' ? ` · tiba ±${formatDurasi(sisa)}` : ''}
-                        {t!.status === 'DI_LOKASI' && t!.tiba ? ` · sejak ${jamWIB(t!.tiba)}` : ''}
+                        {t!.status === 'MENUJU' ? `, tiba ±${formatDurasi(sisa)}` : ''}
+                        {t!.status === 'DI_LOKASI' && t!.tiba ? ` sejak ${jamWIB(t!.tiba)}` : ''}
                       </div>
                     </div>
                     {t!.status === 'MENUJU' && (
@@ -220,8 +220,8 @@ export default function DetailKejadian({
         {k.status !== 'SELESAI' && (
           <section>
             <div className="mb-2 flex items-center gap-2">
-              <h3 className="flex-1 text-[11px] font-bold uppercase tracking-wider text-cyan-300">Rekomendasi pengerahan</h3>
-              <button onClick={() => setUlang((x) => x + 1)} className="text-[11px] font-semibold text-slate-400 hover:text-white">
+              <h3 className="flex-1 text-cyan-300">Rekomendasi pengerahan</h3>
+              <button onClick={() => setUlang((x) => x + 1)} className="text-[12px] font-semibold text-slate-400 hover:text-white">
                 {memuat ? 'menghitung…' : 'hitung ulang'}
               </button>
             </div>
@@ -231,12 +231,12 @@ export default function DetailKejadian({
                 {hasil.map((h) => (
                   <div key={h.peran.kode} className="rounded-xl border border-white/10 bg-white/[.03] p-2.5">
                     <div className="mb-1.5 flex items-center gap-1.5">
-                      <span className="text-[12.5px] font-semibold text-white">{h.peran.label}</span>
+                      <span className="text-[13px] font-semibold text-white">{h.peran.label}</span>
                       {h.peran.wajib ? <Chip warna="#f43f5e">wajib</Chip> : <Chip warna="#94a3b8">opsional</Chip>}
                       {h.peran.jumlah > 1 && <Chip warna="#e2e8f0">{h.peran.jumlah} unit</Chip>}
-                      <span className="ml-auto text-[10.5px] text-slate-500">{h.sibuk > 0 ? `${h.sibuk} sejenis sibuk` : ''}</span>
+                      <span className="ml-auto text-[12px] text-slate-500">{h.sibuk > 0 ? `${h.sibuk} sejenis sibuk` : ''}</span>
                     </div>
-                    <p className="mb-2 text-[11.5px] leading-snug text-slate-400">{h.peran.alasan}</p>
+                    <p className="mb-2 text-[12px] leading-snug text-slate-400">{h.peran.alasan}</p>
                     {h.sudah.map(({ unit }) => (
                       <div key={unit.id} className="mb-1 flex items-center gap-2 rounded-lg bg-emerald-400/10 px-2 py-1.5 text-[12px] text-emerald-300">
                         ✓ {unit.nama} sudah dikerahkan
@@ -250,7 +250,7 @@ export default function DetailKejadian({
                     )}
                     {h.alternatif.length > 0 && (
                       <details className="mt-1">
-                        <summary className="cursor-pointer text-[11px] font-semibold text-slate-500 hover:text-slate-300">{h.alternatif.length} alternatif</summary>
+                        <summary className="cursor-pointer text-[12px] font-semibold text-slate-500 hover:text-slate-300">{h.alternatif.length} alternatif</summary>
                         <div className="mt-1 space-y-1">
                           {h.alternatif.map((c) => (
                             <KartuKandidat key={c.unit.id} c={c} onKirim={() => kirim(c, h.peran.kode)} onSorot={setSorot} />
@@ -272,7 +272,7 @@ export default function DetailKejadian({
                     )}
                   </div>
                 )}
-                <p className="text-[10.5px] leading-snug text-slate-500">
+                <p className="text-[12px] leading-snug text-slate-500">
                   Waktu tempuh: {NAMA_SUMBER[semuaTerpilih[0]?.c.rute.sumber ?? 'PERKIRAAN']}. Kendaraan darurat dihitung hanya terkena sebagian macet (ASUMSI). Rute
                   menghindari genangan aktif lain di sekitar.
                 </p>
@@ -284,35 +284,35 @@ export default function DetailKejadian({
         {/* --------------------------------------------- sarpras */}
         {sarpras.length > 0 && (
           <section>
-            <h3 className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+            <h3 className="mb-2 flex items-center gap-2 text-slate-100">
               Sarpras disarankan dibawa <Label label="AKTUAL" />
             </h3>
             <div className="grid grid-cols-2 gap-1.5">
               {sarpras.map((s) => (
-                <div key={s.kata} className="rounded-lg bg-white/5 px-2.5 py-1.5" title={s.alat.map((a) => `${a.nama} ${a.merk} · ${a.jumlah} ${a.satuan} · ${a.kondisi}`).join('\n')}>
+                <div key={s.kata} className="rounded-lg bg-white/5 px-2.5 py-1.5" title={s.alat.map((a) => `${a.nama} ${a.merk}: ${a.jumlah} ${a.satuan}, ${a.kondisi}`).join('\n')}>
                   <div className="truncate text-[12px] font-semibold text-slate-100">{s.kata}</div>
-                  <div className="text-[11px] text-slate-400">stok BPBD: {s.total} {s.alat[0]?.satuan.toLowerCase()}</div>
+                  <div className="text-[12px] text-slate-400">stok BPBD: {s.total} {s.alat[0]?.satuan.toLowerCase()}</div>
                 </div>
               ))}
             </div>
-            <p className="mt-1 text-[10.5px] text-slate-500">Stok dari Daftar Peralatan Darlog BPBD. Lokasi simpan per posko belum ada di data.</p>
+            <p className="mt-1 text-[12px] text-slate-500">Stok dari Daftar Peralatan Darlog BPBD. Lokasi simpan per posko belum ada di data.</p>
           </section>
         )}
 
         {/* --------------------------------------------- kondisi sekitar */}
         <section className="grid grid-cols-2 gap-2 text-[12px]">
           <div className="rounded-xl bg-white/5 p-2.5">
-            <div className="text-[10.5px] font-bold uppercase tracking-wider text-slate-500">Cuaca 6 jam</div>
+            <div className="text-[13px] font-semibold text-slate-200">Cuaca 6 jam</div>
             <div className="mt-0.5 font-semibold text-slate-100">{hujan ? LABEL_HUJAN[hujan.level] : '—'}</div>
-            <div className="text-[11px] text-slate-400">{hujan?.mulai ? `mulai ±${jamWIB(hujan.mulai)} WIB` : 'Kec. ' + r.kecamatan}</div>
+            <div className="text-[12px] text-slate-400">{hujan?.mulai ? `mulai ±${jamWIB(hujan.mulai)} WIB` : 'Kec. ' + r.kecamatan}</div>
           </div>
           <div className="rounded-xl bg-white/5 p-2.5">
-            <div className="text-[10.5px] font-bold uppercase tracking-wider text-slate-500">Kerawanan genangan</div>
+            <div className="text-[13px] font-semibold text-slate-200">Kerawanan genangan</div>
             <div className="mt-0.5 font-semibold text-slate-100">{Math.round((KERAWANAN.get(k.kelurahan_code) ?? 0) * 100)}/100</div>
-            <div className="text-[11px] text-slate-400">indeks risiko banjir {indeksRisiko('banjir', k.kelurahan_code).toFixed(2)}</div>
+            <div className="text-[12px] text-slate-400">indeks risiko banjir {indeksRisiko('banjir', k.kelurahan_code).toFixed(2)}</div>
           </div>
           <div className="col-span-2 rounded-xl bg-white/5 p-2.5">
-            <div className="text-[10.5px] font-bold uppercase tracking-wider text-slate-500">Rumah pompa terdekat</div>
+            <div className="text-[13px] font-semibold text-slate-200">Rumah pompa terdekat</div>
             {pompaDekat.map(({ p, d }) => (
               <button key={p.id} onClick={() => onTerbang(p.lat, p.lng, 17)} className="flex w-full justify-between py-0.5 text-left hover:text-cyan-300">
                 <span className="truncate text-slate-200">{p.nama}</span>
@@ -339,19 +339,19 @@ function KartuKandidat({ c, utama, onKirim, onSorot }: { c: Kandidat; utama?: bo
       </span>
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-1.5">
-          <span className="truncate text-[12.5px] font-semibold text-white">{c.unit.nama}</span>
-          <span className="shrink-0 text-[10px] font-bold" style={{ color: WARNA_PD[c.unit.pd] }}>
+          <span className="truncate text-[13px] font-semibold text-white">{c.unit.nama}</span>
+          <span className="shrink-0 text-[12px] font-bold" style={{ color: WARNA_PD[c.unit.pd] }}>
             {NAMA_PD[c.unit.pd]}
           </span>
         </div>
-        <div className="truncate text-[11px] text-slate-400">
-          {formatJarak(c.rute.meter)} · {c.unit.personel} org · {c.unit.kapasitas}
+        <div className="truncate text-[12px] text-slate-400">
+          {formatJarak(c.rute.meter)}, {c.unit.personel} orang, {c.unit.kapasitas}
         </div>
-        {c.alasan.length > 0 && <div className="truncate text-[10.5px] text-amber-300/90">{c.alasan.join(' · ')}</div>}
+        {c.alasan.length > 0 && <div className="truncate text-[12px] text-amber-300/90">{c.alasan.join('; ')}</div>}
       </div>
       <div className="shrink-0 text-right">
         <div className="tabular text-[15px] font-bold leading-none text-white">{Math.max(1, Math.round(c.rute.detik / 60))}</div>
-        <div className="text-[9.5px] uppercase tracking-wider text-slate-500">menit</div>
+        <div className="text-[12px] text-slate-500">menit</div>
       </div>
       <Tombol jenis={utama ? 'utama' : 'biasa'} className="!px-2.5" onClick={onKirim}>
         Kirim

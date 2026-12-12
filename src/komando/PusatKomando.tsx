@@ -28,17 +28,6 @@ const TAB: { id: Tab; label: string; ikon: string }[] = [
   { id: 'menu', label: 'Menu', ikon: 'M4 6h16M4 12h16M4 18h16' },
 ];
 
-const SIMBOL: Record<string, string> = {
-  GENANGAN: '≈',
-  BANJIR: '≋',
-  KEBAKARAN: '▲',
-  KEBAKARAN_LAHAN: '△',
-  POHON_TUMBANG: 'Ψ',
-  RUMAH_RUSAK: '⌂',
-  KECELAKAAN: '✕',
-  DARURAT_MEDIS: '✚',
-};
-
 const WARNA_SLA = { MERAH: '#f43f5e', KUNING: '#f59e0b', NORMAL: '#fb923c', BELUM_MULAI: '#94a3b8' } as const;
 
 function Ikon({ d, ukuran = 20 }: { d: string; ukuran?: number }) {
@@ -147,8 +136,8 @@ export default function PusatKomando() {
         lng: r.k.lng,
         warna: WARNA_SLA[r.ringkas.status],
         kritis: r.ringkas.status === 'MERAH',
-        jenis: SIMBOL[r.k.jenis] ?? '!',
-        label: `${infoJenis(r.k.jenis).label} · ${r.k.event_id} · Kel. ${r.kelurahan}`,
+        jenis: r.k.jenis,
+        label: `${infoJenis(r.k.jenis).label} di Kel. ${r.kelurahan} (${r.k.event_id})`,
       })),
     [aktif],
   );
@@ -239,8 +228,8 @@ export default function PusatKomando() {
             112
           </div>
           <div className="leading-tight">
-            <div className="judul-merek text-[15px] font-bold tracking-wide text-white">JEJAK · Pusat Komando</div>
-            <div className="text-[11px] text-slate-400">BPBD Kota Surabaya · Command Center 112</div>
+            <div className="judul-merek text-[17px] font-semibold text-white">JEJAK Pusat Komando</div>
+            <div className="text-[12px] text-slate-400">BPBD Kota Surabaya, Command Center 112</div>
           </div>
         </Kaca>
         <Kaca className="pointer-events-auto hidden items-center gap-5 px-4 py-2.5 lg:flex">
@@ -253,20 +242,21 @@ export default function PusatKomando() {
         <Kaca className="pointer-events-auto flex items-center gap-3 px-4 py-2">
           <div className="text-right leading-tight">
             <div className="tabular text-[16px] font-bold text-white">{jamDetikWIB(sekarang)}</div>
-            <div className="text-[11px] text-slate-400">{tanggalWIB(sekarang)} · WIB</div>
+            <div className="text-[12px] text-slate-400">{tanggalWIB(sekarang)}, WIB</div>
           </div>
           <div className="h-8 w-px bg-white/10" />
           <button onClick={() => setTab('prediksi')} className="text-left leading-tight" title="Prakiraan 3 jam, Kec. Genteng (pusat kota)">
-            <div className="text-[12.5px] font-semibold text-slate-100">{!cuaca ? '…' : cuaca.sumber === 'TIDAK_ADA' ? 'Cuaca offline' : LABEL_HUJAN[hujanPusat.level]}</div>
-            <div className="text-[10.5px] text-slate-400">
-              {cuaca?.sumber === 'SIMULASI' ? 'simulasi' : cuaca?.sumber === 'OPEN_METEO' ? 'Open-Meteo · 3 jam' : cuaca?.sumber === 'TIDAK_ADA' ? 'BMKG tak terjangkau' : 'BMKG · 3 jam'}
+            <div className="text-[13px] font-semibold text-slate-100">{!cuaca ? '…' : cuaca.sumber === 'TIDAK_ADA' ? 'Cuaca offline' : LABEL_HUJAN[hujanPusat.level]}</div>
+            <div className="text-[12px] text-slate-400">
+              {cuaca?.sumber === 'SIMULASI' ? 'simulasi' : cuaca?.sumber === 'OPEN_METEO' ? 'Open-Meteo, 3 jam ke depan' : cuaca?.sumber === 'TIDAK_ADA' ? 'BMKG tak terjangkau' : 'BMKG, 3 jam ke depan'}
             </div>
           </button>
           <div className="h-8 w-px bg-white/10" />
           <button
             onClick={gantiTema}
             title={tema === 'terang' ? 'Ganti ke tema gelap' : 'Ganti ke tema terang'}
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-300 hover:bg-white/10 hover:text-white"
+            aria-label={tema === 'terang' ? 'Ganti ke tema gelap' : 'Ganti ke tema terang'}
+            className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-300 hover:bg-white/10 hover:text-white"
           >
             {tema === 'terang' ? (
               <Ikon d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" ukuran={17} />
@@ -274,7 +264,7 @@ export default function PusatKomando() {
               <Ikon d="M12 4V2m0 20v-2m8-8h2M2 12h2m13.7-5.7 1.4-1.4M4.9 19.1l1.4-1.4m0-11.4L4.9 4.9m14.2 14.2-1.4-1.4M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10z" ukuran={17} />
             )}
           </button>
-          <button onClick={reset} className="rounded-lg px-2 py-1 text-[11.5px] font-semibold text-slate-400 hover:bg-white/10 hover:text-white">
+          <button onClick={reset} className="rounded-lg px-2 py-1 text-[12px] font-semibold text-slate-400 hover:bg-white/10 hover:text-white">
             Reset demo
           </button>
         </Kaca>
@@ -284,16 +274,16 @@ export default function PusatKomando() {
       {alarmAktif && (
         <div className="absolute bottom-16 left-1/2 z-20 -translate-x-1/2">
           <div className="anim-alarm flex w-[560px] items-center gap-3 rounded-2xl border border-rose-400/60 bg-rose-600/90 px-4 py-3 text-white shadow-[0_0_40px_rgba(244,63,94,.6)] backdrop-blur">
-            <span className="text-[22px]">⚠</span>
+            <Ikon d="M12 8v5M12 16.5h.01M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" ukuran={26} />
             <div className="leading-tight">
-              <div className="text-[14px] font-bold">PERINGATAN DINI: hujan lebat di {jumlahSiaga} kelurahan rawan genangan</div>
+              <div className="text-[14px] font-bold">Peringatan dini: hujan lebat di {jumlahSiaga} kelurahan rawan genangan</div>
               <div className="text-[12px] text-rose-100">
                 {peringatan
                   .filter((p) => p.status === 'SIAGA')
                   .slice(0, 4)
                   .map((p) => p.kel.nama)
                   .join(', ')}
-                {jumlahSiaga > 4 ? `, +${jumlahSiaga - 4} lainnya` : ''}. Siagakan pompa mobile & TRC.
+                {jumlahSiaga > 4 ? `, +${jumlahSiaga - 4} lainnya` : ''}. Siagakan pompa mobile dan TRC.
               </div>
             </div>
             <button
@@ -302,7 +292,7 @@ export default function PusatKomando() {
                 setModePrediksi('peringatan');
                 akuiAlarm(kunciAlarm);
               }}
-              className="rounded-lg bg-white px-3 py-1.5 text-[12.5px] font-bold text-rose-700 hover:bg-rose-50"
+              className="shrink-0 whitespace-nowrap rounded-lg bg-white px-3 py-2 text-[13px] font-bold text-rose-700 hover:bg-rose-50"
             >
               Tindak lanjuti
             </button>
@@ -315,24 +305,25 @@ export default function PusatKomando() {
 
       {/* ------------------------------------------------ rel kiri + panel */}
       <div className="pointer-events-none absolute bottom-3 left-3 top-[76px] z-10 flex gap-3">
-        <Kaca className="pointer-events-auto flex w-[64px] flex-col items-center gap-1 py-2">
+        <Kaca className="pointer-events-auto flex w-[72px] flex-col items-center gap-1 py-2">
           {TAB.map((t) => (
             <button
               key={t.id}
               onClick={() => pilihTab(t.id)}
               title={t.label}
-              className={`relative flex w-[54px] flex-col items-center gap-0.5 rounded-xl py-2 text-[9.5px] font-semibold transition ${tab === t.id ? 'bg-cyan-400/15 text-cyan-300' : 'text-slate-400 hover:bg-white/5 hover:text-white'}`}
+              aria-pressed={tab === t.id}
+              className={`relative flex w-[62px] flex-col items-center gap-0.5 rounded-xl py-2 text-[12px] font-semibold transition ${tab === t.id ? 'bg-cyan-400/15 text-cyan-300' : 'text-slate-400 hover:bg-white/5 hover:text-white'}`}
             >
               {tab === t.id && <span className="absolute -left-2 top-2 bottom-2 w-[3px] rounded-full bg-cyan-400" />}
               <Ikon d={t.ikon} />
               {t.label}
-              {t.id === 'kejadian' && merah > 0 && <span className="absolute right-1 top-1 rounded-full bg-rose-500 px-1 text-[9px] font-bold text-white">{merah}</span>}
+              {t.id === 'kejadian' && merah > 0 && <span className="absolute right-1 top-1 rounded-full bg-rose-500 px-1 text-[12px] font-bold text-white">{merah}</span>}
               {t.id === 'prediksi' && jumlahSiaga > 0 && <span className="absolute right-1.5 top-1.5 h-2 w-2 animate-ping rounded-full bg-rose-500" />}
             </button>
           ))}
         </Kaca>
         {tab && (
-          <Kaca className="anim-panel pointer-events-auto flex w-[360px] flex-col overflow-hidden">
+          <Kaca className="anim-panel pointer-events-auto flex w-[380px] flex-col overflow-hidden">
             {tab === 'kejadian' && <PanelKejadian aktif={aktif} selesai={selesai} terpilih={terpilih} sekarang={sekarang} onPilih={pilihKejadian} />}
             {tab === 'unit' && <PanelUnit sekarang={sekarang} onPilihUnit={(u) => pilihUnit(u.id)} />}
             {tab === 'prediksi' && (
@@ -374,7 +365,7 @@ export default function PusatKomando() {
       {/* ------------------------------------------------ keterangan bawah */}
       {!r && (
         <div className="pointer-events-none absolute bottom-3 right-14 z-10">
-          <Kaca className="pointer-events-auto flex items-center gap-3 px-3 py-2 text-[11px] text-slate-400">
+          <Kaca className="pointer-events-auto flex items-center gap-3 px-3 py-2 text-[12px] text-slate-400">
             <span className="flex items-center gap-1.5">
               <Titik warna="#f43f5e" denyut /> lewat SLA
             </span>
@@ -406,7 +397,7 @@ function Statistik({ nilai, label, warna, kedip }: { nilai: ReactNode; label: st
       <div className={`tabular text-[18px] font-bold ${kedip ? 'anim-kedip' : ''}`} style={{ color: warna }}>
         {nilai}
       </div>
-      <div className="text-[10.5px] uppercase tracking-wider text-slate-400">{label}</div>
+      <div className="text-[12px] text-slate-400">{label}</div>
     </div>
   );
 }

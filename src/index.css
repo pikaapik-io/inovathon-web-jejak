@@ -299,7 +299,25 @@ textarea {
 .titik-luput { animation: jejak-kedip 1.4s ease-in-out infinite; }
 
 /* ===================================================================== Pusat Komando (tema gelap) */
-.komando { font-size: 13px; }
+.komando {
+  /* Sistem desain Pusat Komando (lihat docs/DESIGN.md) */
+  --serif: 'Source Serif 4', 'Iowan Old Style', Georgia, serif;
+  --sans: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fokus: #22d3ee;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-feature-settings: 'tnum' 0;
+}
+.komando h2, .komando h3, .komando .judul-merek, .komando .judul-tiket { font-family: var(--serif); letter-spacing: -0.005em; }
+.komando h3 { font-size: 15px; font-weight: 600; }
+.komando .tabular { font-variant-numeric: tabular-nums; }
+.komando button, .komando a, .komando [role='switch'] { cursor: pointer; }
+.komando button:disabled { cursor: not-allowed; }
+.komando :focus-visible { outline: 3px solid var(--fokus); outline-offset: 2px; border-radius: 8px; }
+.komando button { transition-duration: 180ms; }
+@media (prefers-reduced-motion: reduce) {
+  .komando *, .komando *::before, .komando *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
 .komando ::-webkit-scrollbar { width: 6px; }
 .komando ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 3px; }
 .komando .bg-white\/8 { background: rgba(255, 255, 255, 0.08); }
@@ -314,7 +332,7 @@ textarea {
 .mk-kejadian { width: 30px; height: 30px; border: 0; background: transparent; cursor: pointer; padding: 0; }
 .mk-kejadian .mk-inti {
   position: absolute; inset: 5px; border-radius: 50%; background: var(--warna); color: #0b1020;
-  font: 800 12px/20px Inter, sans-serif; text-align: center; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 0 18px var(--warna);
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 0 18px var(--warna);
 }
 .mk-kejadian .mk-denyut { position: absolute; inset: 5px; border-radius: 50%; background: var(--warna); animation: komando-denyut 2s ease-out infinite; }
 .mk-kejadian:not(.mk-kritis) .mk-denyut { animation-duration: 3.2s; opacity: 0.5; }
@@ -355,18 +373,17 @@ textarea {
 
 /* ===================================================================== Pusat Komando: tema terang (bawaan)
    Nuansa sage/abu kehijauan seperti referensi; kelas warna gelap dipetakan ulang di sini. */
-.komando.terang { background: #dfe6e3; color: #22312e; }
+.komando.terang { background: #dfe6e3; color: #22312e; --fokus: #1f6f66; }
 .komando.terang .kaca {
   background: rgba(248, 250, 249, 0.86); border-color: rgba(36, 80, 74, 0.14);
   box-shadow: 0 8px 30px rgba(36, 60, 55, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
-.komando.terang h2, .komando.terang .judul-merek { font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; letter-spacing: 0.01em; }
 .komando.terang .text-white:not([class*='bg-rose']):not([class*='bg-cyan']):not(.anim-alarm) { color: #1d2b29; }
 .komando.terang .hover\:text-white:hover { color: #1d2b29; }
 .komando.terang .text-slate-100, .komando.terang .text-slate-200 { color: #22312e; }
 .komando.terang .text-slate-300 { color: #3c4d49; }
-.komando.terang .text-slate-400 { color: #5b6c68; }
-.komando.terang .text-slate-500, .komando.terang .text-slate-600 { color: #7d8c88; }
+.komando.terang .text-slate-400 { color: #4f605b; }
+.komando.terang .text-slate-500, .komando.terang .text-slate-600 { color: #5f6e69; }
 .komando.terang .bg-white\/5, .komando.terang .bg-white\/8 { background: rgba(36, 80, 74, 0.06); }
 .komando.terang .bg-white\/\[\.03\] { background: rgba(36, 80, 74, 0.035); }
 .komando.terang .bg-white\/\[\.06\], .komando.terang .bg-white\/10 { background: rgba(36, 80, 74, 0.09); }

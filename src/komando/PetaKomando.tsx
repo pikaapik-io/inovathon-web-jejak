@@ -2,6 +2,7 @@
 // overlay peta risiko BPBD, rumah pompa, posko, patahan, peringatan per kelurahan, riwayat genangan (heatmap),
 // unit bergerak, rute, dan cakupan pos pantau. Komponen ini hanya menggambar; keputusan ada di panel.
 
+import { svgIkon } from './ikon';
 import maplibregl, { type GeoJSONSource, type LngLatLike, type Map as PetaML, type Marker } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { useEffect, useRef } from 'react';
@@ -231,7 +232,8 @@ function elKejadian(k: TitikKejadian, terpilih: boolean, onKlik: () => void): HT
   el.className = `mk-kejadian ${k.kritis ? 'mk-kritis' : ''} ${terpilih ? 'mk-terpilih' : ''}`;
   el.style.setProperty('--warna', k.warna);
   el.title = k.label;
-  el.innerHTML = `<span class="mk-denyut"></span><span class="mk-inti">${k.jenis}</span>`;
+  el.setAttribute('aria-label', k.label);
+  el.innerHTML = `<span class="mk-denyut"></span><span class="mk-inti">${svgIkon(k.jenis)}</span>`;
   el.addEventListener('click', (e) => {
     e.stopPropagation();
     onKlik();
@@ -244,7 +246,8 @@ function elUnit(t: TitikUnit, onKlik: () => void): HTMLElement {
   const info = INFO_UNIT[t.unit.jenis];
   el.className = `mk-unit mk-status-${t.status.toLowerCase()}`;
   el.style.setProperty('--warna', info.warna);
-  el.title = `${t.unit.nama} · ${t.status}`;
+  el.title = `${t.unit.nama}, ${t.status.toLowerCase().replace('_', ' ')}`;
+  el.setAttribute('aria-label', el.title);
   el.textContent = info.ikon;
   el.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -290,7 +293,7 @@ export default function PetaKomando(p: Props) {
       for (const ps of POSKO) {
         const el = document.createElement('div');
         el.className = 'mk-posko';
-        el.title = `${ps.nama} · ${ps.alamat} · ${ps.personel_bpbd} personel BPBD`;
+        el.title = `${ps.nama}, ${ps.alamat} (${ps.personel_bpbd} personel BPBD)`;
         el.innerHTML = `<span>P</span>`;
         new maplibregl.Marker({ element: el }).setLngLat([ps.lng, ps.lat]).addTo(m);
       }
@@ -311,14 +314,14 @@ export default function PetaKomando(p: Props) {
       if (!f) return;
       popup
         .setLngLat(e.lngLat)
-        .setHTML(`<b>${f.properties?.nama}</b><br/><span>${f.properties?.alamat ?? ''}</span><br/><i>Rumah pompa DSDABM · data 2025</i>`)
+        .setHTML(`<b>${f.properties?.nama}</b><br/><span>${f.properties?.alamat ?? ''}</span><br/><i>Rumah pompa DSDABM, data 2025</i>`)
         .addTo(m);
     });
     m.on('click', 'patahan', (e) => {
       const f = e.features?.[0];
       if (!f) return;
       const q = f.properties as Record<string, string>;
-      popup.setLngLat(e.lngLat).setHTML(`<b>${q.nama}</b> · segmen ${q.segmen}<br/>Magnitudo maks ${q.mmaks} · ${Math.round(Number(q.panjang_m) / 100) / 10} km<br/><span>${q.lokasi}</span>`).addTo(m);
+      popup.setLngLat(e.lngLat).setHTML(`<b>${q.nama}</b>, segmen ${q.segmen}<br/>Magnitudo maks ${q.mmaks}, panjang ${Math.round(Number(q.panjang_m) / 100) / 10} km<br/><span>${q.lokasi}</span>`).addTo(m);
     });
     for (const id of ['pompa', 'patahan']) {
       m.on('mouseenter', id, () => (m.getCanvas().style.cursor = 'pointer'));
