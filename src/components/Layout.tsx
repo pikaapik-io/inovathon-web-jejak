@@ -9,7 +9,8 @@ import Ikon, { type NamaIkon } from './Ikon';
 
 /** inti = bagian dari alur inti yang diperagakan (Bimtek: satu alur yang dapat dicoba); tambahan = sudah ada, bukan inti. */
 const MENU: { ke: string; label: string; ket: string; ikon: NamaIkon; bagian?: 'inti' | 'tambahan' }[] = [
-  { ke: '/', label: 'Peta Dispatch', ket: 'semua kejadian, langsung', ikon: 'monitor', bagian: 'inti' },
+  { ke: '/', label: 'Pusat Komando', ket: 'peta, dispatch, prediksi', ikon: 'monitor', bagian: 'inti' },
+  { ke: '/ringkasan', label: 'Ringkasan SLA', ket: 'dasbor kartu & sel H3', ikon: 'grafik', bagian: 'inti' },
   { ke: '/lapor', label: 'Catat Laporan', ket: 'alamat teks → titik peta', ikon: 'telepon', bagian: 'inti' },
   { ke: '/jejak', label: 'Catatan Kejadian', ket: 'kronologi per kejadian', ikon: 'dokumen', bagian: 'inti' },
   { ke: '/mutu', label: 'Gerbang Mutu', ket: 'cek data sebelum terbit', ikon: 'perisai', bagian: 'tambahan' },
@@ -20,7 +21,7 @@ const MENU: { ke: string; label: string; ket: string; ikon: NamaIkon; bagian?: '
 ];
 
 const JUDUL: [RegExp, string][] = [
-  [/^\/$/, 'Peta Dispatch · Pusdalops BPBD'],
+  [/^\/ringkasan/, 'Ringkasan SLA · Pusdalops BPBD'],
   [/^\/cara-kerja/, 'Cara Kerja JEJAK'],
   [/^\/lapor/, 'Lapor Kejadian · Penerjemah Lokasi'],
   [/^\/jejak\/.+/, 'Buku Jejak Kejadian'],
@@ -65,7 +66,7 @@ export default function Layout() {
     if (!window.confirm('Kembalikan semua data ke seed demo? Laporan, langkah, padanan, dan dataset yang dibuat akan dihapus.')) return;
     resetDemo();
     tampilkan('Data demo dikembalikan ke seed (waktu dihitung ulang dari sekarang).');
-    navigasi('/');
+    navigasi('/ringkasan');
   }
 
   return (

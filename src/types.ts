@@ -5,7 +5,7 @@ export type LabelData = 'AKTUAL' | 'ASUMSI' | 'CONTOH';
 /** Label tampilan; ILUSTRASI hanya untuk halaman P2 (bukan label record). */
 export type LabelTampil = LabelData | 'ILUSTRASI';
 
-export type KodePD = 'BPBD' | 'DSDABM' | 'DPKP' | 'DINSOS' | 'CC112';
+export type KodePD = 'BPBD' | 'DSDABM' | 'DPKP' | 'DINSOS' | 'CC112' | 'DINKES' | 'DISHUB';
 export type Langkah = 'LAPOR' | 'BERANGKAT' | 'TIBA' | 'SEDOT' | 'SURUT' | 'BANTUAN' | 'SELESAI';
 export type SumberLaporan = 'CC112' | 'WARGA_WA' | 'PETUGAS' | 'MEDSOS';
 export type JenisCocok = 'LANDMARK' | 'JALAN' | 'KELURAHAN' | 'MANUAL';

@@ -13,11 +13,28 @@ npm run build        # cek tipe + bundle produksi ke dist/
 
 Deploy Vercel: impor repo, preset Vite. `vercel.json` sudah mengarahkan semua rute ke `index.html`.
 
+**API key TomTom** (rute dengan lalu lintas langsung + lapisan macet): salin `.env.example` ke `.env` lalu isi `VITE_TOMTOM_KEY`. Di Vercel: *Settings → Environment Variables* → `VITE_TOMTOM_KEY`, lalu redeploy. Jangan commit `.env`. Key ikut terkirim ke browser (sifat aplikasi web), jadi batasi domainnya di dasbor TomTom. Tanpa key, aplikasi tetap jalan: waktu tempuh dari OSRM / perkiraan + pola macet per jam.
+
+## Pusat Komando CC112 (`/`)
+
+Hasil survei BPBD: keputusan "siapa berangkat, bawa apa, lewat mana" masih bergantung pada operator. Halaman ini memberi rekomendasi itu dalam satu layar.
+
+- **Peta** MapLibre (WebGL): gelap (TomTom night), satelit HD (Esri), jalan; gedung 3D (OpenFreeMap); lalu lintas langsung TomTom; 11 peta risiko BPBD sebagai overlay; rumah pompa, posko, patahan.
+- **Tab Kejadian**: tiket aktif urut SLA. Klik → laci kanan: tiket, unit yang sudah jalan, **rekomendasi pengerahan** per kebutuhan (unit terdekat yang siap, ETA dengan macet, jarak, kapasitas, personel), sarpras yang dibawa (stok Darlog BPBD), pesan siap tempel untuk WA/HT berisi tautan rute.
+- **Tab Unit**: 56 unit lintas PD (BPBD, DPKP, DSDABM, Dinkes, Dinsos, Dishub) dengan status siap / menuju / di lokasi / siaga / perawatan. Unit bergerak di sepanjang rute; tiba otomatis mencatat langkah TIBA di Buku Jejak.
+- **Tab Prediksi**: prakiraan BMKG per kecamatan (cadangan Open-Meteo) × kerawanan genangan per kelurahan (riwayat musim hujan + indeks peta risiko banjir BPBD) → status SIAGA / WASPADA, alarm, dan tombol "siagakan unit" ke kelurahan rawan sebelum hujan. Tombol simulasi hujan lebat untuk demo.
+- **Tab Pos Pantau**: optimasi letak posko / pos pantau (MCLP) dengan batas tempuh default 7 menit (standar respons CC112).
+
+Logika ada di `src/komando/` (`rekomendasi.ts`, `rute.ts`, `cuaca.ts`, `data.ts`), dengan uji di `komando.test.ts`. Dasbor lama pindah ke `/ringkasan`.
+
+Data baru (lihat label di layar): posko terpadu + personel, 83 rumah pompa, 3 segmen patahan, daftar peralatan BPBD, dan 11 peta risiko (diolah dari JPG resmi; overlay di `public/risiko/`, indeks per kelurahan di `src/data/risiko_kelurahan.json`) = **FAKTA**. Unit armada, lokasi pos Damkar/PKM/Dinsos, dan riwayat genangan per kelurahan = **DATA CONTOH**, ganti dengan data asli bila tersedia (format di `src/komando/data.ts`).
+
 ## Isi
 
 | Rute | Halaman | Status |
 | --- | --- | --- |
-| `/` | Dasbor Komando: 4 kartu, peta sel H3, kejadian aktif urut SLA, linimasa, peringatan | P0 selesai |
+| `/` | Pusat Komando CC112: peta, dispatch, status unit, prediksi + peringatan BMKG, pos pantau | baru |
+| `/ringkasan` | Dasbor lama: 4 kartu, peta sel H3, kejadian aktif urut SLA, linimasa, peringatan | P0 selesai |
 | `/lapor` | Lapor Kejadian: penerjemah lokasi, pita keyakinan, kandidat, klik peta, laporan ganda, terbitkan `event_id` | P0 selesai |
 | `/jejak`, `/jejak/:eventId` | Buku Jejak: linimasa, SLA, catat langkah, tanda "tidak urut", padanan ID | P0 selesai |
 | `/pd/dpkp`, `/pd/dsdabm`, `/pd/dinsos` | Mode PD (HP 390 px): satu ketukan per langkah | P0 selesai |

@@ -28,7 +28,7 @@ export const INFO_PERAN: Record<Peran, InfoPeran> = {
     tugas: 'Memantau semua kejadian di peta dan menggerakkan bantuan ke yang paling mendesak.',
     tidakPerlu: 'Tidak perlu menelepon satu per satu dinas untuk tahu siapa sudah bergerak.',
     beranda: '/',
-    menu: ['/', '/lapor', '/jejak', '/cara-kerja'],
+    menu: ['/', '/ringkasan', '/lapor', '/jejak', '/cara-kerja'],
     ikon: 'monitor',
     warna: '#111111',
   },
@@ -38,7 +38,7 @@ export const INFO_PERAN: Record<Peran, InfoPeran> = {
     tugas: 'Melihat gambaran situasi kota, kecepatan penanganan, dan letak pos pantau untuk mengambil keputusan.',
     tidakPerlu: 'Tidak perlu menunggu rekap manual berhari-hari.',
     beranda: '/',
-    menu: ['/', '/jejak', '/analisis', '/validasi'],
+    menu: ['/', '/ringkasan', '/jejak', '/analisis', '/validasi'],
     ikon: 'grafik',
     warna: '#334155',
   },
@@ -113,6 +113,8 @@ export const SISTEM_PD: Record<KodePD, string> = {
   DSDABM: 'Sistem operasional DSDABM',
   DINSOS: 'HP petugas Dinsos',
   BPBD: 'Pusdalops BPBD',
+  DINKES: 'PSC 112 / Dinkes',
+  DISHUB: 'Dishub (pengaturan lalu lintas)',
 };
 
 /** Cara sebuah catatan masuk, dalam bahasa awam. */

@@ -1,0 +1,122 @@
+[
+ {
+  "id": "PSK-01",
+  "nama": "Posko Terpadu Mastrip",
+  "singkat": "Mastrip",
+  "alamat": "Jl. Bogangin No.1, Kedurus",
+  "keterangan": "",
+  "lat": -7.32467,
+  "lng": 112.70889,
+  "personel_bpbd": 4,
+  "label_data": "AKTUAL",
+  "sumber": "Shapefile Lokasi Posko Terpadu Kedaruratan (BPBD) + personel dari paparan Command Center 112 (2026)"
+ },
+ {
+  "id": "PSK-02",
+  "nama": "Posko Terpadu Surabaya Selatan",
+  "singkat": "Surabaya Selatan",
+  "alamat": "Jl. Dukuh Menanggal No. 1",
+  "keterangan": "Kantor Dishub Kota Surabaya",
+  "lat": -7.34352,
+  "lng": 112.72756,
+  "personel_bpbd": 5,
+  "label_data": "AKTUAL",
+  "sumber": "Shapefile Lokasi Posko Terpadu Kedaruratan (BPBD) + personel dari paparan Command Center 112 (2026)"
+ },
+ {
+  "id": "PSK-03",
+  "nama": "Posko Terpadu Surabaya Barat",
+  "singkat": "Surabaya Barat",
+  "alamat": "Jl. Raya Balongsari No. 1",
+  "keterangan": "Kantor Kecamatan Tandes",
+  "lat": -7.25921,
+  "lng": 112.67766,
+  "personel_bpbd": 6,
+  "label_data": "AKTUAL",
+  "sumber": "Shapefile Lokasi Posko Terpadu Kedaruratan (BPBD) + personel dari paparan Command Center 112 (2026)"
+ },
+ {
+  "id": "PSK-04",
+  "nama": "Posko Terpadu Jemursari",
+  "singkat": "Jemursari",
+  "alamat": "Jl. Jemursari Timur II No. 2",
+  "keterangan": "Kantor BPBD Kota Surabaya",
+  "lat": -7.32411,
+  "lng": 112.74268,
+  "personel_bpbd": 5,
+  "label_data": "AKTUAL",
+  "sumber": "Shapefile Lokasi Posko Terpadu Kedaruratan (BPBD) + personel dari paparan Command Center 112 (2026)"
+ },
+ {
+  "id": "PSK-05",
+  "nama": "Posko Terpadu Surabaya Timur",
+  "singkat": "Surabaya Timur",
+  "alamat": "Jl. Arif Rahman Hakim No. 100",
+  "keterangan": "Park n Ride Arif Rahman Hakim",
+  "lat": -7.28911,
+  "lng": 112.78016,
+  "personel_bpbd": 6,
+  "label_data": "AKTUAL",
+  "sumber": "Shapefile Lokasi Posko Terpadu Kedaruratan (BPBD) + personel dari paparan Command Center 112 (2026)"
+ },
+ {
+  "id": "PSK-06",
+  "nama": "Posko Terpadu Surabaya Utara",
+  "singkat": "Surabaya Utara",
+  "alamat": "Jl. Kasuari No. 1",
+  "keterangan": "Terminal Kasuari",
+  "lat": -7.23538,
+  "lng": 112.73611,
+  "personel_bpbd": 5,
+  "label_data": "AKTUAL",
+  "sumber": "Shapefile Lokasi Posko Terpadu Kedaruratan (BPBD) + personel dari paparan Command Center 112 (2026)"
+ },
+ {
+  "id": "PSK-07",
+  "nama": "Posko Terpadu Kedung Cowek",
+  "singkat": "Kedung Cowek",
+  "alamat": "Jl. Kedung Cowek No. 348",
+  "keterangan": "Kantor Kecamatan Kenjeran",
+  "lat": -7.22696,
+  "lng": 112.77569,
+  "personel_bpbd": 4,
+  "label_data": "AKTUAL",
+  "sumber": "Shapefile Lokasi Posko Terpadu Kedaruratan (BPBD) + personel dari paparan Command Center 112 (2026)"
+ },
+ {
+  "id": "PSK-08",
+  "nama": "Posko Terpadu Dukuh Pakis",
+  "singkat": "Dukuh Pakis",
+  "alamat": "Jl. Mayjend Sungkono No. 122",
+  "keterangan": "Park n Ride Mayjend Sungkono",
+  "lat": -7.29061,
+  "lng": 112.71481,
+  "personel_bpbd": 5,
+  "label_data": "AKTUAL",
+  "sumber": "Shapefile Lokasi Posko Terpadu Kedaruratan (BPBD) + personel dari paparan Command Center 112 (2026)"
+ },
+ {
+  "id": "PSK-09",
+  "nama": "Posko Terpadu Wiyung",
+  "singkat": "Wiyung",
+  "alamat": "Jl. Raya Wiyung",
+  "keterangan": "PMK Wiyung",
+  "lat": -7.31424,
+  "lng": 112.69578,
+  "personel_bpbd": 4,
+  "label_data": "AKTUAL",
+  "sumber": "Shapefile Lokasi Posko Terpadu Kedaruratan (BPBD) + personel dari paparan Command Center 112 (2026)"
+ },
+ {
+  "id": "PSK-10",
+  "nama": "Posko Terpadu Surabaya Pusat",
+  "singkat": "Surabaya Pusat",
+  "alamat": "Jl. Simpang Dukuh - Jl. Genteng Besar",
+  "keterangan": "",
+  "lat": -7.259487,
+  "lng": 112.742396,
+  "personel_bpbd": 6,
+  "label_data": "AKTUAL",
+  "sumber": "Shapefile Lokasi Posko Terpadu Kedaruratan (BPBD) + personel dari paparan Command Center 112 (2026)"
+ }
+]

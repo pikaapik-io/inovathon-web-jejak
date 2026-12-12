@@ -170,6 +170,8 @@ export const NAMA_PD: Record<KodePD, string> = {
   DPKP: 'DPKP',
   DINSOS: 'Dinsos',
   CC112: 'CC112',
+  DINKES: 'Dinkes',
+  DISHUB: 'Dishub',
 };
 
 export const SEMUA_PD: KodePD[] = ['BPBD', 'DSDABM', 'DPKP', 'DINSOS', 'CC112'];

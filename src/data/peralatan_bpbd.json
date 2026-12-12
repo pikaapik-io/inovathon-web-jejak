@@ -1,0 +1,1058 @@
+[
+{
+"kategori": "Mesin Genset",
+"nama": "Genset",
+"merk": "Multipro 2900",
+"jumlah": 4,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Mesin Genset",
+"nama": "Genset",
+"merk": "Krisbow 8500",
+"jumlah": 2,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Mesin Genset",
+"nama": "Genset",
+"merk": "Krisbow 5500",
+"jumlah": 5,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Mesin Genset",
+"nama": "Genset",
+"merk": "Krisbow 3800",
+"jumlah": 3,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Lampu",
+"nama": "Lighting Tower",
+"merk": "Yanmar Himoinsa",
+"jumlah": 1,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Lampu",
+"nama": "Lampu Sorot Led",
+"merk": "Philips",
+"jumlah": 25,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Lampu",
+"nama": "Lampu Portable (Tower Light)",
+"merk": "Makita",
+"jumlah": 2,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Lampu",
+"nama": "Lampu Portable (Work Linght)",
+"merk": "Makita",
+"jumlah": 2,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Lampu",
+"nama": "Lampu Emergency Portable",
+"merk": "DBoxter",
+"jumlah": 7,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Lampu",
+"nama": "Lampu Senter Kepala",
+"merk": "Rapid",
+"jumlah": 20,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Lampu",
+"nama": "Lampu Senter LED",
+"merk": "L2X4",
+"jumlah": 22,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Lampu",
+"nama": "Lampu Senter LED + Lampu Lalin",
+"merk": "High Light",
+"jumlah": 49,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Lampu",
+"nama": "Lampu Senter Tembus Asap",
+"merk": "Nitecore",
+"jumlah": 4,
+"satuan": "Unit",
+"kondisi": "Rusak"
+},
+{
+"kategori": "Lampu",
+"nama": "Kap Lampu",
+"merk": "Philips",
+"jumlah": 17,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Lampu",
+"nama": "Lampu Lalin",
+"merk": "Harmet",
+"jumlah": 20,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Lampu",
+"nama": "Lampu Rotari 220 Volt",
+"merk": "",
+"jumlah": 14,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Lampu",
+"nama": "Emergency Portable Lamp",
+"merk": "",
+"jumlah": 5,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Kendaraan Air",
+"nama": "Perahu Karet PVC",
+"merk": "Cruiser",
+"jumlah": 2,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Kendaraan Air",
+"nama": "Perahu Karet PVC",
+"merk": "Boulder",
+"jumlah": 1,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Kendaraan Air",
+"nama": "Perahu Karet Hypalon",
+"merk": "Zipro",
+"jumlah": 11,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Kendaraan Air",
+"nama": "Pelampung",
+"merk": "",
+"jumlah": 235,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Kendaraan Air",
+"nama": "Ring Buoy",
+"merk": "",
+"jumlah": 10,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Kendaraan Air",
+"nama": "Dayung",
+"merk": "",
+"jumlah": 53,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Kendaraan Air",
+"nama": "Mesin Perahu 25 PH",
+"merk": "Hidea",
+"jumlah": 1,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Kendaraan Air",
+"nama": "Mesin Perahu 25 PH",
+"merk": "Yamaha",
+"jumlah": 10,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Kendaraan Air",
+"nama": "Mesin Perahu 40 PH",
+"merk": "Yamaha",
+"jumlah": 3,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Kendaraan Air",
+"nama": "Mesin Pompa Perahu Elektrik",
+"merk": "Krisbow",
+"jumlah": 2,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Kendaraan Air",
+"nama": "Pompa Perahu Manual",
+"merk": "",
+"jumlah": 5,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Kendaraan Air",
+"nama": "Tangki BBM Perahu 24 Liter",
+"merk": "Yamaha",
+"jumlah": 7,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Kendaraan Air",
+"nama": "Tangki BBM Perahu 12 Liter",
+"merk": "Yamaha",
+"jumlah": 1,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Peralatan Selam",
+"nama": "Tabung Selam",
+"merk": "Amscud",
+"jumlah": 6,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Peralatan Selam",
+"nama": "Tabung Selam",
+"merk": "Scuba Pro",
+"jumlah": 6,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Peralatan Selam",
+"nama": "Sepatu Katak Open Hill",
+"merk": "Jet Sport",
+"jumlah": 5,
+"satuan": "Pasang",
+"kondisi": "Baik"
+},
+{
+"kategori": "Peralatan Selam",
+"nama": "Sepatu Katak Close Hill",
+"merk": "Jet Sport",
+"jumlah": 5,
+"satuan": "Pasang",
+"kondisi": "Baik"
+},
+{
+"kategori": "Peralatan Selam",
+"nama": "Sepatu Karang",
+"merk": "Scuba Pro",
+"jumlah": 23,
+"satuan": "Pasang",
+"kondisi": "Baik"
+},
+{
+"kategori": "Peralatan Selam",
+"nama": "Baju Selam",
+"merk": "Scuba Pro",
+"jumlah": 10,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Peralatan Selam",
+"nama": "BCD",
+"merk": "Scuba Pro",
+"jumlah": 4,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Peralatan Selam",
+"nama": "Snorkel",
+"merk": "Scuba Pro",
+"jumlah": 8,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Peralatan Selam",
+"nama": "Kaca Mata Selam",
+"merk": "Mondail",
+"jumlah": 13,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Peralatan Selam",
+"nama": "Sabuk Selam",
+"merk": "",
+"jumlah": 7,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Peralatan Selam",
+"nama": "Pemberat Selam",
+"merk": "",
+"jumlah": 33,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Peralatan Selam",
+"nama": "Regulator Selam",
+"merk": "Amscud",
+"jumlah": 1,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Peralatan Selam",
+"nama": "Kompresor Breathing Air",
+"merk": "Drager",
+"jumlah": 2,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Mesin Alkon",
+"nama": "Mesin Alkon",
+"merk": "Gyrados  4\"",
+"jumlah": 9,
+"satuan": "Unit",
+"kondisi": "Rusak 1"
+},
+{
+"kategori": "Mesin Alkon",
+"nama": "Mesin Alkon",
+"merk": "Honda GX 200  2\"",
+"jumlah": 2,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Mesin Alkon",
+"nama": "Mesin Alkon",
+"merk": "Honda GX 50  1.5\"",
+"jumlah": 1,
+"satuan": "Unit",
+"kondisi": "Rusak"
+},
+{
+"kategori": "Mesin Alkon",
+"nama": "Mesin Alkon",
+"merk": "Tiger  4\"",
+"jumlah": 1,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Mesin Alkon",
+"nama": "Mesin Alkon",
+"merk": "Pro Blade  2\"",
+"jumlah": 2,
+"satuan": "Unit",
+"kondisi": "Baik 1 Rusak 1"
+},
+{
+"kategori": "Mesin Alkon",
+"nama": "Mesin Alkon",
+"merk": "Matsumoto  6\"",
+"jumlah": 2,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Mesin Alkon",
+"nama": "Nosel Alkon",
+"merk": "",
+"jumlah": 5,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Mesin Alkon",
+"nama": "Selang Penyedotan",
+"merk": "",
+"jumlah": 2,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Mesin Alkon",
+"nama": "Selang Penyemprot",
+"merk": "",
+"jumlah": 5,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Tali",
+"nama": "Tali Lempar",
+"merk": "Biawak",
+"jumlah": 10,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Tali",
+"nama": "Tali Karmantel",
+"merk": "",
+"jumlah": 200,
+"satuan": "Meter",
+"kondisi": "Baik"
+},
+{
+"kategori": "Tali",
+"nama": "Tali Statis",
+"merk": "",
+"jumlah": 50,
+"satuan": "Meter",
+"kondisi": "Baik"
+},
+{
+"kategori": "Tali",
+"nama": "Tali Nilon",
+"merk": "",
+"jumlah": 100,
+"satuan": "Meter",
+"kondisi": "Baik"
+},
+{
+"kategori": "Tali",
+"nama": "Tali Prusik",
+"merk": "",
+"jumlah": 9,
+"satuan": "Roll",
+"kondisi": "Baik"
+},
+{
+"kategori": "Tali",
+"nama": "Dive Rell",
+"merk": "Spool",
+"jumlah": 6,
+"satuan": "Roll",
+"kondisi": "Baik"
+},
+{
+"kategori": "Tali",
+"nama": "Rell Speargun",
+"merk": "Cressi",
+"jumlah": 4,
+"satuan": "Pcs",
+"kondisi": "Baik"
+},
+{
+"kategori": "APD",
+"nama": "Helm Safety Air",
+"merk": "",
+"jumlah": 20,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "APD",
+"nama": "Helm Rescue Ketinggian",
+"merk": "Petzel",
+"jumlah": 88,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "APD",
+"nama": "Helm Orange PMK",
+"merk": "Pasific",
+"jumlah": 13,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "APD",
+"nama": "Helm Neon PMK",
+"merk": "",
+"jumlah": 19,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "APD",
+"nama": "Helm Safety Merah",
+"merk": "",
+"jumlah": 10,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "APD",
+"nama": "Helm Proyek Kuning",
+"merk": "",
+"jumlah": 15,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "APD",
+"nama": "Baju Tahan Panas",
+"merk": "",
+"jumlah": 4,
+"satuan": "Setel",
+"kondisi": "Baik"
+},
+{
+"kategori": "APD",
+"nama": "Sepatu Tahan Panas",
+"merk": "Holik",
+"jumlah": 4,
+"satuan": "Pasang",
+"kondisi": "Baik"
+},
+{
+"kategori": "APD",
+"nama": "SCBA Breating Apparatus",
+"merk": "",
+"jumlah": 2,
+"satuan": "Pasang",
+"kondisi": "Baik"
+},
+{
+"kategori": "APD",
+"nama": "Full Body Harnes",
+"merk": "Volt",
+"jumlah": 2,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Tenda",
+"nama": "Tenda Pleton 6 x12 BNPB",
+"merk": "",
+"jumlah": 5,
+"satuan": "Set",
+"kondisi": "Baik 2 Rusak 3"
+},
+{
+"kategori": "Tenda",
+"nama": "Tenda Pleton 6 x12 BPBD Prov",
+"merk": "",
+"jumlah": 3,
+"satuan": "Set",
+"kondisi": "Baik 2 Rusak 1"
+},
+{
+"kategori": "Tenda",
+"nama": "Tenda VIP 4x4",
+"merk": "",
+"jumlah": 1,
+"satuan": "Set",
+"kondisi": "Baik"
+},
+{
+"kategori": "Tenda",
+"nama": "Tenda 4x4 Putih",
+"merk": "",
+"jumlah": 50,
+"satuan": "Set",
+"kondisi": "Baik"
+},
+{
+"kategori": "Tenda",
+"nama": "Tenda 4x4 Orange",
+"merk": "",
+"jumlah": 20,
+"satuan": "Set",
+"kondisi": "Baik"
+},
+{
+"kategori": "Tenda",
+"nama": "Tenda 4x6",
+"merk": "",
+"jumlah": 2,
+"satuan": "Set",
+"kondisi": "Baik"
+},
+{
+"kategori": "Tenda",
+"nama": "Tenda DOM",
+"merk": "",
+"jumlah": 5,
+"satuan": "Set",
+"kondisi": "Baik"
+},
+{
+"kategori": "Chainsaw",
+"nama": "Chainsaw",
+"merk": "Steel MS 180",
+"jumlah": 17,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Chainsaw",
+"nama": "Chainsaw",
+"merk": "Steel MS 182",
+"jumlah": 28,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Chainsaw",
+"nama": "Chainsaw",
+"merk": "Steel MS 250",
+"jumlah": 4,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Chainsaw",
+"nama": "Chainsaw",
+"merk": "Husqvarna 365",
+"jumlah": 2,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Chainsaw",
+"nama": "Chainsaw Stik",
+"merk": "Cosal Power",
+"jumlah": 2,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Medis",
+"nama": "Tabung Oksigen",
+"merk": "",
+"jumlah": 20,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Medis",
+"nama": "Troli Oksigen",
+"merk": "",
+"jumlah": 10,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Medis",
+"nama": "Oksigen Consetrat",
+"merk": "Longfian",
+"jumlah": 2,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Medis",
+"nama": "Kursi Roda",
+"merk": "Chair Wheel",
+"jumlah": 5,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Medis",
+"nama": "Tandu Strecher",
+"merk": "GEA",
+"jumlah": 1,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Medis",
+"nama": "Tandu Basket",
+"merk": "GEA",
+"jumlah": 1,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Medis",
+"nama": "Tandu Lipat",
+"merk": "",
+"jumlah": 18,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Medis",
+"nama": "Velbet BPBD",
+"merk": "",
+"jumlah": null,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Medis",
+"nama": "Velbet BNPB",
+"merk": "",
+"jumlah": 50,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Medis",
+"nama": "Velbet Kemensos",
+"merk": "",
+"jumlah": 40,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Alat Masak",
+"nama": "Kompor Tungku",
+"merk": "",
+"jumlah": 28,
+"satuan": "Buah",
+"kondisi": "Baik"
+},
+{
+"kategori": "Alat Masak",
+"nama": "Dandang Besar",
+"merk": "Gajah",
+"jumlah": 40,
+"satuan": "Buah",
+"kondisi": "Baik"
+},
+{
+"kategori": "Alat Masak",
+"nama": "Dandang Langseng",
+"merk": "Jawa",
+"jumlah": 15,
+"satuan": "Buah",
+"kondisi": "Baik"
+},
+{
+"kategori": "Alat Masak",
+"nama": "Panci Besar",
+"merk": "Orchid",
+"jumlah": 3,
+"satuan": "Buah",
+"kondisi": "Baik"
+},
+{
+"kategori": "Alat Kerja Bakti",
+"nama": "Jerigen / Drum Plastik",
+"merk": "",
+"jumlah": 32,
+"satuan": "Buah",
+"kondisi": "Baik"
+},
+{
+"kategori": "Alat Kerja Bakti",
+"nama": "Sekop",
+"merk": "",
+"jumlah": 36,
+"satuan": "Buah",
+"kondisi": "Baik"
+},
+{
+"kategori": "Alat Kerja Bakti",
+"nama": "Cangkul",
+"merk": "",
+"jumlah": 36,
+"satuan": "Buah",
+"kondisi": "Baik"
+},
+{
+"kategori": "Alat Kerja Bakti",
+"nama": "Sabit",
+"merk": "",
+"jumlah": 10,
+"satuan": "Buah",
+"kondisi": "Baik"
+},
+{
+"kategori": "Tandon",
+"nama": "Tandon Kapasaitas 550 Liter",
+"merk": "",
+"jumlah": 2,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Tandon",
+"nama": "Tandon Kapasaitas 400 Liter",
+"merk": "",
+"jumlah": 3,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Tandon",
+"nama": "Tandon Lipat 1000 Liter + Rak",
+"merk": "",
+"jumlah": 12,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Tangga",
+"nama": "Tangga A Ledder Step",
+"merk": "",
+"jumlah": 1,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Tangga",
+"nama": "Tangga Extencion",
+"merk": "",
+"jumlah": 1,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Tangga",
+"nama": "Tangga Telescopic",
+"merk": "",
+"jumlah": 1,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Lain - Lain",
+"nama": "Stik Button",
+"merk": "",
+"jumlah": 8,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Lain - Lain",
+"nama": "Ragum",
+"merk": "",
+"jumlah": 2,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Lain - Lain",
+"nama": "Mesin Las (Portable)",
+"merk": "Lakoni",
+"jumlah": 1,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Lain - Lain",
+"nama": "Metal Detector",
+"merk": "Garett",
+"jumlah": 12,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Lain - Lain",
+"nama": "Laser Distance Meter",
+"merk": "",
+"jumlah": 1,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Lain - Lain",
+"nama": "Ear Plug",
+"merk": "",
+"jumlah": 10,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Lain - Lain",
+"nama": "Kabel Roll 50 M",
+"merk": "Uticon",
+"jumlah": 5,
+"satuan": "Roll",
+"kondisi": "Baik"
+},
+{
+"kategori": "Lain - Lain",
+"nama": "Kabel Roll 10 M",
+"merk": "Uticon",
+"jumlah": 4,
+"satuan": "Roll",
+"kondisi": "Baik"
+},
+{
+"kategori": "Lain - Lain",
+"nama": "Kompresor Air",
+"merk": "Krisbow",
+"jumlah": 2,
+"satuan": "Unit",
+"kondisi": "Rusak 1"
+},
+{
+"kategori": "Lain - Lain",
+"nama": "Mesin Sprayer",
+"merk": "Matsukawa",
+"jumlah": 1,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Lain - Lain",
+"nama": "Stik Penjepit Ular",
+"merk": "",
+"jumlah": 6,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Lain - Lain",
+"nama": "Manekin",
+"merk": "",
+"jumlah": 3,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Lain - Lain",
+"nama": "RIG",
+"merk": "Motorola",
+"jumlah": 11,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Lain - Lain",
+"nama": "Hand Talky",
+"merk": "Motorola",
+"jumlah": 150,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Lain - Lain",
+"nama": "Mega Phone",
+"merk": "TOA",
+"jumlah": 33,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Lain - Lain",
+"nama": "Mega Phone",
+"merk": "TOA Star",
+"jumlah": 3,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Lain - Lain",
+"nama": "Apar Powder",
+"merk": "Crown",
+"jumlah": 20,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Lain - Lain",
+"nama": "Apar CO2",
+"merk": "Crown",
+"jumlah": 6,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Lain - Lain",
+"nama": "Chain Block 2 Ton",
+"merk": "Fisch",
+"jumlah": 1,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Lain - Lain",
+"nama": "Tripod Rescue",
+"merk": "Camp",
+"jumlah": 3,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Lain - Lain",
+"nama": "Webing Seling 3 Ton",
+"merk": "Span Set",
+"jumlah": 1,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Lain - Lain",
+"nama": "Seling Baja",
+"merk": "",
+"jumlah": 1,
+"satuan": "Roll",
+"kondisi": "Baik"
+},
+{
+"kategori": "Lain - Lain",
+"nama": "Cas Aki",
+"merk": "VOZ",
+"jumlah": 1,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Lain - Lain",
+"nama": "Thermogun",
+"merk": "",
+"jumlah": 50,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Lain - Lain",
+"nama": "Trafic Cone",
+"merk": "",
+"jumlah": 10,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Lain - Lain",
+"nama": "Meja Lipat Plastik",
+"merk": "",
+"jumlah": 30,
+"satuan": "Unit",
+"kondisi": "Baik"
+},
+{
+"kategori": "Lain - Lain",
+"nama": "Kursi Lipat Plastik",
+"merk": "",
+"jumlah": 50,
+"satuan": "Unit",
+"kondisi": "Baik"
+}
+]

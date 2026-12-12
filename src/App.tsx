@@ -11,13 +11,14 @@ import Masuk from './pages/Masuk';
 import ModePD from './pages/ModePD';
 import Registri from './pages/Registri';
 import Validasi from './pages/Validasi';
+import PusatKomando from './komando/PusatKomando';
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route element={<Layout />}>
-          <Route path="/" element={<Dasbor />} />
+          <Route path="/ringkasan" element={<Dasbor />} />
           <Route path="/lapor" element={<Lapor />} />
           <Route path="/jejak" element={<BukuJejakIndeks />} />
           <Route path="/jejak/:eventId" element={<BukuJejak />} />
@@ -27,6 +28,7 @@ export default function App() {
           <Route path="/cara-kerja" element={<CaraKerja />} />
           <Route path="/validasi" element={<Validasi />} />
         </Route>
+        <Route path="/" element={<PusatKomando />} />
         <Route path="/masuk" element={<Masuk />} />
         <Route path="/pd/:kode" element={<ModePD />} />
         <Route path="*" element={<Navigate to="/" replace />} />

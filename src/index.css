@@ -297,3 +297,58 @@ textarea {
 .tanpa-gulir::-webkit-scrollbar { display: none; }
 /* Titik kejadian yang belum terjangkau pos (halaman Analisis). */
 .titik-luput { animation: jejak-kedip 1.4s ease-in-out infinite; }
+
+/* ===================================================================== Pusat Komando (tema gelap) */
+.komando { font-size: 13px; }
+.komando ::-webkit-scrollbar { width: 6px; }
+.komando ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 3px; }
+.komando .bg-white\/8 { background: rgba(255, 255, 255, 0.08); }
+@keyframes komando-panel { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
+@keyframes komando-laci { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+@keyframes komando-alarm { 0%, 100% { box-shadow: 0 0 30px rgba(244, 63, 94, 0.45); } 50% { box-shadow: 0 0 60px rgba(244, 63, 94, 0.9); } }
+@keyframes komando-denyut { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(2.6); opacity: 0; } }
+.anim-panel { animation: komando-panel 0.28s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.anim-laci { animation: komando-laci 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.anim-alarm { animation: komando-alarm 1.2s ease-in-out infinite; }
+
+.mk-kejadian { width: 30px; height: 30px; border: 0; background: transparent; cursor: pointer; padding: 0; }
+.mk-kejadian .mk-inti {
+  position: absolute; inset: 5px; border-radius: 50%; background: var(--warna); color: #0b1020;
+  font: 800 12px/20px Inter, sans-serif; text-align: center; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 0 18px var(--warna);
+}
+.mk-kejadian .mk-denyut { position: absolute; inset: 5px; border-radius: 50%; background: var(--warna); animation: komando-denyut 2s ease-out infinite; }
+.mk-kejadian:not(.mk-kritis) .mk-denyut { animation-duration: 3.2s; opacity: 0.5; }
+.mk-kejadian.mk-terpilih .mk-inti { box-shadow: 0 0 0 3px #22d3ee, 0 0 24px #22d3ee; }
+.mk-kejadian:hover .mk-inti { transform: scale(1.12); }
+
+.mk-unit {
+  width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid rgba(10, 15, 30, 0.9); background: var(--warna);
+  color: #0b1020; font: 800 10px/15px Inter, sans-serif; text-align: center; cursor: pointer; padding: 0;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35), 0 2px 6px rgba(0, 0, 0, 0.6); transition: transform 0.15s;
+}
+.mk-unit:hover { transform: scale(1.25); }
+.mk-unit.mk-status-siap { opacity: 0.8; width: 14px; height: 14px; font-size: 8px; line-height: 11px; border-radius: 4px; }
+.mk-unit.mk-status-perawatan { filter: grayscale(1); opacity: 0.45; }
+.mk-unit.mk-status-menuju { width: 22px; height: 22px; line-height: 19px; font-size: 11px; box-shadow: 0 0 0 2px #facc15, 0 0 16px var(--warna); }
+.mk-unit.mk-status-di_lokasi { box-shadow: 0 0 0 2px #f97316, 0 0 10px var(--warna); }
+.mk-unit.mk-status-siaga { box-shadow: 0 0 0 2px #38bdf8, 0 0 14px #38bdf8; }
+
+.mk-posko {
+  width: 22px; height: 22px; border-radius: 7px; transform: rotate(45deg); background: linear-gradient(135deg, #fbbf24, #f97316);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), 0 0 16px rgba(251, 146, 60, 0.7);
+  display: flex; align-items: center; justify-content: center; cursor: default;
+}
+.mk-posko span { transform: rotate(-45deg); font: 900 11px Inter, sans-serif; color: #1c1917; }
+.mk-pos { width: 14px; height: 14px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 0 2px #fff, 0 0 12px #38bdf8; }
+.mk-pos.mk-pos-baru { background: #4ade80; box-shadow: 0 0 0 2px #fff, 0 0 16px #4ade80; }
+
+.komando .maplibregl-ctrl-group { background: rgba(11, 19, 36, 0.85); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: none; }
+.komando .maplibregl-ctrl-group button + button { border-top-color: rgba(255, 255, 255, 0.1); }
+.komando .maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: invert(1) brightness(0.9); }
+.komando .maplibregl-ctrl-scale { background: rgba(11, 19, 36, 0.7); color: #cbd5e1; border-color: #64748b; }
+.komando .maplibregl-ctrl-attrib { background: rgba(11, 19, 36, 0.7) !important; color: #94a3b8; }
+.komando .maplibregl-ctrl-attrib a { color: #cbd5e1; }
+.komando .maplibregl-ctrl-attrib-button { filter: invert(1); }
+.popup-gelap .maplibregl-popup-content { background: #0b1324; color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 10px; font-size: 12px; padding: 8px 10px; }
+.popup-gelap .maplibregl-popup-tip { border-top-color: #0b1324 !important; border-bottom-color: #0b1324 !important; }
+.popup-gelap i, .popup-gelap span { color: #94a3b8; }
