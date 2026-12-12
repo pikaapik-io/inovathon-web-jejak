@@ -1,6 +1,6 @@
+import IkonSvg from './IkonSvg';
 // Panel kiri Pusat Komando: Kejadian, Unit, Prediksi & Peringatan, Pos Pantau, Lapisan.
 
-import { jalurIkon } from './ikon';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { infoJenis } from '../config/jenis';
@@ -70,7 +70,7 @@ export function PanelKejadian({
             >
               <div className="flex items-center gap-2">
                 <Titik warna={w} denyut={r.ringkas.status === 'MERAH'} />
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0 text-slate-300"><path d={jalurIkon(r.k.jenis)} /></svg>
+                <IkonSvg nama={r.k.jenis} ukuran={17} className="text-slate-300" />
                 <span className="text-[14px] font-semibold text-white">{infoJenis(r.k.jenis).label}</span>
                 <span className="truncate text-[12px] text-slate-400">Kel. {r.kelurahan}</span>
                 <span className="tabular ml-auto shrink-0 text-[12px] text-slate-400">{formatUmur(umur)}</span>
@@ -89,7 +89,7 @@ export function PanelKejadian({
                     const u = UNIT.find((x) => x.id === t.unit_id);
                     return u ? (
                       <Chip key={t.id} warna={INFO_UNIT[u.jenis].warna} title={`${u.nama}: ${LABEL_STATUS[t.status as StatusUnit]?.teks ?? t.status}`}>
-                        {INFO_UNIT[u.jenis].ikon} {t.status === 'MENUJU' ? 'menuju' : 'di lokasi'}
+                        <IkonSvg nama={u.jenis} ukuran={13} /> {t.status === 'MENUJU' ? 'menuju' : 'di lokasi'}
                       </Chip>
                     ) : null;
                   })
@@ -144,7 +144,7 @@ export function PanelUnit({ sekarang, onPilihUnit }: { sekarang: number; onPilih
               return (
                 <button key={u.id} onClick={() => onPilihUnit(u)} className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left hover:bg-white/5">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[12px] font-black text-slate-950" style={{ background: INFO_UNIT[u.jenis].warna }}>
-                    {INFO_UNIT[u.jenis].ikon}
+                    <IkonSvg nama={u.jenis} ukuran={15} />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[13px] font-medium text-slate-100">{u.nama}</span>
@@ -538,8 +538,8 @@ export function PanelLapisan({
           <div className="grid grid-cols-2 gap-1">
             {Object.entries(INFO_UNIT).map(([k, v]) => (
               <div key={k} className="flex items-center gap-1.5 text-[12px] text-slate-300">
-                <span className="flex h-4 w-4 items-center justify-center rounded text-[12px] font-black text-slate-950" style={{ background: v.warna }}>
-                  {v.ikon}
+                <span className="flex h-5 w-5 items-center justify-center rounded text-slate-950" style={{ background: v.warna }}>
+                  <IkonSvg nama={k} ukuran={13} />
                 </span>
                 {v.label}
               </div>

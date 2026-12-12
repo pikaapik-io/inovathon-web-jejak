@@ -1,3 +1,4 @@
+import IkonSvg from './IkonSvg';
 // Pusat Komando CC112: satu layar untuk operator mengambil keputusan.
 // Peta memenuhi layar; fitur dibagi ke tab di rel kiri, tiket + rekomendasi di laci kanan.
 
@@ -19,24 +20,16 @@ import { Chip, Kaca, Titik } from './ui';
 
 type Tab = 'kejadian' | 'unit' | 'prediksi' | 'pos' | 'lapisan' | 'menu';
 
-const TAB: { id: Tab; label: string; ikon: string }[] = [
-  { id: 'kejadian', label: 'Kejadian', ikon: 'M12 2 2 20h20L12 2zm0 6v6m0 3v.01' },
-  { id: 'unit', label: 'Unit', ikon: 'M3 13h11v5H3zM14 15h4l3 3h-7zM6 18.5a1.5 1.5 0 1 0 0 .01M17 18.5a1.5 1.5 0 1 0 0 .01M5 13V9h7v4' },
-  { id: 'prediksi', label: 'Prediksi', ikon: 'M7 16a4 4 0 1 1 .9-7.9A5.5 5.5 0 0 1 18.5 9 3.5 3.5 0 0 1 18 16H7zm2 3-1 2m5-2-1 2m5-2-1 2' },
-  { id: 'pos', label: 'Pos Pantau', ikon: 'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z' },
-  { id: 'lapisan', label: 'Lapisan', ikon: 'm12 3 9 5-9 5-9-5 9-5zm-9 9 9 5 9-5M3 16l9 5 9-5' },
-  { id: 'menu', label: 'Menu', ikon: 'M4 6h16M4 12h16M4 18h16' },
+const TAB: { id: Tab; label: string }[] = [
+  { id: 'kejadian', label: 'Kejadian' },
+  { id: 'unit', label: 'Unit' },
+  { id: 'prediksi', label: 'Prediksi' },
+  { id: 'pos', label: 'Pos Pantau' },
+  { id: 'lapisan', label: 'Lapisan' },
+  { id: 'menu', label: 'Menu' },
 ];
 
 const WARNA_SLA = { MERAH: '#f43f5e', KUNING: '#f59e0b', NORMAL: '#fb923c', BELUM_MULAI: '#94a3b8' } as const;
-
-function Ikon({ d, ukuran = 20 }: { d: string; ukuran?: number }) {
-  return (
-    <svg width={ukuran} height={ukuran} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
-      <path d={d} />
-    </svg>
-  );
-}
 
 function bunyiAlarm() {
   try {
@@ -138,8 +131,18 @@ export default function PusatKomando() {
         kritis: r.ringkas.status === 'MERAH',
         jenis: r.k.jenis,
         label: `${infoJenis(r.k.jenis).label} di Kel. ${r.kelurahan} (${r.k.event_id})`,
+        info: {
+          judul: infoJenis(r.k.jenis).label,
+          lokasi: `Kel. ${r.kelurahan}, Kec. ${r.kecamatan}`,
+          status: r.ringkas.status === 'MERAH' ? 'Lewat SLA' : r.ringkas.status === 'KUNING' ? 'Mendekati SLA' : 'Dalam SLA',
+          dilapor: new Date(r.k.waktu_lapor).getTime(),
+          unit: tugas
+            .filter((t) => t.event_id === r.k.event_id && (t.status === 'MENUJU' || t.status === 'DI_LOKASI'))
+            .map((t) => `${unitPerId.get(t.unit_id)?.nama ?? t.unit_id} (${t.status === 'MENUJU' ? 'menuju' : 'di lokasi'})`),
+          catatan: r.peringatan[0]?.pesan.replace(`${r.k.event_id}: `, ''),
+        },
       })),
-    [aktif],
+    [aktif, tugas],
   );
   const titikUnit = useMemo(
     () =>
@@ -259,9 +262,9 @@ export default function PusatKomando() {
             className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-300 hover:bg-white/10 hover:text-white"
           >
             {tema === 'terang' ? (
-              <Ikon d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" ukuran={17} />
+              <IkonSvg nama="ui_gelap" ukuran={19} />
             ) : (
-              <Ikon d="M12 4V2m0 20v-2m8-8h2M2 12h2m13.7-5.7 1.4-1.4M4.9 19.1l1.4-1.4m0-11.4L4.9 4.9m14.2 14.2-1.4-1.4M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10z" ukuran={17} />
+              <IkonSvg nama="ui_terang" ukuran={19} />
             )}
           </button>
           <button onClick={reset} className="rounded-lg px-2 py-1 text-[12px] font-semibold text-slate-400 hover:bg-white/10 hover:text-white">
@@ -274,7 +277,7 @@ export default function PusatKomando() {
       {alarmAktif && (
         <div className="absolute bottom-16 left-1/2 z-20 -translate-x-1/2">
           <div className="anim-alarm flex w-[560px] items-center gap-3 rounded-2xl border border-rose-400/60 bg-rose-600/90 px-4 py-3 text-white shadow-[0_0_40px_rgba(244,63,94,.6)] backdrop-blur">
-            <Ikon d="M12 8v5M12 16.5h.01M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" ukuran={26} />
+            <IkonSvg nama="ui_alarm" ukuran={28} />
             <div className="leading-tight">
               <div className="text-[14px] font-bold">Peringatan dini: hujan lebat di {jumlahSiaga} kelurahan rawan genangan</div>
               <div className="text-[12px] text-rose-100">
@@ -315,7 +318,7 @@ export default function PusatKomando() {
               className={`relative flex w-[62px] flex-col items-center gap-0.5 rounded-xl py-2 text-[12px] font-semibold transition ${tab === t.id ? 'bg-cyan-400/15 text-cyan-300' : 'text-slate-400 hover:bg-white/5 hover:text-white'}`}
             >
               {tab === t.id && <span className="absolute -left-2 top-2 bottom-2 w-[3px] rounded-full bg-cyan-400" />}
-              <Ikon d={t.ikon} />
+              <IkonSvg nama={`ui_${t.id}`} ukuran={22} />
               {t.label}
               {t.id === 'kejadian' && merah > 0 && <span className="absolute right-1 top-1 rounded-full bg-rose-500 px-1 text-[12px] font-bold text-white">{merah}</span>}
               {t.id === 'prediksi' && jumlahSiaga > 0 && <span className="absolute right-1.5 top-1.5 h-2 w-2 animate-ping rounded-full bg-rose-500" />}

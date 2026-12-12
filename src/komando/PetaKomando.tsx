@@ -37,6 +37,38 @@ export interface TitikKejadian {
   label: string;
   jenis: string;
   kritis: boolean;
+  info?: {
+    judul: string;
+    lokasi: string;
+    status: string;
+    dilapor: number;
+    unit: string[];
+    catatan?: string;
+  };
+}
+
+const esc = (t: string) => t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+function umurTeks(ms: number): string {
+  const m = Math.max(0, Math.round(ms / 60000));
+  return m < 60 ? `${m} menit lalu` : `${Math.floor(m / 60)} jam ${m % 60} menit lalu`;
+}
+
+/** Isi keterangan melayang saat kursor di atas pin kejadian. */
+function htmlKeterangan(k: TitikKejadian): string {
+  const i = k.info;
+  if (!i) return `<b>${esc(k.label)}</b>`;
+  const unit = i.unit.length
+    ? `<div class="tip-baris"><span>Unit</span><b>${i.unit.map(esc).join('<br/>')}</b></div>`
+    : `<div class="tip-baris"><span>Unit</span><b class="tip-kosong">Belum ada unit</b></div>`;
+  return `<div class="tip-kejadian" style="--warna:${k.warna}">
+    <div class="tip-kepala"><span class="tip-ikon">${svgIkon(k.jenis, 18)}</span><div><div class="tip-judul">${esc(i.judul)}</div><div class="tip-id">${esc(k.id)}</div></div></div>
+    <div class="tip-status"><span class="tip-titik"></span>${esc(i.status)}, dilaporkan ${umurTeks(Date.now() - i.dilapor)}</div>
+    <div class="tip-baris"><span>Lokasi</span><b>${esc(i.lokasi)}</b></div>
+    ${unit}
+    ${i.catatan ? `<div class="tip-catatan">${esc(i.catatan)}</div>` : ''}
+    <div class="tip-aksi">Klik pin untuk membuka tiket</div>
+  </div>`;
 }
 
 export interface TitikUnit {
@@ -227,13 +259,18 @@ function setTampil(peta: PetaML, id: string, tampil: boolean) {
   if (peta.getLayer(id)) peta.setLayoutProperty(id, 'visibility', tampil ? 'visible' : 'none');
 }
 
-function elKejadian(k: TitikKejadian, terpilih: boolean, onKlik: () => void): HTMLElement {
+function elKejadian(k: TitikKejadian, terpilih: boolean, onKlik: () => void, onSorot?: (masuk: boolean) => void): HTMLElement {
   const el = document.createElement('button');
   el.className = `mk-kejadian ${k.kritis ? 'mk-kritis' : ''} ${terpilih ? 'mk-terpilih' : ''}`;
   el.style.setProperty('--warna', k.warna);
-  el.title = k.label;
   el.setAttribute('aria-label', k.label);
-  el.innerHTML = `<span class="mk-denyut"></span><span class="mk-inti">${svgIkon(k.jenis)}</span>`;
+  if (onSorot) {
+    el.addEventListener('mouseenter', () => onSorot(true));
+    el.addEventListener('mouseleave', () => onSorot(false));
+    el.addEventListener('focus', () => onSorot(true));
+    el.addEventListener('blur', () => onSorot(false));
+  }
+  el.innerHTML = `<span class="mk-denyut"></span><span class="mk-inti">${svgIkon(k.jenis, 18)}</span>`;
   el.addEventListener('click', (e) => {
     e.stopPropagation();
     onKlik();
@@ -248,7 +285,7 @@ function elUnit(t: TitikUnit, onKlik: () => void): HTMLElement {
   el.style.setProperty('--warna', info.warna);
   el.title = `${t.unit.nama}, ${t.status.toLowerCase().replace('_', ' ')}`;
   el.setAttribute('aria-label', el.title);
-  el.textContent = info.ikon;
+  el.innerHTML = svgIkon(t.unit.jenis, t.status === 'MENUJU' ? 18 : t.status === 'SIAP' ? 13 : 15);
   el.addEventListener('click', (e) => {
     e.stopPropagation();
     onKlik();
@@ -470,6 +507,9 @@ export default function PetaKomando(p: Props) {
   }, [p.posPantau]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ------------------------------------------------------------ penanda kejadian
+  const tip = useRef<maplibregl.Popup | null>(null);
+  const dataKejadian = useRef(new Map<string, TitikKejadian>());
+  dataKejadian.current = new Map(p.kejadian.map((k) => [k.id, k]));
   useEffect(() => {
     saatSiap((m) => {
       const ada = mkKejadian.current;
@@ -480,7 +520,20 @@ export default function PetaKomando(p: Props) {
         const lama = ada.get(k.id);
         if (lama && lama.kunci === kunci) continue;
         lama?.m.remove();
-        const el = elKejadian(k, p.terpilih === k.id, () => cb.current.onPilihKejadian(k.id));
+        const el = elKejadian(
+          k,
+          p.terpilih === k.id,
+          () => {
+            tip.current?.remove();
+            cb.current.onPilihKejadian(k.id);
+          },
+          (masuk) => {
+            if (!masuk) return void tip.current?.remove();
+            const terbaru = dataKejadian.current.get(k.id) ?? k;
+            tip.current ??= new maplibregl.Popup({ closeButton: false, closeOnClick: false, className: 'popup-gelap popup-tip', offset: 18, maxWidth: '300px' });
+            tip.current.setLngLat([terbaru.lng, terbaru.lat]).setHTML(htmlKeterangan(terbaru)).addTo(m);
+          },
+        );
         ada.set(k.id, { m: new maplibregl.Marker({ element: el }).setLngLat([k.lng, k.lat]).addTo(m), kunci });
       }
     });

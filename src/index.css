@@ -329,9 +329,9 @@ textarea {
 .anim-laci { animation: komando-laci 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 .anim-alarm { animation: komando-alarm 1.2s ease-in-out infinite; }
 
-.mk-kejadian { width: 30px; height: 30px; border: 0; background: transparent; cursor: pointer; padding: 0; }
+.mk-kejadian { z-index: 3; width: 36px; height: 36px; border: 0; background: transparent; cursor: pointer; padding: 0; }
 .mk-kejadian .mk-inti {
-  position: absolute; inset: 5px; border-radius: 50%; background: var(--warna); color: #0b1020;
+  position: absolute; inset: 5px; border-radius: 50%; background: var(--warna); color: #fff;
   display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 0 18px var(--warna);
 }
 .mk-kejadian .mk-denyut { position: absolute; inset: 5px; border-radius: 50%; background: var(--warna); animation: komando-denyut 2s ease-out infinite; }
@@ -340,16 +340,34 @@ textarea {
 .mk-kejadian:hover .mk-inti { transform: scale(1.12); }
 
 .mk-unit {
-  width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid rgba(10, 15, 30, 0.9); background: var(--warna);
-  color: #0b1020; font: 800 10px/15px Inter, sans-serif; text-align: center; cursor: pointer; padding: 0;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35), 0 2px 6px rgba(0, 0, 0, 0.6); transition: transform 0.15s;
+  width: 22px; height: 22px; border-radius: 6px; border: 1.5px solid rgba(10, 15, 30, 0.85); background: var(--warna);
+  color: #0b1020; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4), 0 2px 6px rgba(0, 0, 0, 0.45); transition: transform 0.15s;
 }
-.mk-unit:hover { transform: scale(1.25); }
-.mk-unit.mk-status-siap { opacity: 0.8; width: 14px; height: 14px; font-size: 8px; line-height: 11px; border-radius: 4px; }
+.mk-unit:hover { transform: scale(1.2); }
+.mk-unit.mk-status-siap { opacity: 0.85; width: 19px; height: 19px; border-radius: 5px; }
 .mk-unit.mk-status-perawatan { filter: grayscale(1); opacity: 0.45; }
-.mk-unit.mk-status-menuju { width: 22px; height: 22px; line-height: 19px; font-size: 11px; box-shadow: 0 0 0 2px #facc15, 0 0 16px var(--warna); }
+.mk-unit.mk-status-menuju { width: 26px; height: 26px; box-shadow: 0 0 0 2px #facc15, 0 0 16px var(--warna); }
 .mk-unit.mk-status-di_lokasi { box-shadow: 0 0 0 2px #f97316, 0 0 10px var(--warna); }
 .mk-unit.mk-status-siaga { box-shadow: 0 0 0 2px #38bdf8, 0 0 14px #38bdf8; }
+
+/* keterangan melayang pin kejadian */
+.popup-tip { pointer-events: none; z-index: 5; }
+.popup-tip .maplibregl-popup-content { padding: 12px 14px; border-radius: 14px; font-size: 13px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35); }
+.tip-kejadian { min-width: 230px; }
+.tip-kepala { display: flex; align-items: center; gap: 10px; }
+.tip-ikon { width: 32px; height: 32px; border-radius: 50%; background: var(--warna); color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.tip-judul { font-family: var(--serif); font-size: 16px; font-weight: 600; line-height: 1.2; }
+.tip-id { font-size: 12px; opacity: 0.7; font-variant-numeric: tabular-nums; }
+.tip-status { display: flex; align-items: center; gap: 6px; margin: 8px 0 6px; font-weight: 600; font-size: 12.5px; }
+.tip-titik { width: 8px; height: 8px; border-radius: 50%; background: var(--warna); }
+.tip-baris { display: grid; grid-template-columns: 56px 1fr; gap: 6px; font-size: 12.5px; padding: 3px 0; }
+.tip-baris span { opacity: 0.8; }
+.tip-baris b { font-weight: 600; }
+.tip-kosong { color: #f59e0b; }
+.tip-catatan { margin-top: 6px; padding: 6px 8px; border-radius: 8px; background: color-mix(in srgb, var(--warna) 16%, transparent); font-size: 12.5px; }
+.tip-aksi { margin-top: 8px; font-size: 12px; opacity: 0.75; }
+.komando.terang .tip-kosong { color: #b45309; }
 
 .mk-posko {
   width: 22px; height: 22px; border-radius: 7px; transform: rotate(45deg); background: linear-gradient(135deg, #fbbf24, #f97316);
@@ -418,3 +436,4 @@ textarea {
 .komando.terang .popup-gelap .maplibregl-popup-content { background: #f8faf9; color: #22312e; border-color: rgba(36, 80, 74, 0.15); }
 .komando.terang .popup-gelap .maplibregl-popup-tip { border-top-color: #f8faf9 !important; border-bottom-color: #f8faf9 !important; }
 .komando.terang .mk-unit { border-color: rgba(255, 255, 255, 0.95); box-shadow: 0 0 0 1px rgba(29, 43, 41, 0.35), 0 2px 6px rgba(0, 0, 0, 0.25); }
+.mk-kejadian:hover, .mk-kejadian:focus-visible { z-index: 4; }

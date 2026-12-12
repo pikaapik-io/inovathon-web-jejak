@@ -26,7 +26,8 @@ keterbacaan lebih penting daripada efek.
 - Label ditulis kalimat biasa (bukan HURUF KAPITAL berjarak), tanpa pemisah titik tengah.
 
 ## Aturan aksesibilitas
-- Ikon kejadian berupa SVG (`src/komando/ikon.ts`), sama di peta dan di daftar, tidak memakai emoji atau glyph.
+- Ikon memakai Material Symbols Rounded terisi (`src/komando/ikon.ts`), sama di peta, daftar, dan menu samping. Tidak memakai emoji atau glyph.
+- Pin kejadian menampilkan keterangan melayang saat disorot kursor atau fokus papan ketik.
 - Tombol ikon punya `aria-label`; tab rel memakai `aria-pressed`; sakelar memakai `role="switch"`.
 - Fokus papan ketik terlihat (garis 3px), tinggi tombol minimal 36px.
 - `prefers-reduced-motion` mematikan denyut, alarm berkedip, dan animasi panel.
