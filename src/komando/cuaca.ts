@@ -41,7 +41,8 @@ async function ambilBMKG(): Promise<Record<string, Prakiraan[]>> {
   const hasil: Record<string, Prakiraan[]> = {};
   // uji satu dulu: bila diblokir (CORS / batas akses) langsung pindah ke cadangan
   const ambil = async (kec: string, adm4: string) => {
-    const res = await fetch(`https://api.bmkg.go.id/publik/prakiraan-cuaca?adm4=${adm4}`);
+    // lewat proksi Vercel (api/bmkg.js) karena BMKG menolak akses langsung dari browser (CORS)
+    const res = await fetch(`/api/bmkg?adm4=${adm4}`);
     if (!res.ok) throw new Error(`BMKG ${res.status}`);
     const j = await res.json();
     const daftar = (j.data?.[0]?.cuaca ?? []).flat() as { local_datetime: string; tp?: number; weather?: number; weather_desc?: string; t?: number }[];
@@ -172,7 +173,7 @@ export function hitungPeringatan(data: DataCuaca | null, sekarang: number): Peri
 }
 
 export const NAMA_SUMBER_CUACA: Record<SumberCuaca, string> = {
-  BMKG: 'BMKG (Data Terbuka, prakiraan per 3 jam)',
+  BMKG: "BMKG (Data Terbuka, prakiraan per 3 jam)",
   OPEN_METEO: 'Open-Meteo (cadangan; BMKG tidak terjangkau)',
   SIMULASI: 'Simulasi demo (bukan prakiraan asli)',
   TIDAK_ADA: 'Tidak ada data cuaca (offline)',
