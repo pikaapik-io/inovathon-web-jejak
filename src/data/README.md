@@ -17,6 +17,8 @@ Semua data di folder ini dibaca saat build, tanpa server. Label AKTUAL tampil di
 | `bpbd/risiko_kelurahan.json` | Indeks 11 bahaya × 153 kelurahan (rata-rata, cakupan, porsi tinggi) | AKTUAL (turunan) | Diturunkan dari warna piksel peta JPG "Peta Risiko Bencana" BPBD, `scripts/build_risiko_krb.py` (georeferensi dari garis grid, sisa ≤ 0,2 px) |
 | `bpbd/faskes.json`, `bpbd/damkar.json` | 113 faskes (RS/RSUD/puskesmas, tanda buka 24 jam), 13 pos pemadam | CONTOH | OpenStreetMap; 23 puskesmas 24 jam dicocokkan dengan paparan Command Center 112 |
 | `bpbd/mutu_sumber.json` | Temuan mutu berkas BPBD (kelengkapan, konsistensi, keunikan, akurasi, keterlacakan) | AKTUAL | Dihitung `scripts/build_data_bpbd.py`; tampil di `/mutu` |
+| `bpbd_kejadian_2026.csv` | Rekap jumlah kejadian per bulan dan jenis, Jan–Okt 2026 (November masih nol) | AKTUAL | Satu Data Surabaya (BPBD), berkas asli tanpa data pribadi. Dipakai untuk tren bulanan di `/analitik` |
+| `analitik_dasar.json` | Waktu tiba dari 10 posko dan 153 calon letak ke tiap kelurahan, kepadatan kegiatan, porsi ruas rawan | ASUMSI (turunan) | Dihitung `scripts/build_analitik_dasar.ts` dari jaringan jalan OSM dan paparan CC112 |
 
 `gazetteer.json`, `assets.json`, dan `wilayah.json` dibuat oleh `scripts/build_data_osm.py` (lihat docstring di skrip untuk cara mengunduh masukannya).
 

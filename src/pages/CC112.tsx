@@ -2,12 +2,13 @@
 //   Atas   kalimat situasi dan angka penting
 //   Kiri   kejadian berjalan + aktivitas semua dinas; saat telepon masuk berganti menjadi alur 5 langkah:
 //          Lokasi → Kejadian → Tingkat bahaya (dihitung DULU) → Bantuan (unit tiap OPD) → Pesan
-//   Kanan  rincian kejadian terpilih per OPD, atau tab Prediksi / Analitik / Pos & sarana
+//   Kanan  rincian kejadian terpilih per OPD, atau tab Prediksi / Kinerja / Pos & sarana
 //   Bawah  lalu lintas per jam dan lapisan peta
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import LogoJejak from '../components/LogoJejak';
 import Ikon, { type NamaIkon } from '../components/Ikon';
-import Peta3D, { type GarisPindai, type GarisRute, type Kamera, type PenandaKejadian, type PenandaMitra, type PenandaPosko, type WarnaWilayah } from '../components/Peta3D';
+import Peta3D, { type GarisPindai, type GarisRute, type Kamera, type PenandaKejadian, type PenandaLacak, type PenandaMitra, type PenandaPosko, type WarnaWilayah } from '../components/Peta3D';
 import Dering from '../components/cc112/Dering';
 import Kepala, { TombolIkon } from '../components/cc112/Kepala';
 import LangkahBantuan, { JEDA_FASE, URUT_FASE, type FaseCari } from '../components/cc112/LangkahBantuan';
@@ -39,9 +40,9 @@ import { hitungRekomendasi, type HasilRekomendasi } from '../lib/rekomendasi';
 import { muatGraf, type Graf } from '../lib/rute';
 import { KATA_TINGKAT, WARNA_TINGKAT } from '../lib/siaga';
 import { LABEL_SINGKAT, KELOMPOK, nilaiTriase, URUT_KELOMPOK, type KelompokJenis } from '../lib/triase';
-import { OPD, susunUnit, type UnitTugas } from '../lib/unit';
+import { lencanaUnit, OPD, susunUnit, type UnitTugas } from '../lib/unit';
 import { tanggalKunci } from '../lib/waktu';
-import { hitungSibuk, menitTiba, useCC112, type CatatanPanggilan, type Kejadian } from '../store/useCC112';
+import { hitungSibuk, menitTiba, sisaMenitTiba, sisaMenitUnit, tampilDiPeta, useCC112, type CatatanPanggilan, type Kejadian } from '../store/useCC112';
 import { useToast } from '../store/useToast';
 import type { EntriGazetteer, HasilGeocode } from '../types';
 
@@ -62,7 +63,7 @@ const KAMERA_KOTA: Kamera = { kunci: 'kota', pusat: [-7.2735, 112.7321], zoom: 1
 type Tab = 'PREDIKSI' | 'ANALITIK' | 'SARANA';
 const TAB: [Tab, string][] = [
   ['PREDIKSI', 'Prediksi'],
-  ['ANALITIK', 'Analitik'],
+  ['ANALITIK', 'Kinerja'],
   ['SARANA', 'Pos & sarana'],
 ];
 type Warnai = 'SIAGA' | 'BANJIR' | null;
@@ -72,6 +73,7 @@ const WARNA_RISIKO = { RENDAH: '#93C5FD', SEDANG: '#3B82F6', TINGGI: '#1E3A8A' }
 /** Bagian peta yang tertutup panel (px). */
 const RUANG_TELEPON = { top: 10, bottom: 10, left: 480, right: 10 };
 const RUANG_SIAGA = { top: 134, bottom: 150, left: 350, right: 380 };
+const RUANG_LEGA = { ...RUANG_SIAGA, bottom: 60 };
 
 const jumlahOPD = (unit: UnitTugas[]) => new Set(unit.map((u) => (u.opd === 'MITRA' ? u.id : u.opd))).size;
 
@@ -82,6 +84,35 @@ const ruteUnit = (awalan: string, unit: UnitTugas[], tebal: number, redup = fals
     .map((u, i) => ({ id: `${awalan}:${u.id}`, titik: u.garis!, warna: OPD[u.opd].warna, tebal: u.pimpin ? tebal : tebal * 0.75, tunda: i * 260, geser: i === 0 ? 0 : i % 2 ? 4 : -4, redup }))
     .reverse();
 
+/** Rute unit kejadian yang sedang ditangani: mengalir saat menuju lokasi, putus-putus sebelum berangkat, abu-abu bila selesai. */
+const ruteStatus = (awalan: string, unit: UnitTugas[], tebal: number, redup = false): GarisRute[] => {
+  const perId = new Map(unit.map((u) => [`${awalan}:${u.id}`, u.status]));
+  return ruteUnit(awalan, unit, tebal, redup).map((r) => {
+    const s = perId.get(r.id);
+    if (s === 'BERANGKAT') return { ...r, gaya: 'GERAK' };
+    if (s === 'SELESAI') return { ...r, warna: '#94A3B8', tebal: r.tebal * 0.7 };
+    return s === 'TIBA' ? r : { ...r, gaya: 'RENCANA' };
+  });
+};
+
+/** Status yang tertulis di bawah pin kejadian. */
+function statusPin(k: Kejadian, sekarang: number): PenandaKejadian['status'] {
+  if (k.status === 'SELESAI') return { teks: 'Selesai', warna: '#475569' };
+  if (k.status === 'TIBA') return { teks: 'Tim di lokasi', warna: '#15803D' };
+  if (k.status === 'BERANGKAT') {
+    const s = sisaMenitTiba(k, sekarang);
+    if (s !== null && s < 0) return { teks: `Lewat ${Math.ceil(-s)} mnt`, warna: '#DC2626', berkedip: true };
+    return { teks: `Menuju, ±${Math.max(1, Math.ceil(s ?? 1))} mnt`, warna: '#1D4ED8', berkedip: true };
+  }
+  return { teks: k.status === 'DITERIMA' ? 'Tim bersiap' : 'Menunggu diterima', warna: '#B45309', berkedip: true };
+}
+/** Lencana unit diletakkan menjauh dari lokasi kejadian. */
+function sisiLencana(a: { lat: number; lng: number }, ke: { lat: number; lng: number }): PenandaLacak['sisi'] {
+  const dx = a.lng - ke.lng;
+  const dy = a.lat - ke.lat;
+  if (Math.abs(dx) > Math.abs(dy)) return dx > 0 ? 'kanan' : 'kiri';
+  return dy > 0 ? 'atas' : 'bawah';
+}
 /** Tempat asal unit (pos damkar, RS, rumah pompa) sebagai ikon kotak yang lebih besar. */
 const asalUnit = (unit: UnitTugas[]): PenandaMitra[] =>
   unit.flatMap((u) => {
@@ -107,6 +138,9 @@ export default function LayarCC112() {
   const [jamGeser, setJamGeser] = useState<number | null>(null);
   const [suara, setSuara] = useState(() => localStorage.getItem('jejak-suara') !== '0');
   const [fokus, setFokus] = useState<string | null>(null);
+  /** satu unit yang difokuskan di peta, hanya berlaku untuk kejadian yang sedang dibuka */
+  const [unitPilih, setUnitPilih] = useState<{ kejadian: string; unit: string } | null>(null);
+  const [kecil, setKecil] = useState(() => localStorage.getItem('jejak-lapisan-kecil') === '1');
   const [tab, setTab] = useState<Tab>('PREDIKSI');
   const [saring, setSaring] = useState<KelompokJenis | null>(null);
   const [warnai, setWarnai] = useState<Warnai>('SIAGA');
@@ -326,7 +360,11 @@ export default function LayarCC112() {
   const iFase = URUT_FASE.indexOf(fase);
   const kejadianFokus = !tel ? kejadian.find((k) => k.id === fokus) ?? null : null;
 
+  const unitFokus = unitPilih && kejadianFokus?.id === unitPilih.kejadian ? kejadianFokus.unit.find((u) => u.id === unitPilih.unit) ?? null : null;
+
   const peta = useMemo(() => {
+    const kini = puluhDetik * 10_000;
+    let lacak: PenandaLacak[] = [];
     const posko: PenandaPosko[] = POSKO.map((p) => ({
       id: p.id,
       lat: p.lat,
@@ -391,8 +429,9 @@ export default function LayarCC112() {
         }
       }
     } else {
-      const diPeta = berjalan.filter((k) => !saring || k.kelompok === saring);
+      let diPeta = kejadian.filter((k) => tampilDiPeta(k, kini) && (!saring || k.kelompok === saring));
       if (kejadianFokus && !diPeta.includes(kejadianFokus)) diPeta.push(kejadianFokus);
+      if (kejadianFokus && unitFokus) diPeta = [kejadianFokus];
       kej = diPeta.map((k) => ({
         id: k.id,
         lat: k.lokasi.lat,
@@ -403,28 +442,32 @@ export default function LayarCC112() {
         judul: `${KELOMPOK[k.kelompok].label} · ${k.alamat}`,
         berdenyut: k.status === 'DIKIRIM' || k.status === 'DITERIMA',
         aktif: k.id === fokus,
+        redup: !!fokus && k.id !== fokus,
+        status: fokus && k.id !== fokus ? undefined : statusPin(k, kini),
       }));
       rute = diPeta
         .filter((k) => k.id !== fokus)
-        .flatMap((k) => ruteUnit(`jalan:${k.id}`, k.unit.filter((u) => u.status === 'BERANGKAT'), 3.5, !!fokus));
+        .flatMap((k) => ruteStatus(`jalan:${k.id}`, k.unit.filter((u) => u.status === 'BERANGKAT'), 4, !!fokus));
       if (kejadianFokus) {
         const titikFokus: [number, number] = [kejadianFokus.lokasi.lat, kejadianFokus.lokasi.lng];
-        const garis = kejadianFokus.unit.flatMap((u) => u.garis ?? []);
-        rute.push(...ruteUnit(`jalan:${kejadianFokus.id}`, kejadianFokus.unit, 6));
-        mitra = asalUnit(kejadianFokus.unit);
+        const unit = unitFokus ? [unitFokus] : kejadianFokus.unit;
+        const garis: [number, number][] = unit.flatMap((u) => (u.garis?.length ? u.garis : unitFokus && u.asal ? [[u.asal.lat, u.asal.lng] as [number, number]] : []));
+        rute.push(...ruteStatus(`jalan:${kejadianFokus.id}`, unit, 6));
+        mitra = asalUnit(unit);
+        lacak = unit.flatMap((u) => (u.asal && (unitFokus || u.jenis === 'LAPANGAN') ? [{ id: u.id, lat: u.asal.lat, lng: u.asal.lng, sisi: sisiLencana(u.asal, kejadianFokus.lokasi), ...lencanaUnit(u, sisaMenitUnit(u, kini)) }] : []));
         for (const p of posko) {
-          if (kejadianFokus.unit.some((u) => u.posko_id === p.id)) {
+          if (unit.some((u) => u.posko_id === p.id)) {
             p.keadaan = 'terpilih';
             p.warna = OPD.BPBD.warna;
-          }
+          } else if (unitFokus) p.keadaan = 'redup';
         }
-        kamera = { kunci: `fokus:${kejadianFokus.id}`, batas: garis.length ? [titikFokus, ...garis] : undefined, pusat: titikFokus, pitch: 48, bearing: -12, zoom: 16 };
+        kamera = { kunci: `fokus:${kejadianFokus.id}:${unitFokus?.id ?? ''}`, batas: garis.length ? [titikFokus, ...garis] : undefined, pusat: titikFokus, pitch: 48, bearing: -12, zoom: 16 };
       }
     }
     // selama telepon berlangsung posko selalu tampil: operator perlu melihat siapa yang terdekat
-    if (!tel && !sarana.posko) return { posko: posko.filter((p) => p.keadaan === 'terpilih'), rute, pindai, mitra, kej, kamera, titik };
-    return { posko, rute, pindai, mitra, kej, kamera, titik };
-  }, [tel, lokasi, kelompok, langkah, hasil, iFase, opsiPilih, opsiAktif, unitAktif, cariKe, berjalan, fokus, kejadianFokus, sibuk, saring, sarana.posko]);
+    if (!tel && !sarana.posko) return { posko: posko.filter((p) => p.keadaan === 'terpilih'), rute, pindai, mitra, lacak, kej, kamera, titik };
+    return { posko, rute, pindai, mitra, lacak, kej, kamera, titik };
+  }, [tel, lokasi, kelompok, langkah, hasil, iFase, opsiPilih, opsiAktif, unitAktif, cariKe, kejadian, fokus, kejadianFokus, unitFokus, sibuk, saring, sarana.posko, puluhDetik]);
 
   // ------------------------------------------------------------ warna kelurahan: siaga cuaca atau risiko banjir
   const kelSiaga = prediksi.hitung?.kelurahan;
@@ -454,6 +497,17 @@ export default function LayarCC112() {
     setWarnai(t === 'PREDIKSI' ? 'SIAGA' : null);
     setPatahan(t === 'PREDIKSI');
   };
+  /** kejadian selesai yang pinnya masih ada di peta */
+  const selesaiDiPeta = kejadian.filter((k) => k.status === 'SELESAI' && tampilDiPeta(k, sekarang)).map((k) => k.id);
+  const hapusDariPeta = (ids: string[]) => {
+    useCC112.getState().aturDiPeta(ids, false);
+    if (fokus && ids.includes(fokus)) setFokus(null);
+    useToast.getState().tampilkan(`${ids.length} kejadian selesai dihapus dari peta. Catatannya tetap ada di daftar Selesai.`);
+  };
+  const aturKecil = (x: boolean) => {
+    localStorage.setItem('jejak-lapisan-kecil', x ? '1' : '0');
+    setKecil(x);
+  };
   const sorotFasilitas = useCallback((id: string) => {
     const f = fasilitasPerId.get(id);
     if (f) setSarana((x) => ({ ...x, [f.jenis]: true }));
@@ -470,7 +524,7 @@ export default function LayarCC112() {
     // selama telepon pos pantau disembunyikan: tidak mengirim bantuan
     return tel ? semua.filter((j) => j !== 'pantau') : semua;
   }, [sarana, !!tel]); // eslint-disable-line react-hooks/exhaustive-deps
-  const ruang = tel ? RUANG_TELEPON : RUANG_SIAGA;
+  const ruang = tel ? RUANG_TELEPON : kecil ? RUANG_LEGA : RUANG_SIAGA;
 
   const klikPeta = useCallback(
     (lat: number, lng: number) => {
@@ -558,6 +612,7 @@ export default function LayarCC112() {
           mitra={peta.mitra}
           rute={peta.rute}
           pindai={peta.pindai}
+          lacak={peta.lacak}
           kamera={peta.kamera}
           sarana={saranaPeta}
           wilayah={wilayah}
@@ -747,6 +802,15 @@ export default function LayarCC112() {
                 {URUT_KELOMPOK.filter((j) => saring === j || mendesak.some((k) => k.kelompok === j)).map((j) => (
                   <Chip key={j} aktif={saring === j} onKlik={() => setSaring(saring === j ? null : j)} ikon={KELOMPOK[j].ikon} label={LABEL_SINGKAT[j]} jumlah={mendesak.filter((k) => k.kelompok === j).length} />
                 ))}
+                {selesaiDiPeta.length > 0 && (
+                  <button
+                    className="muncul flex items-center gap-1.5 rounded-xl bg-slate-100 px-2.5 py-1.5 text-[13px] font-bold text-slate-700 hover:bg-slate-200"
+                    title="Catatan kejadian tetap tersimpan di daftar Selesai"
+                    onClick={() => hapusDariPeta(selesaiDiPeta)}
+                  >
+                    <Ikon nama="tutup" ukuran={14} /> Hapus {selesaiDiPeta.length} yang selesai
+                  </button>
+                )}
               </div>
             </div>
 
@@ -759,6 +823,12 @@ export default function LayarCC112() {
                   onTutup={() => setFokus(null)}
                   onStatus={(unitId, s) => useCC112.getState().ubahStatusUnit(kejadianFokus.id, unitId, s)}
                   onSorot={sorotFasilitas}
+                  diPeta={tampilDiPeta(kejadianFokus, sekarang)}
+                  onHapusPeta={() => hapusDariPeta([kejadianFokus.id])}
+                  onTampilPeta={() => useCC112.getState().aturDiPeta([kejadianFokus.id], true)}
+                  onSelesaiSemua={() => useCC112.getState().selesaikanSemua(kejadianFokus.id)}
+                  unitPilih={unitFokus?.id ?? null}
+                  onPilihUnit={(id) => setUnitPilih(id ? { kejadian: kejadianFokus.id, unit: id } : null)}
                 />
               ) : (
                 <>
@@ -786,7 +856,13 @@ export default function LayarCC112() {
 
             {/* lalu lintas & lapisan peta */}
             <div className="pointer-events-none absolute bottom-3 left-[358px] right-[424px] z-10 flex justify-center">
-              <div className="kartu-peta pointer-events-auto w-full max-w-[640px] px-3 py-2">
+              {kecil ? (
+                <button className="kartu-peta muncul pointer-events-auto flex items-center gap-2 px-3.5 py-2 text-[13px] font-bold text-slate-900 hover:bg-white" onClick={() => aturKecil(false)} aria-expanded={false}>
+                  <Ikon nama="lapisan" ukuran={16} /> Lalu lintas dan lapisan peta
+                  <Ikon nama="bawah" ukuran={15} className="rotate-180 text-slate-500" />
+                </button>
+              ) : (
+              <div className="kartu-peta muncul pointer-events-auto w-full max-w-[640px] px-3 py-2">
                 <div className="flex items-center gap-3">
                   <div className="shrink-0 text-[12px] font-bold text-slate-900">Lalu lintas pukul {pad2(jamLalin)}.00</div>
                   <input
@@ -809,6 +885,9 @@ export default function LayarCC112() {
                   ) : (
                     <LabelData jenis="ASUMSI" />
                   )}
+                  <button className="-mr-1 shrink-0 rounded-lg p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-900" onClick={() => aturKecil(true)} title="Kecilkan" aria-label="Kecilkan lalu lintas dan lapisan peta" aria-expanded>
+                    <Ikon nama="bawah" ukuran={17} />
+                  </button>
                 </div>
                 <div className="mt-1 flex items-center gap-3 text-[11px] text-slate-600">
                   {WARNA_LALIN.map((w, i) => (
@@ -828,6 +907,7 @@ export default function LayarCC112() {
                   <Lapis aktif={tigaD} onKlik={() => setTigaD((x) => !x)} warna="#0f172a" label="3D" />
                 </div>
               </div>
+              )}
             </div>
           </>
         )}
@@ -916,7 +996,7 @@ function LayarKecil() {
   return (
     <div className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-900 p-6 text-center text-white lg:hidden">
       <div className="max-w-[340px]">
-        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#C8102E] text-[18px] font-black">112</span>
+        <LogoJejak ukuran={56} className="mx-auto rounded-2xl ring-1 ring-white/20" />
         <h1 className="mt-4 text-[22px] font-extrabold leading-tight">Layar operator dibuat untuk komputer</h1>
         <p className="mt-2 text-[15px] leading-snug text-slate-300">Buka di laptop agar peta dan panelnya muat. Di HP, Anda bisa mencoba tampilan petugas lapangan.</p>
         <a href="/petugas" className="tbl tbl-merah tbl-besar mt-5 w-full">

@@ -4,6 +4,7 @@
 // Demo tanpa server: HP dan layar operator harus di browser yang sama (tab / jendela lain).
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import LogoJejak from '../components/LogoJejak';
 import Ikon from '../components/Ikon';
 import Peta3D from '../components/Peta3D';
 import { ChipSkala, LabelData } from '../components/cc112/umum';
@@ -146,7 +147,7 @@ export default function Petugas() {
 function PilihUnit({ onPilih }: { onPilih: (id: string) => void }) {
   return (
     <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-6 pt-7">
-      <div className="mb-1 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#C8102E] text-[16px] font-black text-white">112</div>
+      <LogoJejak ukuran={48} className="mb-1" />
       <h1 className="mt-3 text-[22px] font-extrabold leading-tight text-slate-900">Tampilan HP petugas</h1>
       <p className="mt-1 text-[14px] text-slate-600">Pilih posko atau dinas Anda. Tiket dari CC112 akan masuk ke HP ini.</p>
       <h2 className="mb-2 mt-5 text-[14px] font-bold text-slate-700">Posko Terpadu BPBD</h2>

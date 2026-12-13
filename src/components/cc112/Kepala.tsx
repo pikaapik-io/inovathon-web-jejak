@@ -3,12 +3,14 @@
 import type { ReactNode } from 'react';
 import { NavLink } from 'react-router-dom';
 import { jamMenit } from '../../hooks/useSekarang';
+import LogoJejak from '../LogoJejak';
 import Ikon, { type NamaIkon } from '../Ikon';
 
 const MENU: { ke: string; label: string; ikon: NamaIkon }[] = [
   { ke: '/', label: 'Layar 112', ikon: 'telepon' },
   { ke: '/mutu', label: 'Mutu Data', ikon: 'centang' },
   { ke: '/kunci', label: 'Kunci Bersama', ikon: 'tautan' },
+  { ke: '/analitik', label: 'Analitik', ikon: 'grafik' },
 ];
 
 export function TombolIkon({ judul, ikon, onKlik }: { judul: string; ikon: NamaIkon; onKlik: () => void }) {
@@ -26,21 +28,21 @@ export default function Kepala({ sekarang, tengah, kanan }: { sekarang: number; 
   return (
     <header className="z-30 flex min-h-[60px] shrink-0 items-center gap-2 border-b border-slate-200 bg-white px-3 py-1.5 sm:gap-4 sm:px-4">
       <div className="flex items-center gap-2.5">
-        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#C8102E] text-[15px] font-black tracking-tight text-white shadow-sm">112</span>
+        <LogoJejak />
         <div className="hidden leading-tight sm:block">
-          <div className="text-[16px] font-extrabold text-slate-900">Command Center 112</div>
-          <div className="text-[12px] text-slate-500">JEJAK · Kota Surabaya</div>
+          <div className="text-[16px] font-extrabold text-slate-900">JEJAK</div>
+          <div className="text-[12px] text-slate-500">Command Center 112 Surabaya</div>
         </div>
       </div>
       {tengah ?? (
-        <nav className="flex items-center gap-0.5 sm:ml-1 sm:gap-1" aria-label="Menu utama">
+        <nav className="flex min-w-0 items-center gap-0 overflow-x-auto sm:ml-1 sm:gap-1" aria-label="Menu utama">
           {MENU.map((m) => (
             <NavLink
               key={m.ke}
               to={m.ke}
               end
               className={({ isActive }) =>
-                `flex items-center gap-1.5 whitespace-nowrap rounded-xl px-2.5 py-2 text-[13px] font-bold transition sm:px-3 sm:text-[14px] ${isActive ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}`
+                `flex items-center gap-1.5 whitespace-nowrap rounded-xl px-[7px] py-2 text-[12px] font-bold transition sm:px-3 sm:text-[14px] ${isActive ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}`
               }
             >
               <Ikon nama={m.ikon} ukuran={16} className="hidden sm:block" />

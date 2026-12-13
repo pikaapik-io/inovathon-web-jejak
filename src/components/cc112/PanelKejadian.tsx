@@ -1,7 +1,7 @@
 // Panel kanan saat satu kejadian dipilih: unit tiap OPD, langkah demi langkah, kunci bersama, mutu tiket,
 // dan sarana terdekat. Operator bisa menandai status dari laporan HT bila petugas tidak membuka HP.
 
-import { useMemo, type ReactNode } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { alatPerId } from '../../data/bpbd';
 import { jamMenit } from '../../hooks/useSekarang';
 import { FASILITAS, INFO_FASILITAS, type Fasilitas } from '../../lib/fasilitas';
@@ -27,14 +27,15 @@ function Bagian({ judul, ikon, label, children }: { judul: string; ikon: NamaIko
   );
 }
 
-function BarisUnit({ u, sekarang, onStatus }: { u: UnitTugas; sekarang: number; onStatus: (s: StatusUnit) => void }) {
+function BarisUnit({ u, sekarang, lokasi, terpilih, onPilih, onStatus }: { u: UnitTugas; sekarang: number; lokasi: boolean; terpilih: boolean; onPilih: () => void; onStatus: (s: StatusUnit) => void }) {
   const i = OPD[u.opd];
   const langkah = langkahUnit(u);
   const n = langkah.indexOf(u.status);
   const sisa = sisaMenitUnit(u, sekarang);
   const aksi = aksiUnit(u);
   return (
-    <li className="rounded-xl bg-white p-2.5 ring-1 ring-slate-200">
+    <li className={`rounded-xl bg-white p-2.5 transition ${terpilih ? 'shadow-lg ring-2 ring-slate-900' : 'ring-1 ring-slate-200 hover:ring-slate-400'}`}>
+      <button className="block w-full text-left disabled:cursor-default" disabled={!lokasi} aria-pressed={terpilih} title={lokasi ? (terpilih ? 'Tampilkan semua unit lagi' : 'Lihat pos dan jalurnya di peta') : undefined} onClick={onPilih}>
       <div className="flex items-start gap-2.5">
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white" style={{ background: i.warna }}>
           <Ikon nama={i.ikon} ukuran={16} />
@@ -58,6 +59,7 @@ function BarisUnit({ u, sekarang, onStatus }: { u: UnitTugas; sekarang: number; 
           <span key={s} className={`h-1.5 flex-1 rounded-full transition-colors duration-500 ${j + 1 === n && u.status !== 'SELESAI' && u.status !== 'TIBA' ? 'denyut-lembut' : ''}`} style={{ background: j < n ? i.warna : '#E2E8F0' }} />
         ))}
       </div>
+      </button>
       <div className="mt-1.5 flex items-center justify-between gap-2">
         <span className="min-w-0 text-[12px] font-semibold leading-tight text-slate-700">
           {kataStatusUnit(u)}
@@ -82,6 +84,12 @@ export default function PanelKejadian({
   onTutup,
   onStatus,
   onSorot,
+  diPeta,
+  onHapusPeta,
+  onTampilPeta,
+  onSelesaiSemua,
+  unitPilih,
+  onPilihUnit,
 }: {
   k: Kejadian;
   semua: Kejadian[];
@@ -89,7 +97,16 @@ export default function PanelKejadian({
   onTutup: () => void;
   onStatus: (unitId: string, s: StatusUnit) => void;
   onSorot: (id: string) => void;
+  /** pin kejadian ini sedang tampil di peta */
+  diPeta: boolean;
+  onHapusPeta: () => void;
+  onTampilPeta: () => void;
+  onSelesaiSemua: () => void;
+  /** unit yang sedang difokuskan di peta */
+  unitPilih: string | null;
+  onPilihUnit: (id: string | null) => void;
 }) {
+  const [yakin, setYakin] = useState(false);
   const info = KELOMPOK[k.kelompok];
   const nada = nadaKejadian(k, sekarang);
   const menit = Math.floor(sekarang / 10_000);
@@ -132,16 +149,51 @@ export default function PanelKejadian({
             <LabelData jenis="CONTOH" className="ml-auto" />
           </div>
           <p className="text-[14px] font-semibold leading-snug text-slate-900">{kalimatStatus(k, sekarang)}.</p>
+          {k.status === 'SELESAI' && (
+            <div className="muncul rounded-xl bg-white p-3 ring-1 ring-slate-200">
+              <button className={`tbl w-full ${diPeta ? 'bg-slate-900 text-white hover:bg-slate-700' : 'text-slate-800 ring-1 ring-slate-300 hover:bg-slate-100'}`} onClick={diPeta ? onHapusPeta : onTampilPeta}>
+                <Ikon nama={diPeta ? 'tutup' : 'pin'} ukuran={16} /> {diPeta ? 'Hapus dari peta' : 'Tampilkan lagi di peta'}
+              </button>
+              <p className="mt-1.5 text-[12px] leading-snug text-slate-600">Catatannya tetap tersimpan di daftar Selesai untuk laporan.</p>
+            </div>
+          )}
           {k.ucapan && <blockquote className="rounded-xl bg-slate-100 px-3 py-2 text-[13px] italic leading-snug text-slate-700">“{k.ucapan}”</blockquote>}
           {k.alasan_skala.length > 0 && <p className="text-[12px] text-slate-600">Dari jawaban penelepon: {k.alasan_skala.join(', ')}.</p>}
         </div>
 
         <Bagian judul={`Unit dikerahkan (${k.unit.length})`} ikon="truk">
+          <p className="mb-2 text-[12px] leading-snug text-slate-600">
+            {unitPilih ? (
+              <button className="font-bold text-blue-700 hover:underline" onClick={() => onPilihUnit(null)}>
+                Tampilkan semua unit lagi
+              </button>
+            ) : (
+              'Klik satu unit untuk melihat pos dan jalurnya saja di peta.'
+            )}
+          </p>
           <ul className="space-y-2">
             {k.unit.map((u) => (
-              <BarisUnit key={u.id} u={u} sekarang={sekarang} onStatus={(s) => onStatus(u.id, s)} />
+              <BarisUnit key={u.id} u={u} sekarang={sekarang} lokasi={!!u.asal} terpilih={unitPilih === u.id} onPilih={() => onPilihUnit(unitPilih === u.id ? null : u.id)} onStatus={(s) => onStatus(u.id, s)} />
             ))}
           </ul>
+          {k.status === 'TIBA' &&
+            (yakin ? (
+              <div className="muncul mt-2 rounded-xl bg-white p-3 ring-1 ring-slate-300">
+                <p className="text-[13px] leading-snug text-slate-800">Semua unit akan ditandai selesai, termasuk yang belum lapor. Lanjutkan?</p>
+                <div className="mt-2 flex gap-2">
+                  <button className="tbl flex-1 bg-green-700 text-white hover:bg-green-800" onClick={() => { setYakin(false); onSelesaiSemua(); }}>
+                    Ya, selesai
+                  </button>
+                  <button className="tbl flex-1 text-slate-800 ring-1 ring-slate-300 hover:bg-slate-100" onClick={() => setYakin(false)}>
+                    Batal
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <button className="tbl mt-2 w-full text-slate-800 ring-1 ring-slate-300 hover:bg-white" onClick={() => setYakin(true)}>
+                <Ikon nama="selesai" ukuran={16} /> Penanganan sudah selesai
+              </button>
+            ))}
         </Bagian>
 
         <Bagian judul="Langkah demi langkah" ikon="jam">

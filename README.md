@@ -7,7 +7,7 @@ Tiga akar masalah yang dijawab:
 | Akar masalah | Di aplikasi |
 | --- | --- |
 | Tiap dinas punya nomor tiket sendiri | Satu `event_id` memadankan nomor CC112, BPBD, Damkar, PSC 119, DSDABM, Dinsos (`/kunci`) |
-| Data berhenti jadi laporan | Saran pengerahan, prediksi 24 jam (BMKG × peta risiko), kesiapan patahan, analitik (`/`) |
+| Data berhenti jadi laporan | Saran pengerahan, prediksi 24 jam (BMKG × peta risiko), kesiapan patahan (`/`), titik rawan dan usulan letak posko (`/analitik`) |
 | Mutu data rendah | Setiap tiket dinilai otomatis pada 5 dimensi; pemeriksa CSV di browser (`/mutu`) |
 
 ## Menjalankan
@@ -25,10 +25,11 @@ Deploy Vercel: impor repo, preset Vite. `vercel.json` sudah mengarahkan semua ru
 
 | Rute | Isi |
 | --- | --- |
-| `/` | **Layar 112** (layar ≥ 1024 px): peta 3D, daftar kejadian, telepon simulasi, alur terima telepon → lokasi → pertanyaan → bantuan → kirim, tab Prediksi, Analitik, Pos & sarana |
+| `/` | **Layar 112** (layar ≥ 1024 px): peta 3D, daftar kejadian, telepon simulasi, alur terima telepon → lokasi → pertanyaan → bantuan → kirim, tab Prediksi, Kinerja, Pos & sarana. Jalur unit mengalir ke lokasi dengan status menuju / tiba / selesai; klik kartu unit untuk melihat satu pos saja; kejadian selesai bisa dihapus dari peta |
 | `/petugas` | **HP petugas**: pilih unit (10 posko BPBD, Damkar, Dinkes, DSDABM, Dinsos), terima tiket, lalu satu tombol per langkah |
 | `/mutu` | **Mutu Data**: nilai tiket hari ini, pemeriksa CSV, temuan di berkas BPBD |
 | `/kunci` | **Kunci Bersama**: cari kejadian dari nomor dinas mana pun, daftar kode posko, rumah pompa, peralatan, kelurahan |
+| `/analitik` | **Analitik**: titik rawan per kelurahan, tren bulanan, dan usulan memindah atau menambah posko dengan dampak sebelum dan sesudah |
 
 ## Yang perlu diketahui
 
@@ -37,6 +38,16 @@ Deploy Vercel: impor repo, preset Vite. `vercel.json` sudah mengarahkan semua ru
 - **Gempa tidak diramal.** Bagian patahan hanya menunjukkan kelurahan dan sarana dalam 2 km yang perlu disiapkan.
 - **Pola panggilan per jam** memakai pola kecelakaan per jam sebagai pendekatan, karena data per jam belum tersedia.
 - **Pemeriksa CSV** berjalan di browser. Isi berkas tidak dikirim, tidak disimpan, dan tidak ditampilkan; hanya nomor baris dan alasannya. Jangan memasukkan berkas berisi nama asli atau NIK ke repo ini.
+
+## Titik rawan dan usulan letak posko
+
+Kode: `src/lib/analitikPos.ts`, data dasar dari `scripts/build_analitik_dasar.ts` (`npx vite-node scripts/build_analitik_dasar.ts`).
+
+- **Jumlah kejadian resmi, pembagian ke kelurahan perkiraan.** Log terbuka tidak memuat kelurahan. Jumlah per jenis dan per wilayah kota diambil dari paparan CC112, lalu dibagi menurut kepadatan kegiatan (OpenStreetMap), ruas rawan kecelakaan, dan peta risiko. Total per wilayah tetap sama dengan angka resmi.
+- **Log sendiri**: CSV dengan `lat`,`lng` atau `kode_kelurahan` menggantikan perkiraan itu. Hanya kolom lokasi yang dibaca, di browser, tidak disimpan.
+- **Waktu tiba** dihitung dengan mesin rute yang sama dengan Layar 112, pukul 07.00, ke delapan alamat per kelurahan, termasuk 3 menit persiapan.
+- **Usulan** dicari langkah demi langkah: semua kelurahan dicoba untuk tiap posko, dipilih yang paling mengurangi rata-rata waktu tiba. Perbaikan di bawah 0,05 menit tidak diusulkan.
+- **Belum dihitung**: lahan, biaya, posko yang sedang sibuk, dan pembagian wilayah tanggung jawab.
 
 ## Penerjemah lokasi
 

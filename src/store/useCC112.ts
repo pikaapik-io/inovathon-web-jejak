@@ -62,6 +62,8 @@ export interface Kejadian {
   perkiraan_menit: number;
   jam_lalin: number;
   status: StatusKejadian;
+  /** operator sudah menghapusnya dari peta; catatannya tetap ada di daftar Selesai */
+  lepas_peta?: boolean;
   waktu_status: Partial<Record<StatusKejadian, number>>;
   sumber: 'SIMULASI' | 'MANUAL' | 'CONTOH_AWAL';
   label_data: 'CONTOH';
@@ -85,12 +87,21 @@ interface AksiCC112 {
   catatPanggilan: (c: CatatanPanggilan) => void;
   /** ubah status satu unit (HP petugas atau laporan HT ke operator) */
   ubahStatusUnit: (kejadianId: string, unitId: string, status: StatusUnit, waktu?: number) => void;
+  /** tandai semua unit selesai sekaligus (laporan HT ke operator) */
+  selesaikanSemua: (kejadianId: string, waktu?: number) => void;
+  /** hapus kejadian SELESAI dari peta, atau tampilkan lagi; kejadian yang masih berjalan tidak tersentuh */
+  aturDiPeta: (ids: string[], tampil: boolean) => void;
   tandaiDibaca: (kejadianId: string, unitId: string) => void;
   tandaiSudahIsi: () => void;
   reset: () => void;
 }
 
 const awal = (): DataCC112 => ({ kejadian: [], panggilan: [], sudah_isi_awal: false });
+
+/** Kejadian yang baru selesai tetap tampil di peta selama ini, kecuali operator menghapusnya lebih dulu. */
+const SELESAI_TAMPIL_MS = 15 * 60_000;
+export const tampilDiPeta = (k: Kejadian, sekarang: number) =>
+  k.status !== 'SELESAI' || (k.lepas_peta === undefined ? sekarang - (k.waktu_status.SELESAI ?? 0) < SELESAI_TAMPIL_MS : !k.lepas_peta);
 
 /** Hitung ulang status gabungan dan waktu tiap langkah kejadian dari unit-unitnya. */
 export function rapikanKejadian(k: Kejadian): Kejadian {
@@ -139,6 +150,11 @@ export const useCC112 = create<DataCC112 & AksiCC112>()(
           }),
         });
       },
+      selesaikanSemua: (kejadianId, waktu = Date.now()) => {
+        for (const u of get().kejadian.find((k) => k.id === kejadianId)?.unit ?? []) get().ubahStatusUnit(kejadianId, u.id, 'SELESAI', waktu);
+      },
+      aturDiPeta: (ids, tampil) =>
+        set({ kejadian: get().kejadian.map((k) => (ids.includes(k.id) && k.status === 'SELESAI' ? { ...k, lepas_peta: !tampil } : k)) }),
       tandaiDibaca: (kejadianId, unitId) =>
         set({
           kejadian: get().kejadian.map((k) =>

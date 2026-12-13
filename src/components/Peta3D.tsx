@@ -13,6 +13,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { batasKelurahan } from '../data';
 import { PATAHAN } from '../data/bpbd';
 import { FASILITAS, INFO_FASILITAS, type JenisFasilitas } from '../lib/fasilitas';
+import { OPD } from '../lib/unit';
 import { geojsonLalin, WARNA_LALIN } from '../lib/lalin';
 import type { Graf } from '../lib/rute';
 import type { Skala } from '../config/kebutuhan';
@@ -29,7 +30,8 @@ export interface PenandaPosko {
   lat: number;
   lng: number;
   nama: string;
-  siap: number;
+  /** personel siap; '+' untuk posko usulan baru */
+  siap: number | string;
   total: number;
   keadaan: 'biasa' | 'dipindai' | 'terpilih' | 'redup';
   warna?: string;
@@ -45,6 +47,10 @@ export interface PenandaKejadian {
   label: string;
   berdenyut: boolean;
   aktif?: boolean;
+  /** kejadian lain sedang dibuka */
+  redup?: boolean;
+  /** status yang tertulis di bawah pin, mis. "Menuju, 4 mnt" */
+  status?: { teks: string; warna: string; berkedip?: boolean };
 }
 export interface PenandaMitra {
   id: string;
@@ -63,6 +69,22 @@ export interface GarisRute {
   redup?: boolean;
   /** geser ke samping (px) agar rute dua OPD di jalan yang sama tetap terlihat */
   geser?: number;
+  /** GERAK = unit sedang menuju lokasi (garis mengalir + panah), RENCANA = belum berangkat (putus-putus) */
+  gaya?: 'GERAK' | 'RENCANA';
+}
+/** Lencana status satu unit di titik asalnya (posko, pos damkar, RS). Dari tombol petugas, bukan GPS. */
+export interface PenandaLacak {
+  id: string;
+  lat: number;
+  lng: number;
+  teks: string;
+  warna: string;
+  /** langkah selesai dari total langkah */
+  maju: number;
+  total: number;
+  berkedip: boolean;
+  /** letak lencana terhadap titiknya: menjauh dari lokasi kejadian supaya tidak bertumpuk */
+  sisi: 'atas' | 'bawah' | 'kiri' | 'kanan';
 }
 export interface WarnaWilayah {
   /** berubah bila isinya berubah */
@@ -100,6 +122,7 @@ interface Props {
   mitra?: PenandaMitra[];
   rute?: GarisRute[];
   pindai?: GarisPindai[];
+  lacak?: PenandaLacak[];
   kamera?: Kamera | null;
   onKlik?: (lat: number, lng: number) => void;
   onPilihKejadian?: (id: string) => void;
@@ -117,7 +140,16 @@ interface Props {
   className?: string;
 }
 
+/** Warna usulan titik pos baru (halaman Analitik). */
+export const WARNA_USULAN = '#15803D';
+
 const SARANA: Exclude<JenisFasilitas, 'posko'>[] = ['pantau', 'pompa', 'faskes', 'damkar'];
+
+/** Pola putus-putus berurutan: bila diputar, garis tampak mengalir dari pos ke lokasi. */
+const LANGKAH_ALIR: number[][] = [
+  [0, 4, 3], [0.5, 4, 2.5], [1, 4, 2], [1.5, 4, 1.5], [2, 4, 1], [2.5, 4, 0.5], [3, 4, 0],
+  [0, 0.5, 3, 3.5], [0, 1, 3, 3], [0, 1.5, 3, 2.5], [0, 2, 3, 2], [0, 2.5, 3, 1.5], [0, 3, 3, 1], [0, 3.5, 3, 0.5],
+];
 
 const kosong = (): FeatureCollection => ({ type: 'FeatureCollection', features: [] });
 const keLngLat = (p: LatLng): [number, number] => [p[1], p[0]];
@@ -232,7 +264,7 @@ export default function Peta3D(p: Props) {
     const f = FASILITAS.find((x) => x.id === id);
     if (f && popupRef.current) bukaPopup(f.lat, f.lng, popupRef.current(id), geser);
   };
-  const penanda = useRef({ posko: new Map(), kejadian: new Map(), mitra: new Map(), titik: new Map() } as Record<string, Simpanan>);
+  const penanda = useRef({ posko: new Map(), kejadian: new Map(), mitra: new Map(), titik: new Map(), lacak: new Map() } as Record<string, Simpanan>);
 
   // ------------------------------------------------------------ buat peta sekali
   useEffect(() => {
@@ -250,8 +282,8 @@ export default function Peta3D(p: Props) {
         maxPitch: 70,
         minZoom: 9.5,
         maxBounds: [
-          [112.35, -7.6],
-          [113.1, -6.95],
+          [111.9, -7.9],
+          [113.6, -6.6],
         ],
         attributionControl: { compact: true },
       });
@@ -338,7 +370,7 @@ export default function Peta3D(p: Props) {
       p.posko,
       (x) => `${x.keadaan}|${x.siap}|${x.warna ?? ''}`,
       (el, x) => {
-        el.title = `${x.nama}: ${x.siap} dari ${x.total} personel siap`;
+        el.title = x.total ? `${x.nama}: ${x.siap} dari ${x.total} personel siap` : x.nama;
         el.innerHTML = `<div class="pk-posko ${x.keadaan}" style="--w:${x.warna ?? '#1E3A8A'}"><div class="pk-posko-bulat">${svgIkon('perisai', 15, '#fff', 2.3)}<span class="pk-posko-angka">${x.siap}</span></div><div class="pk-posko-nama">${x.nama.replace('Posko Terpadu ', '')}</div></div>`;
       },
       (x) => {
@@ -356,16 +388,34 @@ export default function Peta3D(p: Props) {
       peta,
       penanda.current.kejadian,
       p.kejadian ?? [],
-      (x) => `${x.skala}|${x.ikon}|${x.berdenyut}|${x.aktif}|${x.label}`,
+      (x) => `${x.skala}|${x.ikon}|${x.berdenyut}|${x.aktif}|${x.label}|${x.redup}|${x.status?.teks}|${x.status?.warna}`,
       (el, x) => {
         el.title = x.judul;
         el.style.zIndex = x.aktif ? '6' : '4';
-        el.innerHTML = `<div class="pk-pin ${x.skala}${x.berdenyut ? ' denyut' : ''}${x.aktif ? ' aktif' : ''}"><span class="pk-pin-riak"></span><div class="pk-pin-tetes"><span>${svgIkon(x.ikon, 15, '#fff', 2.4)}</span></div><div class="pk-pin-label">${x.label.replace(/[&<>]/g, '')}</div></div>`;
+        el.innerHTML = `<div class="pk-pin ${x.skala}${x.berdenyut ? ' denyut' : ''}${x.aktif ? ' aktif' : ''}${x.redup ? ' redup' : ''}"><span class="pk-pin-riak"></span><div class="pk-pin-tetes"><span>${svgIkon(x.ikon, 15, '#fff', 2.4)}</span></div><div class="pk-pin-label">${x.label.replace(/[&<>]/g, '')}</div>${x.status ? `<div class="pk-pin-status${x.status.berkedip ? ' kedip' : ''}" style="--w:${x.status.warna}">${x.status.teks}</div>` : ''}</div>`;
       },
       (x) => pilihRef.current?.(x.id),
       'bottom',
     );
   }, [p.kejadian, gaya]);
+
+  // ------------------------------------------------------------ lencana status unit di titik asalnya
+  useEffect(() => {
+    const peta = petaRef.current;
+    if (!peta) return;
+    sinkron(
+      peta,
+      penanda.current.lacak,
+      p.lacak ?? [],
+      (x) => `${x.teks}|${x.warna}|${x.maju}|${x.berkedip}|${x.sisi}`,
+      (el, x) => {
+        el.style.zIndex = '5';
+        el.style.pointerEvents = 'none';
+        const batang = Array.from({ length: x.total }, (_, i) => `<i class="${i < x.maju ? 'sudah' : ''}${x.berkedip && i === x.maju - 1 ? ' kedip' : ''}"></i>`).join('');
+        el.innerHTML = `<div class="pk-lacak-letak ${x.sisi}"><div class="pk-lacak" style="--w:${x.warna}"><b>${x.teks}</b><span>${batang}</span></div></div>`;
+      },
+    );
+  }, [p.lacak, gaya]);
 
   // ------------------------------------------------------------ titik panggilan berjalan
   useEffect(() => {
@@ -452,7 +502,7 @@ export default function Peta3D(p: Props) {
   ruteRef.current = p.rute ?? [];
   const pindaiRef = useRef<GarisPindai[]>([]);
   pindaiRef.current = p.pindai ?? [];
-  const kunciRute = (p.rute ?? []).map((r) => `${r.id}:${r.warna}:${r.tebal}:${r.redup ? 1 : 0}:${r.titik.length}`).join('|');
+  const kunciRute = (p.rute ?? []).map((r) => `${r.id}:${r.warna}:${r.tebal}:${r.redup ? 1 : 0}:${r.gaya ?? ''}:${r.titik.length}`).join('|');
   const kunciPindai = (p.pindai ?? []).map((r) => r.id).join('|');
   const sudahDigambar = useRef(new Set<string>());
   useEffect(() => {
@@ -475,7 +525,7 @@ export default function Peta3D(p: Props) {
         }
         const g = potong(r.titik, porsi);
         if (g.length < 2) continue;
-        fitur.push({ type: 'Feature', properties: { w: r.warna, t: r.tebal, o: r.redup ? 0.35 : 0.95, g: r.geser ?? 0 }, geometry: { type: 'LineString', coordinates: g.map(keLngLat) } });
+        fitur.push({ type: 'Feature', properties: { w: r.warna, t: r.tebal, o: r.redup ? 0.3 : r.gaya === 'RENCANA' ? 0.6 : 0.95, g: r.geser ?? 0, s: r.redup ? '' : r.gaya ?? '' }, geometry: { type: 'LineString', coordinates: g.map(keLngLat) } });
       }
       (peta.getSource('rute') as maplibregl.GeoJSONSource | undefined)?.setData({ type: 'FeatureCollection', features: fitur });
 
@@ -504,6 +554,20 @@ export default function Peta3D(p: Props) {
     for (const x of [...sudahDigambar.current]) if (!kini.has(x)) sudahDigambar.current.delete(x);
     return () => cancelAnimationFrame(id);
   }, [gaya, kunciRute, kunciPindai]);
+
+  // garis unit yang sedang menuju lokasi mengalir ke arah tujuan (bukan posisi kendaraan)
+  const adaGerak = (p.rute ?? []).some((r) => r.gaya === 'GERAK' && !r.redup);
+  useEffect(() => {
+    const peta = petaRef.current;
+    if (!siap || !peta || !adaGerak || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let i = 0;
+    const id = window.setInterval(() => {
+      if (document.hidden || !peta.getLayer('rute-gerak')) return;
+      i = (i + 1) % LANGKAH_ALIR.length;
+      peta.setPaintProperty('rute-gerak', 'line-dasharray', LANGKAH_ALIR[i]);
+    }, 70);
+    return () => window.clearInterval(id);
+  }, [gaya, adaGerak]);
 
   // ------------------------------------------------------------ kamera
   const kunciKamera = p.kamera?.kunci;
@@ -550,11 +614,8 @@ const geserPusat = (r?: Props['ruang']): [number, number] => (r ? [(r.left - r.r
 
 /** Ikon kotak sarana digambar dari SVG lalu didaftarkan ke peta. */
 function daftarkanIkon(peta: maplibregl.Map) {
-  for (const j of SARANA) {
-    const { warna, ikon } = INFO_FASILITAS[j];
-    const nama = `sarana-${j}`;
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 26 26"><rect x="1.5" y="1.5" width="23" height="23" rx="6" fill="${warna}" stroke="#fff" stroke-width="2"/><g transform="translate(6 6)">${svgIkon(ikon, 14, '#fff', 2.4)}</g></svg>`;
-    const img = new Image(52, 52);
+  const tambah = (nama: string, svg: string, lebar: number) => {
+    const img = new Image(lebar, lebar);
     img.onload = () => {
       try {
         if (!peta.hasImage(nama)) peta.addImage(nama, img, { pixelRatio: 2 });
@@ -563,6 +624,14 @@ function daftarkanIkon(peta: maplibregl.Map) {
       }
     };
     img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  };
+  for (const w of new Set([...Object.values(OPD).map((o) => o.warna), WARNA_USULAN]))
+    tambah(`panah-${w}`, `<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9.5" fill="#fff"/><circle cx="11" cy="11" r="8" fill="${w}"/><path d="M9 6.8 13.4 11 9 15.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`, 44);
+  for (const j of SARANA) {
+    const { warna, ikon } = INFO_FASILITAS[j];
+    const nama = `sarana-${j}`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 26 26"><rect x="1.5" y="1.5" width="23" height="23" rx="6" fill="${warna}" stroke="#fff" stroke-width="2"/><g transform="translate(6 6)">${svgIkon(ikon, 14, '#fff', 2.4)}</g></svg>`;
+    tambah(nama, svg, 52);
   }
 }
 
@@ -660,6 +729,30 @@ function siapkanLapisan(peta: maplibregl.Map) {
     simbolPertama,
   );
 
+  // unit yang sedang menuju lokasi: garis putih mengalir + panah arah di atas warna OPD
+  peta.addLayer(
+    {
+      id: 'rute-gerak',
+      type: 'line',
+      source: 'rute',
+      filter: ['==', ['get', 's'], 'GERAK'],
+      layout: { 'line-join': 'round' },
+      paint: { 'line-color': '#ffffff', 'line-width': ['*', 0.5, ['get', 't']], 'line-offset': ['get', 'g'], 'line-opacity': 0.9, 'line-dasharray': LANGKAH_ALIR[0] },
+    },
+    simbolPertama,
+  );
+  // rute yang belum ditempuh: garis putus-putus
+  peta.addLayer(
+    {
+      id: 'rute-rencana',
+      type: 'line',
+      source: 'rute',
+      filter: ['==', ['get', 's'], 'RENCANA'],
+      paint: { 'line-color': '#ffffff', 'line-width': ['+', 0.5, ['get', 't']], 'line-offset': ['get', 'g'], 'line-dasharray': [0.9, 1.3] },
+    },
+    simbolPertama,
+  );
+
   // sarana: kotak kecil saat kota terlihat utuh, membesar dan bernama saat didekati
   daftarkanIkon(peta);
   peta.addSource('sarana', {
@@ -685,6 +778,21 @@ function siapkanLapisan(peta: maplibregl.Map) {
       'symbol-sort-key': ['get', 'u'],
     },
     paint: { 'icon-opacity': ['get', 'o'] },
+  });
+  peta.addLayer({
+    id: 'rute-panah',
+    type: 'symbol',
+    source: 'rute',
+    filter: ['==', ['get', 's'], 'GERAK'],
+    layout: {
+      'symbol-placement': 'line',
+      'symbol-spacing': 110,
+      'icon-image': ['concat', 'panah-', ['get', 'w']],
+      'icon-size': ['interpolate', ['linear'], ['zoom'], 10, 0.6, 14, 0.95],
+      'icon-allow-overlap': true,
+      'icon-ignore-placement': true,
+      'icon-rotation-alignment': 'map',
+    },
   });
   const huruf = ['Noto Sans Regular'];
   peta.addLayer({

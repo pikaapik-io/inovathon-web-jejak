@@ -187,6 +187,31 @@ export function kataStatusUnit(u: Pick<UnitTugas, 'jenis' | 'status'>): string {
   return { DIKIRIM: 'Menunggu terima', DITERIMA: 'Bersiap', BERANGKAT: 'Menuju lokasi', TIBA: 'Di lokasi', SELESAI: 'Selesai' }[u.status];
 }
 
+/** Lencana unit di peta: kalimat singkat, warna, dan langkah yang sudah dilalui. `sisa` = perkiraan menit sampai tiba. */
+export function lencanaUnit(u: UnitTugas, sisa: number | null): { teks: string; warna: string; maju: number; total: number; berkedip: boolean } {
+  const langkah = langkahUnit(u);
+  const maju = langkah.indexOf(u.status);
+  const total = langkah.length - 1;
+  const pukul = (s: StatusUnit) => {
+    const w = u.waktu_status[s];
+    return w ? ` ${new Date(w).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta' })}` : '';
+  };
+  switch (u.status) {
+    case 'DIKIRIM':
+      return { teks: u.jenis === 'DUKUNG' ? 'Belum dibaca' : 'Menunggu', warna: '#B45309', maju, total, berkedip: true };
+    case 'DITERIMA':
+      return { teks: u.jenis === 'DUKUNG' ? 'Sudah terima' : 'Bersiap', warna: '#B45309', maju, total, berkedip: true };
+    case 'BERANGKAT':
+      if (u.jenis === 'DUKUNG') return { teks: 'Dikerjakan', warna: '#1D4ED8', maju, total, berkedip: true };
+      if (sisa !== null && sisa < 0) return { teks: `Lewat ${Math.ceil(-sisa)} mnt`, warna: '#DC2626', maju, total, berkedip: true };
+      return { teks: `Menuju, ±${Math.max(1, Math.ceil(sisa ?? 1))} mnt`, warna: '#1D4ED8', maju, total, berkedip: true };
+    case 'TIBA':
+      return { teks: `Tiba${pukul('TIBA')}`, warna: '#15803D', maju, total, berkedip: false };
+    case 'SELESAI':
+      return { teks: `Selesai${pukul('SELESAI')}`, warna: '#475569', maju, total, berkedip: false };
+  }
+}
+
 /** Tombol berikutnya untuk unit di HP (atau laporan HT di layar operator). */
 export function aksiUnit(u: Pick<UnitTugas, 'jenis' | 'status'>): { ke: StatusUnit; label: string; warna: string } | null {
   if (u.jenis === 'DUKUNG') {

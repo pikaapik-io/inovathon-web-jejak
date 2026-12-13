@@ -48,6 +48,7 @@ const KATA_RAWAN: [string, string][] = [
   ['mastrip', 'Mastrip'],
   ['sungkono', 'Mayjend Sungkono'],
   ['basuki rahmat', 'Basuki Rahmat'],
+  ['basuki rachmat', 'Basuki Rahmat'],
   ['margomulyo', 'Margomulyo'],
 ];
 
@@ -152,8 +153,12 @@ export function bangunGraf(j: JaringanMentah): Graf {
     inFrom[ii[v]] = u;
     inEdge[ii[v]++] = e;
   }
+  // hanya simpul yang bisa didatangi DAN ditinggalkan dari jaringan utama yang boleh jadi titik tempel,
+  // supaya alamat di dekat potongan jalan yang terputus tetap mendapat rute
+  const tersambung = jaringanUtama(n, outDeg, outTo, inDeg, inFrom);
   const grid = new Map<number, number[]>();
   for (let i = 0; i < n; i++) {
+    if (!tersambung[i]) continue;
     const k = kunciGrid(lat[i], lng[i]);
     const g = grid.get(k);
     if (g) g.push(i);
@@ -163,6 +168,32 @@ export function bangunGraf(j: JaringanMentah): Graf {
     n, lat, lng, m, ea, eb, panjang, kelas, nama, geomMulai, geom, namaList: j.nama, kelasList: j.kelas, rawan,
     outStart: outDeg, outTo, outEdge, inStart: inDeg, inFrom, inEdge, grid,
   };
+}
+
+/** Tandai simpul jaringan utama (saling terjangkau). Bila tidak ada jaringan yang memuat separuh simpul, semua dipakai. */
+function jaringanUtama(n: number, outStart: Int32Array, outTo: Int32Array, inStart: Int32Array, inFrom: Int32Array): Uint8Array {
+  const jelajah = (akar: number, mulai: Int32Array, tetangga: Int32Array) => {
+    const lihat = new Uint8Array(n);
+    const antre = [akar];
+    lihat[akar] = 1;
+    while (antre.length) {
+      const v = antre.pop()!;
+      for (let k = mulai[v]; k < mulai[v + 1]; k++)
+        if (!lihat[tetangga[k]]) {
+          lihat[tetangga[k]] = 1;
+          antre.push(tetangga[k]);
+        }
+    }
+    return lihat;
+  };
+  for (let coba = 0; coba < Math.min(n, 20); coba++) {
+    const akar = Math.floor((coba * n) / 20);
+    const maju = jelajah(akar, outStart, outTo);
+    const mundur = jelajah(akar, inStart, inFrom);
+    const utama = maju.map((x, i) => x & mundur[i]);
+    if (utama.reduce((a, x) => a + x, 0) > n / 2) return utama;
+  }
+  return new Uint8Array(n).fill(1);
 }
 
 let janjiGraf: Promise<Graf> | null = null;
