@@ -7,6 +7,7 @@ const Petugas = lazy(() => import('./pages/Petugas'));
 const MutuData = lazy(() => import('./pages/MutuData'));
 const KunciBersama = lazy(() => import('./pages/KunciBersama'));
 const Analitik = lazy(() => import('./pages/Analitik'));
+const Rekap = lazy(() => import('./pages/Rekap'));
 
 const Memuat = () => (
   <div className="flex h-full items-center justify-center text-[15px] text-slate-600">
@@ -24,6 +25,7 @@ export default function App() {
           <Route path="/mutu" element={<MutuData />} />
           <Route path="/kunci" element={<KunciBersama />} />
           <Route path="/analitik" element={<Analitik />} />
+          <Route path="/rekap" element={<Rekap />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>

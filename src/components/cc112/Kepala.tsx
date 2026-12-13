@@ -11,6 +11,7 @@ const MENU: { ke: string; label: string; ikon: NamaIkon }[] = [
   { ke: '/mutu', label: 'Mutu Data', ikon: 'centang' },
   { ke: '/kunci', label: 'Kunci Bersama', ikon: 'tautan' },
   { ke: '/analitik', label: 'Analitik', ikon: 'grafik' },
+  { ke: '/rekap', label: 'Rekap', ikon: 'dokumen' },
 ];
 
 export function TombolIkon({ judul, ikon, onKlik }: { judul: string; ikon: NamaIkon; onKlik: () => void }) {
