@@ -1,0 +1,368 @@
+[
+ {
+  "id": "PT-01",
+  "nama": "Posko Terpadu Mastrip",
+  "alamat": "Jl. Bogangin No.1, Kedurus",
+  "keterangan": "",
+  "lat": -7.32467,
+  "lng": 112.70889,
+  "kelurahan_code": "35.78.01.1003",
+  "personel": 4,
+  "wilayah": {
+   "seluruh": [
+    "35.78.01.1001",
+    "35.78.01.1002",
+    "35.78.01.1003",
+    "35.78.01.1004"
+   ],
+   "sebagian": [],
+   "kolaborasi": [
+    "35.78.20.1004",
+    "35.78.04.1006",
+    "35.78.23.1002",
+    "35.78.23.1003",
+    "35.78.23.1004",
+    "35.78.18.1001",
+    "35.78.18.1006"
+   ]
+  },
+  "sumber": "Lokasi: shapefile Lokasi_Posko_Terpadu (BPBD). Personel dan wilayah layanan: paparan CC112 2026 hal. 53",
+  "label_data": "AKTUAL"
+ },
+ {
+  "id": "PT-02",
+  "nama": "Posko Terpadu Surabaya Selatan",
+  "alamat": "Jl. Dukuh Menanggal No. 1",
+  "keterangan": "Kantor Dishub Kota Surabaya",
+  "lat": -7.34352,
+  "lng": 112.72756,
+  "kelurahan_code": "35.78.22.1003",
+  "personel": 5,
+  "wilayah": {
+   "seluruh": [
+    "35.78.22.1003",
+    "35.78.22.1001",
+    "35.78.22.1004",
+    "35.78.22.1002"
+   ],
+   "sebagian": [
+    "35.78.02.1005"
+   ],
+   "kolaborasi": [
+    "35.78.23.1001",
+    "35.78.23.1004",
+    "35.78.23.1003",
+    "35.78.04.1004",
+    "35.78.04.1002",
+    "35.78.04.1001",
+    "35.78.04.1005"
+   ]
+  },
+  "sumber": "Lokasi: shapefile Lokasi_Posko_Terpadu (BPBD). Personel dan wilayah layanan: paparan CC112 2026 hal. 43",
+  "label_data": "AKTUAL"
+ },
+ {
+  "id": "PT-03",
+  "nama": "Posko Terpadu Surabaya Barat",
+  "alamat": "Jl. Raya Balongsari No. 1",
+  "keterangan": "Kantor Kecamatan Tandes",
+  "lat": -7.25921,
+  "lng": 112.67766,
+  "kelurahan_code": "35.78.14.1007",
+  "personel": 6,
+  "wilayah": {
+   "seluruh": [
+    "35.78.14.1007",
+    "35.78.14.1012",
+    "35.78.14.1006",
+    "35.78.14.1009",
+    "35.78.14.1011",
+    "35.78.14.1002",
+    "35.78.31.1003",
+    "35.78.31.1004",
+    "35.78.31.1002",
+    "35.78.31.1001",
+    "35.78.19.1001",
+    "35.78.19.1005",
+    "35.78.19.1003",
+    "35.78.19.1004",
+    "35.78.30.1002",
+    "35.78.30.1005",
+    "35.78.30.1001",
+    "35.78.30.1004"
+   ],
+   "sebagian": [],
+   "kolaborasi": [
+    "35.78.27.1001",
+    "35.78.27.1002",
+    "35.78.28.1005"
+   ]
+  },
+  "sumber": "Lokasi: shapefile Lokasi_Posko_Terpadu (BPBD). Personel dan wilayah layanan: paparan CC112 2026 hal. 35",
+  "label_data": "AKTUAL"
+ },
+ {
+  "id": "PT-04",
+  "nama": "Posko Terpadu Jemursari",
+  "alamat": "Jl. Jemursari Timur II No. 2",
+  "keterangan": "Kantor BPBD Kota Surabaya",
+  "lat": -7.32411,
+  "lng": 112.74268,
+  "kelurahan_code": "35.78.02.1004",
+  "personel": 5,
+  "wilayah": {
+   "seluruh": [
+    "35.78.24.1002",
+    "35.78.24.1001",
+    "35.78.24.1004",
+    "35.78.24.1003"
+   ],
+   "sebagian": [
+    "35.78.02.1002",
+    "35.78.02.1004",
+    "35.78.02.1003",
+    "35.78.02.1001",
+    "35.78.03.1001",
+    "35.78.03.1003"
+   ],
+   "kolaborasi": [
+    "35.78.04.1002",
+    "35.78.25.1001",
+    "35.78.25.1004",
+    "35.78.25.1003",
+    "35.78.25.1002"
+   ]
+  },
+  "sumber": "Lokasi: shapefile Lokasi_Posko_Terpadu (BPBD). Personel dan wilayah layanan: paparan CC112 2026 hal. 49",
+  "label_data": "AKTUAL"
+ },
+ {
+  "id": "PT-05",
+  "nama": "Posko Terpadu Surabaya Timur",
+  "alamat": "Jl. Arif Rahman Hakim No. 100",
+  "keterangan": "Park n Ride Arif Rahman Hakim",
+  "lat": -7.28911,
+  "lng": 112.78016,
+  "kelurahan_code": "35.78.09.1003",
+  "personel": 6,
+  "wilayah": {
+   "seluruh": [
+    "35.78.26.1005",
+    "35.78.26.1006",
+    "35.78.26.1004",
+    "35.78.26.1003",
+    "35.78.26.1002",
+    "35.78.26.1001",
+    "35.78.09.1002",
+    "35.78.09.1001",
+    "35.78.09.1003",
+    "35.78.09.1007",
+    "35.78.09.1004",
+    "35.78.09.1005",
+    "35.78.09.1006"
+   ],
+   "sebagian": [
+    "35.78.03.1006",
+    "35.78.03.1004",
+    "35.78.03.1002",
+    "35.78.03.1005",
+    "35.78.08.1005",
+    "35.78.08.1002",
+    "35.78.08.1004",
+    "35.78.08.1006"
+   ],
+   "kolaborasi": [
+    "35.78.25.1001",
+    "35.78.25.1004",
+    "35.78.25.1003",
+    "35.78.25.1002"
+   ]
+  },
+  "sumber": "Lokasi: shapefile Lokasi_Posko_Terpadu (BPBD). Personel dan wilayah layanan: paparan CC112 2026 hal. 37",
+  "label_data": "AKTUAL"
+ },
+ {
+  "id": "PT-06",
+  "nama": "Posko Terpadu Surabaya Utara",
+  "alamat": "Jl. Kasuari No. 1",
+  "keterangan": "Terminal Kasuari",
+  "lat": -7.23538,
+  "lng": 112.73611,
+  "kelurahan_code": "35.78.15.1001",
+  "personel": 5,
+  "wilayah": {
+   "seluruh": [
+    "35.78.16.1001",
+    "35.78.16.1002",
+    "35.78.16.1005",
+    "35.78.16.1004",
+    "35.78.16.1003",
+    "35.78.12.1001",
+    "35.78.12.1003",
+    "35.78.12.1002",
+    "35.78.12.1006",
+    "35.78.15.1004",
+    "35.78.15.1002",
+    "35.78.15.1001",
+    "35.78.15.1005",
+    "35.78.15.1003"
+   ],
+   "sebagian": [
+    "35.78.13.1003",
+    "35.78.13.1004",
+    "35.78.13.1005",
+    "35.78.11.1002",
+    "35.78.11.1003",
+    "35.78.11.1004"
+   ],
+   "kolaborasi": [
+    "35.78.28.1002",
+    "35.78.28.1001",
+    "35.78.28.1005"
+   ]
+  },
+  "sumber": "Lokasi: shapefile Lokasi_Posko_Terpadu (BPBD). Personel dan wilayah layanan: paparan CC112 2026 hal. 41",
+  "label_data": "AKTUAL"
+ },
+ {
+  "id": "PT-07",
+  "nama": "Posko Terpadu Kedung Cowek",
+  "alamat": "Jl. Kedung Cowek No. 348",
+  "keterangan": "Kantor Kecamatan Kenjeran",
+  "lat": -7.22696,
+  "lng": 112.77569,
+  "kelurahan_code": "35.78.17.1001",
+  "personel": 4,
+  "wilayah": {
+   "seluruh": [
+    "35.78.29.1004",
+    "35.78.29.1001",
+    "35.78.29.1003",
+    "35.78.29.1005",
+    "35.78.17.1003",
+    "35.78.17.1002",
+    "35.78.17.1004",
+    "35.78.17.1001"
+   ],
+   "sebagian": [
+    "35.78.10.1005",
+    "35.78.10.1003",
+    "35.78.10.1008",
+    "35.78.10.1007"
+   ],
+   "kolaborasi": [
+    "35.78.26.1005"
+   ]
+  },
+  "sumber": "Lokasi: shapefile Lokasi_Posko_Terpadu (BPBD). Personel dan wilayah layanan: paparan CC112 2026 hal. 47",
+  "label_data": "AKTUAL"
+ },
+ {
+  "id": "PT-08",
+  "nama": "Posko Terpadu Dukuh Pakis",
+  "alamat": "Jl. Mayjend Sungkono No. 122",
+  "keterangan": "Park n Ride Mayjend Sungkono",
+  "lat": -7.29061,
+  "lng": 112.71481,
+  "kelurahan_code": "35.78.06.1006",
+  "personel": 5,
+  "wilayah": {
+   "seluruh": [
+    "35.78.06.1003",
+    "35.78.06.1005",
+    "35.78.06.1006",
+    "35.78.06.1001",
+    "35.78.06.1004",
+    "35.78.06.1002",
+    "35.78.21.1002",
+    "35.78.21.1001",
+    "35.78.21.1003",
+    "35.78.21.1004"
+   ],
+   "sebagian": [],
+   "kolaborasi": [
+    "35.78.27.1004",
+    "35.78.27.1003",
+    "35.78.27.1006",
+    "35.78.27.1005",
+    "35.78.27.1001",
+    "35.78.05.1002",
+    "35.78.04.1005",
+    "35.78.04.1006"
+   ]
+  },
+  "sumber": "Lokasi: shapefile Lokasi_Posko_Terpadu (BPBD). Personel dan wilayah layanan: paparan CC112 2026 hal. 45",
+  "label_data": "AKTUAL"
+ },
+ {
+  "id": "PT-09",
+  "nama": "Posko Terpadu Wiyung",
+  "alamat": "Jl. Raya Wiyung",
+  "keterangan": "PMK Wiyung",
+  "lat": -7.31424,
+  "lng": 112.69578,
+  "kelurahan_code": "35.78.20.1001",
+  "personel": 4,
+  "wilayah": {
+   "seluruh": [
+    "35.78.20.1003",
+    "35.78.20.1001",
+    "35.78.20.1002",
+    "35.78.20.1004"
+   ],
+   "sebagian": [],
+   "kolaborasi": [
+    "35.78.18.1001",
+    "35.78.18.1002",
+    "35.78.18.1003",
+    "35.78.18.1004",
+    "35.78.18.1005",
+    "35.78.18.1006",
+    "35.78.27.1004"
+   ]
+  },
+  "sumber": "Lokasi: shapefile Lokasi_Posko_Terpadu (BPBD). Personel dan wilayah layanan: paparan CC112 2026 hal. 51",
+  "label_data": "AKTUAL"
+ },
+ {
+  "id": "PT-10",
+  "nama": "Posko Terpadu Surabaya Pusat",
+  "alamat": "Jl. Simpang Dukuh - Jl. Genteng Besar",
+  "keterangan": "",
+  "lat": -7.259487,
+  "lng": 112.742396,
+  "kelurahan_code": "35.78.07.1002",
+  "personel": 6,
+  "wilayah": {
+   "seluruh": [
+    "35.78.07.1001",
+    "35.78.07.1002",
+    "35.78.07.1003",
+    "35.78.07.1004",
+    "35.78.07.1005"
+   ],
+   "sebagian": [
+    "35.78.10.1006",
+    "35.78.10.1004",
+    "35.78.10.1001",
+    "35.78.10.1002",
+    "35.78.11.1005",
+    "35.78.11.1001",
+    "35.78.13.1001",
+    "35.78.13.1002",
+    "35.78.08.1001",
+    "35.78.08.1003",
+    "35.78.04.1003"
+   ],
+   "kolaborasi": [
+    "35.78.05.1002",
+    "35.78.05.1003",
+    "35.78.05.1004",
+    "35.78.05.1001",
+    "35.78.05.1005"
+   ]
+  },
+  "sumber": "Lokasi: shapefile Lokasi_Posko_Terpadu (BPBD). Personel dan wilayah layanan: paparan CC112 2026 hal. 39",
+  "label_data": "AKTUAL"
+ }
+]

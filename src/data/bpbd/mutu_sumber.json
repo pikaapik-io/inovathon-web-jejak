@@ -1,0 +1,59 @@
+{
+ "rumah_pompa": {
+  "nama": "Data Rumah Pompa Tahun 2025",
+  "baris": 996,
+  "temuan": [
+   {
+    "aturan": "Kelengkapan",
+    "jumlah": 913,
+    "pesan": "baris tanpa nama atau tanpa titik"
+   },
+   {
+    "aturan": "Konsistensi",
+    "jumlah": 52,
+    "pesan": "kolom LOKASI_MAP berisi tautan Google Maps, sisanya teks nama tempat (dua format dalam satu kolom)"
+   },
+   {
+    "aturan": "Keunikan",
+    "jumlah": 0,
+    "pesan": "titik dengan koordinat sama persis dengan rumah pompa lain"
+   },
+   {
+    "aturan": "Keunikan",
+    "jumlah": 0,
+    "pesan": "nama rumah pompa dipakai lebih dari sekali"
+   },
+   {
+    "aturan": "Akurasi",
+    "jumlah": 1,
+    "pesan": "titik di luar batas Kota Surabaya"
+   },
+   {
+    "aturan": "Keterlacakan",
+    "jumlah": 83,
+    "pesan": "belum ada kapasitas (m3/detik), jumlah pompa, dan sensor muka air; muka air di JEJAK masih CONTOH"
+   }
+  ]
+ },
+ "peralatan": {
+  "nama": "Daftar Peralatan BPBD (Darlog)",
+  "baris": 132,
+  "temuan": [
+   {
+    "aturan": "Konsistensi",
+    "jumlah": 1,
+    "pesan": "kolom Jumlah berisi teks seperti \"50+50\", bukan angka"
+   },
+   {
+    "aturan": "Konsistensi",
+    "jumlah": 5,
+    "pesan": "kolom Kondisi menggabungkan jumlah baik dan rusak dalam teks (\"Baik 2 Rusak 3\")"
+   },
+   {
+    "aturan": "Keterlacakan",
+    "jumlah": 132,
+    "pesan": "tidak ada kolom lokasi penyimpanan (posko/gudang) dan kode aset"
+   }
+  ]
+ }
+}

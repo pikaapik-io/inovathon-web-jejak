@@ -1,0 +1,110 @@
+{
+ "sumber": "Lokasi pos pemadam: OpenStreetMap (ODbL) diunduh 2026-12-10, belum dicek DPKP",
+ "label_data": "CONTOH",
+ "pos": [
+  {
+   "id": "DK-01",
+   "nama": "Pos Pembantu Pemadam Kebakaran",
+   "lat": -7.340445,
+   "lng": 112.666022,
+   "kelurahan_code": "35.78.01.1004",
+   "osm_ref": "way/457996476"
+  },
+  {
+   "id": "DK-02",
+   "nama": "Dinas Kebakaran UPTD 3 Surabaya",
+   "lat": -7.336707,
+   "lng": 112.754071,
+   "kelurahan_code": "35.78.24.1001",
+   "osm_ref": "way/451504869"
+  },
+  {
+   "id": "DK-03",
+   "nama": "Posko Pemadam Kebakaran",
+   "lat": -7.303573,
+   "lng": 112.632906,
+   "kelurahan_code": "35.78.18.1003",
+   "osm_ref": "way/452387333"
+  },
+  {
+   "id": "DK-04",
+   "nama": "Pemadam Kebakaran Surabaya IV",
+   "lat": -7.314281,
+   "lng": 112.695842,
+   "kelurahan_code": "35.78.20.1001",
+   "osm_ref": "way/452582470"
+  },
+  {
+   "id": "DK-05",
+   "nama": "Dinas Kebakaran Pos Jambangan",
+   "lat": -7.322084,
+   "lng": 112.713754,
+   "kelurahan_code": "35.78.23.1001",
+   "osm_ref": "way/451291149"
+  },
+  {
+   "id": "DK-06",
+   "nama": "Pemadam Kebakaran Pakuwon Indah",
+   "lat": -7.294411,
+   "lng": 112.671408,
+   "kelurahan_code": "35.78.18.1005",
+   "osm_ref": "way/1576065391"
+  },
+  {
+   "id": "DK-07",
+   "nama": "Dinas Pemadam Kebakaran Kandangan",
+   "lat": -7.252277,
+   "lng": 112.653195,
+   "kelurahan_code": "35.78.19.1001",
+   "osm_ref": "way/459270806"
+  },
+  {
+   "id": "DK-08",
+   "nama": "Dinas Pemadam Kebakaran UPTD Surabaya V Pos Pakal",
+   "lat": -7.240293,
+   "lng": 112.62541,
+   "kelurahan_code": "35.78.30.1002",
+   "osm_ref": "way/460507505"
+  },
+  {
+   "id": "DK-09",
+   "nama": "Dinas Pemadam Kebakaran Pos Kali Rungkut",
+   "lat": -7.322148,
+   "lng": 112.769998,
+   "kelurahan_code": "35.78.03.1001",
+   "osm_ref": "way/467117596"
+  },
+  {
+   "id": "DK-10",
+   "nama": "Pos Pembantu Pemadam Kebakaran Kota Surabaya",
+   "lat": -7.295276,
+   "lng": 112.801729,
+   "kelurahan_code": "35.78.09.1001",
+   "osm_ref": "way/449809850"
+  },
+  {
+   "id": "DK-11",
+   "nama": "Dinas Kebakaran Kota Surabaya",
+   "lat": -7.245004,
+   "lng": 112.736359,
+   "kelurahan_code": "35.78.13.1002",
+   "osm_ref": "way/487570882"
+  },
+  {
+   "id": "DK-12",
+   "nama": "Dinas Kebakaran UPTD II Surabaya Utara Tambak Rejo",
+   "lat": -7.243063,
+   "lng": 112.759729,
+   "kelurahan_code": "35.78.11.1005",
+   "osm_ref": "way/451981973"
+  },
+  {
+   "id": "DK-13",
+   "nama": "Pemadam Kebakaran Kecamatan Bulak",
+   "lat": -7.231831,
+   "lng": 112.785459,
+   "kelurahan_code": "35.78.29.1003",
+   "osm_ref": "way/449150188"
+  }
+ ]
+}

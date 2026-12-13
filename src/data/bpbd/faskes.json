@@ -1,0 +1,1136 @@
+{
+ "sumber": "Lokasi: OpenStreetMap (ODbL) diunduh 2026-12-10. Status 24 jam puskesmas: paparan CC112 2026 hal. 56",
+ "label_data": "CONTOH",
+ "faskes": [
+  {
+   "id": "FK-001",
+   "nama": "Puskesmas siwalankerto",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": true,
+   "lat": -7.34039,
+   "lng": 112.736395,
+   "kelurahan_code": "35.78.02.1005",
+   "osm_ref": "node/4676089689"
+  },
+  {
+   "id": "FK-002",
+   "nama": "RS Katolik Vincentius A Poli",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.291207,
+   "lng": 112.736261,
+   "kelurahan_code": "35.78.04.1005",
+   "osm_ref": "node/12292717236"
+  },
+  {
+   "id": "FK-003",
+   "nama": "Puskesmas Bangkingan",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.324901,
+   "lng": 112.656109,
+   "kelurahan_code": "35.78.18.1001",
+   "osm_ref": "way/456282385"
+  },
+  {
+   "id": "FK-004",
+   "nama": "Puskesmas Balas Klumprik",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.331486,
+   "lng": 112.690039,
+   "kelurahan_code": "35.78.20.1004",
+   "osm_ref": "way/452582731"
+  },
+  {
+   "id": "FK-005",
+   "nama": "Puskesmas Gayungan",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.338102,
+   "lng": 112.718697,
+   "kelurahan_code": "35.78.22.1001",
+   "osm_ref": "way/455255075"
+  },
+  {
+   "id": "FK-006",
+   "nama": "Puskesmas Pagesangan",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.333836,
+   "lng": 112.710235,
+   "kelurahan_code": "35.78.23.1004",
+   "osm_ref": "way/451303182"
+  },
+  {
+   "id": "FK-007",
+   "nama": "Puskesmas Kebonsari",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": true,
+   "lat": -7.328401,
+   "lng": 112.714446,
+   "kelurahan_code": "35.78.23.1003",
+   "osm_ref": "way/138697830"
+  },
+  {
+   "id": "FK-008",
+   "nama": "Rumah Sakit Bhayangkara HS Samsoeri Mertojoso",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.324305,
+   "lng": 112.730298,
+   "kelurahan_code": "35.78.22.1004",
+   "osm_ref": "way/465330021"
+  },
+  {
+   "id": "FK-009",
+   "nama": "Puskesmas Jemursari",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.3261,
+   "lng": 112.739963,
+   "kelurahan_code": "35.78.02.1004",
+   "osm_ref": "way/467879001"
+  },
+  {
+   "id": "FK-010",
+   "nama": "Rumah Sakit Royal Surabaya",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.328807,
+   "lng": 112.750928,
+   "kelurahan_code": "35.78.24.1002",
+   "osm_ref": "way/461269463"
+  },
+  {
+   "id": "FK-011",
+   "nama": "RSUD Eka Candrarini",
+   "jenis": "RSUD",
+   "buka_24jam": true,
+   "lat": -7.327274,
+   "lng": 112.783839,
+   "kelurahan_code": "35.78.03.1001",
+   "osm_ref": "way/460664800"
+  },
+  {
+   "id": "FK-012",
+   "nama": "Puskesmas Medokan Ayu",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": true,
+   "lat": -7.324024,
+   "lng": 112.794991,
+   "kelurahan_code": "35.78.03.1006",
+   "osm_ref": "way/468612480"
+  },
+  {
+   "id": "FK-013",
+   "nama": "Rumah Sakit Islam Darus Syifa'",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.235349,
+   "lng": 112.612542,
+   "kelurahan_code": "35.78.30.1005",
+   "osm_ref": "way/468637726"
+  },
+  {
+   "id": "FK-014",
+   "nama": "Puskesmas Jeruk",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.305447,
+   "lng": 112.63838,
+   "kelurahan_code": "35.78.18.1002",
+   "osm_ref": "way/452577221"
+  },
+  {
+   "id": "FK-015",
+   "nama": "Puskesmas Lidah Kulon",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.306649,
+   "lng": 112.661446,
+   "kelurahan_code": "35.78.18.1004",
+   "osm_ref": "way/453631141"
+  },
+  {
+   "id": "FK-016",
+   "nama": "RS Orthopedi & Traumatologi",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.299432,
+   "lng": 112.662064,
+   "kelurahan_code": "35.78.18.1004",
+   "osm_ref": "way/453637971"
+  },
+  {
+   "id": "FK-017",
+   "nama": "Ciputra Hospital",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.280854,
+   "lng": 112.634563,
+   "kelurahan_code": "35.78.31.1002",
+   "osm_ref": "way/344100866"
+  },
+  {
+   "id": "FK-018",
+   "nama": "Puskesmas Made",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.277327,
+   "lng": 112.637028,
+   "kelurahan_code": "35.78.31.1002",
+   "osm_ref": "way/453248827"
+  },
+  {
+   "id": "FK-019",
+   "nama": "Rumah Sakit Lombok Dua dua",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.284569,
+   "lng": 112.669523,
+   "kelurahan_code": "35.78.31.1004",
+   "osm_ref": "way/454131833"
+  },
+  {
+   "id": "FK-020",
+   "nama": "Puskesmas Lontar",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.285064,
+   "lng": 112.662733,
+   "kelurahan_code": "35.78.31.1004",
+   "osm_ref": "way/454131831"
+  },
+  {
+   "id": "FK-021",
+   "nama": "Rumah Sakit Wiyung Sejahtera",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.311245,
+   "lng": 112.687919,
+   "kelurahan_code": "35.78.20.1003",
+   "osm_ref": "way/456740299"
+  },
+  {
+   "id": "FK-022",
+   "nama": "Rumah Sakit Wijaya",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.313098,
+   "lng": 112.691702,
+   "kelurahan_code": "35.78.20.1001",
+   "osm_ref": "way/455658137"
+  },
+  {
+   "id": "FK-023",
+   "nama": "National Hospital",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.299342,
+   "lng": 112.676384,
+   "kelurahan_code": "35.78.20.1003",
+   "osm_ref": "way/446537097"
+  },
+  {
+   "id": "FK-024",
+   "nama": "Puskesmas Kedurus",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": true,
+   "lat": -7.319755,
+   "lng": 112.709395,
+   "kelurahan_code": "35.78.01.1003",
+   "osm_ref": "way/453890813"
+  },
+  {
+   "id": "FK-025",
+   "nama": "Rs Marinir Ewa Pangalila",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.304675,
+   "lng": 112.708445,
+   "kelurahan_code": "35.78.21.1003",
+   "osm_ref": "way/456713946"
+  },
+  {
+   "id": "FK-026",
+   "nama": "Rumah Sakit Marinir Ewa Panggalila",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.303734,
+   "lng": 112.708188,
+   "kelurahan_code": "35.78.21.1003",
+   "osm_ref": "way/459481999"
+  },
+  {
+   "id": "FK-027",
+   "nama": "Rumah Sakit Marien",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.275651,
+   "lng": 112.679649,
+   "kelurahan_code": "35.78.31.1004",
+   "osm_ref": "way/454129371"
+  },
+  {
+   "id": "FK-028",
+   "nama": "Puskesmas Dukuh Kupang",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": true,
+   "lat": -7.283233,
+   "lng": 112.71227,
+   "kelurahan_code": "35.78.21.1002",
+   "osm_ref": "way/459976960"
+  },
+  {
+   "id": "FK-029",
+   "nama": "Puskesmas Banyu Urip",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": true,
+   "lat": -7.271443,
+   "lng": 112.720078,
+   "kelurahan_code": "35.78.06.1003",
+   "osm_ref": "way/456494281"
+  },
+  {
+   "id": "FK-030",
+   "nama": "RSUD Bhakti Dharma Husada",
+   "jenis": "RSUD",
+   "buka_24jam": true,
+   "lat": -7.255852,
+   "lng": 112.636114,
+   "kelurahan_code": "35.78.19.1003",
+   "osm_ref": "way/465127627"
+  },
+  {
+   "id": "FK-031",
+   "nama": "UPTD Puskesmas Sememi",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": true,
+   "lat": -7.24835,
+   "lng": 112.635471,
+   "kelurahan_code": "35.78.19.1003",
+   "osm_ref": "way/451490133"
+  },
+  {
+   "id": "FK-032",
+   "nama": "RSU Bunda Surabaya",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.251733,
+   "lng": 112.650431,
+   "kelurahan_code": "35.78.19.1001",
+   "osm_ref": "way/458235183"
+  },
+  {
+   "id": "FK-033",
+   "nama": "Puskesmas Balongsari",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": true,
+   "lat": -7.259211,
+   "lng": 112.678319,
+   "kelurahan_code": "35.78.14.1007",
+   "osm_ref": "way/461272773"
+  },
+  {
+   "id": "FK-034",
+   "nama": "Rumah Sakit Mitra Keluarga",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.266682,
+   "lng": 112.691258,
+   "kelurahan_code": "35.78.27.1002",
+   "osm_ref": "way/451670191"
+  },
+  {
+   "id": "FK-035",
+   "nama": "Puskesmas Tanjungsari",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": true,
+   "lat": -7.259501,
+   "lng": 112.689266,
+   "kelurahan_code": "35.78.27.1002",
+   "osm_ref": "way/463796371"
+  },
+  {
+   "id": "FK-036",
+   "nama": "Rumah Sakit Muji Rahayu",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.257006,
+   "lng": 112.670871,
+   "kelurahan_code": "35.78.14.1011",
+   "osm_ref": "way/462702755"
+  },
+  {
+   "id": "FK-037",
+   "nama": "Puskesmas Simomulyo",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": true,
+   "lat": -7.26246,
+   "lng": 112.712009,
+   "kelurahan_code": "35.78.27.1005",
+   "osm_ref": "way/459525939"
+  },
+  {
+   "id": "FK-038",
+   "nama": "Puskesmas Asem Rowo",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.251861,
+   "lng": 112.714562,
+   "kelurahan_code": "35.78.28.1001",
+   "osm_ref": "way/453940511"
+  },
+  {
+   "id": "FK-039",
+   "nama": "Puskesmas Tembok Dukuh",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.254527,
+   "lng": 112.719213,
+   "kelurahan_code": "35.78.13.1005",
+   "osm_ref": "way/453915896"
+  },
+  {
+   "id": "FK-040",
+   "nama": "Puskesmas Dupak",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": true,
+   "lat": -7.239352,
+   "lng": 112.717265,
+   "kelurahan_code": "35.78.15.1004",
+   "osm_ref": "way/455426806"
+  },
+  {
+   "id": "FK-041",
+   "nama": "Puskesmas Moro Krembangab",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.234784,
+   "lng": 112.712438,
+   "kelurahan_code": "35.78.15.1005",
+   "osm_ref": "way/455447410"
+  },
+  {
+   "id": "FK-042",
+   "nama": "RSU Bhakti Rahayu",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.312013,
+   "lng": 112.722956,
+   "kelurahan_code": "35.78.22.1004",
+   "osm_ref": "way/464048633"
+  },
+  {
+   "id": "FK-043",
+   "nama": "Rumah Sakit Islam Jemursari Surabaya",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.322521,
+   "lng": 112.739893,
+   "kelurahan_code": "35.78.02.1004",
+   "osm_ref": "way/470106207"
+  },
+  {
+   "id": "FK-044",
+   "nama": "Rumah Sakit Angkatan Laut Dr. Ramelan",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.309655,
+   "lng": 112.738513,
+   "kelurahan_code": "35.78.04.1002",
+   "osm_ref": "way/446524876"
+  },
+  {
+   "id": "FK-045",
+   "nama": "RS Kodam Brawijaya",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.297217,
+   "lng": 112.722812,
+   "kelurahan_code": "35.78.04.1006",
+   "osm_ref": "way/451857624"
+  },
+  {
+   "id": "FK-046",
+   "nama": "Rumah Sakit Islam Surabaya",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.306316,
+   "lng": 112.734857,
+   "kelurahan_code": "35.78.04.1001",
+   "osm_ref": "way/462704784"
+  },
+  {
+   "id": "FK-047",
+   "nama": "Puskesmas Wonokromo",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.303177,
+   "lng": 112.730392,
+   "kelurahan_code": "35.78.04.1001",
+   "osm_ref": "way/451850988"
+  },
+  {
+   "id": "FK-048",
+   "nama": "Puskesmas Jagir",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": true,
+   "lat": -7.305617,
+   "lng": 112.737733,
+   "kelurahan_code": "35.78.04.1002",
+   "osm_ref": "way/405810167"
+  },
+  {
+   "id": "FK-049",
+   "nama": "Puskesmas Tenggilis",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": true,
+   "lat": -7.322364,
+   "lng": 112.762109,
+   "kelurahan_code": "35.78.03.1001",
+   "osm_ref": "way/467117588"
+  },
+  {
+   "id": "FK-050",
+   "nama": "Puskesmas Kalirungkut",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.322216,
+   "lng": 112.770763,
+   "kelurahan_code": "35.78.03.1001",
+   "osm_ref": "way/467117595"
+  },
+  {
+   "id": "FK-051",
+   "nama": "Rumah Sakit Universitas Surabaya",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.314081,
+   "lng": 112.766215,
+   "kelurahan_code": "35.78.24.1004",
+   "osm_ref": "way/1189920586"
+  },
+  {
+   "id": "FK-052",
+   "nama": "Puskesmas Sidosermo",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.307331,
+   "lng": 112.755676,
+   "kelurahan_code": "35.78.02.1001",
+   "osm_ref": "way/458010414"
+  },
+  {
+   "id": "FK-053",
+   "nama": "RS Premier Surabaya",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.304857,
+   "lng": 112.765415,
+   "kelurahan_code": "35.78.09.1005",
+   "osm_ref": "way/921951024"
+  },
+  {
+   "id": "FK-054",
+   "nama": "Mayapada Hospital",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.291964,
+   "lng": 112.72767,
+   "kelurahan_code": "35.78.06.1006",
+   "osm_ref": "way/985433940"
+  },
+  {
+   "id": "FK-055",
+   "nama": "Rumah Sakit Katolik St. Vincentius A Paulo (RKZ)",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.29189,
+   "lng": 112.73538,
+   "kelurahan_code": "35.78.04.1005",
+   "osm_ref": "way/376494209"
+  },
+  {
+   "id": "FK-056",
+   "nama": "RSAU SOEMITRO",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.291535,
+   "lng": 112.740961,
+   "kelurahan_code": "35.78.04.1005",
+   "osm_ref": "way/465117740"
+  },
+  {
+   "id": "FK-057",
+   "nama": "Rumah Sakit Surabaya Medical Center",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.288954,
+   "lng": 112.741385,
+   "kelurahan_code": "35.78.05.1004",
+   "osm_ref": "way/447615916"
+  },
+  {
+   "id": "FK-058",
+   "nama": "Rumah Sakit William Booth Surabaya",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.291202,
+   "lng": 112.737272,
+   "kelurahan_code": "35.78.04.1005",
+   "osm_ref": "way/464630285"
+  },
+  {
+   "id": "FK-059",
+   "nama": "Rumah Sakit Darmo",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.287413,
+   "lng": 112.738265,
+   "kelurahan_code": "35.78.05.1002",
+   "osm_ref": "way/280299555"
+  },
+  {
+   "id": "FK-060",
+   "nama": "Puskesmas Putat Jaya",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.281409,
+   "lng": 112.722354,
+   "kelurahan_code": "35.78.06.1004",
+   "osm_ref": "way/454826209"
+  },
+  {
+   "id": "FK-061",
+   "nama": "Puskesmas Pakis",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": true,
+   "lat": -7.281756,
+   "lng": 112.728481,
+   "kelurahan_code": "35.78.06.1006",
+   "osm_ref": "way/451512482"
+  },
+  {
+   "id": "FK-062",
+   "nama": "Puskesmas Dr. Soetomo",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.277351,
+   "lng": 112.734103,
+   "kelurahan_code": "35.78.05.1002",
+   "osm_ref": "way/451286578"
+  },
+  {
+   "id": "FK-063",
+   "nama": "Puskesmas Ngagel Rejo",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.292964,
+   "lng": 112.748836,
+   "kelurahan_code": "35.78.04.1004",
+   "osm_ref": "way/450914332"
+  },
+  {
+   "id": "FK-064",
+   "nama": "Puskesmas Pucang Sewu",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.286635,
+   "lng": 112.755504,
+   "kelurahan_code": "35.78.08.1006",
+   "osm_ref": "way/449648357"
+  },
+  {
+   "id": "FK-065",
+   "nama": "Puskesmas Menur",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.296873,
+   "lng": 112.764347,
+   "kelurahan_code": "35.78.09.1004",
+   "osm_ref": "way/447352159"
+  },
+  {
+   "id": "FK-066",
+   "nama": "RS Manyar Medical Centre",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.289985,
+   "lng": 112.763563,
+   "kelurahan_code": "35.78.09.1004",
+   "osm_ref": "way/448114210"
+  },
+  {
+   "id": "FK-067",
+   "nama": "Rumah Sakit Pura Raharja",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.283108,
+   "lng": 112.752876,
+   "kelurahan_code": "35.78.08.1004",
+   "osm_ref": "way/449903849"
+  },
+  {
+   "id": "FK-068",
+   "nama": "Rumah Sakit Gotong Royong",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.30755,
+   "lng": 112.787531,
+   "kelurahan_code": "35.78.09.1007",
+   "osm_ref": "way/450968413"
+  },
+  {
+   "id": "FK-069",
+   "nama": "Puskesmas Klampis Ngasem",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.289156,
+   "lng": 112.77849,
+   "kelurahan_code": "35.78.09.1003",
+   "osm_ref": "way/448116483"
+  },
+  {
+   "id": "FK-070",
+   "nama": "Rumah Sakit Onkologi",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.290898,
+   "lng": 112.789287,
+   "kelurahan_code": "35.78.09.1001",
+   "osm_ref": "way/121862400"
+  },
+  {
+   "id": "FK-071",
+   "nama": "RSUD Haji Provinsi Jawa Timur",
+   "jenis": "RSUD",
+   "buka_24jam": true,
+   "lat": -7.282813,
+   "lng": 112.779829,
+   "kelurahan_code": "35.78.09.1003",
+   "osm_ref": "way/194433170"
+  },
+  {
+   "id": "FK-072",
+   "nama": "Puskesmas Keputih",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": true,
+   "lat": -7.294027,
+   "lng": 112.801879,
+   "kelurahan_code": "35.78.09.1001",
+   "osm_ref": "way/447334127"
+  },
+  {
+   "id": "FK-073",
+   "nama": "Puskesmas Sawahan",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.265581,
+   "lng": 112.72775,
+   "kelurahan_code": "35.78.06.1002",
+   "osm_ref": "way/458445205"
+  },
+  {
+   "id": "FK-074",
+   "nama": "Puskesmas Ketabang",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.258058,
+   "lng": 112.746832,
+   "kelurahan_code": "35.78.07.1004",
+   "osm_ref": "way/449166441"
+  },
+  {
+   "id": "FK-075",
+   "nama": "Puskesmas Kedungdoro",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.263702,
+   "lng": 112.738242,
+   "kelurahan_code": "35.78.05.1003",
+   "osm_ref": "way/448067612"
+  },
+  {
+   "id": "FK-076",
+   "nama": "Puskesmas Gundih",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.247245,
+   "lng": 112.72539,
+   "kelurahan_code": "35.78.13.1003",
+   "osm_ref": "way/454147499"
+  },
+  {
+   "id": "FK-077",
+   "nama": "Puskesmas Peneleh",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.252294,
+   "lng": 112.740834,
+   "kelurahan_code": "35.78.07.1005",
+   "osm_ref": "way/451486454"
+  },
+  {
+   "id": "FK-078",
+   "nama": "Rumah Sakit Adi Husada Undaan Wetan",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.25148,
+   "lng": 112.745847,
+   "kelurahan_code": "35.78.07.1004",
+   "osm_ref": "way/449621808"
+  },
+  {
+   "id": "FK-079",
+   "nama": "RS DKT Gubeng Pojok",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.265186,
+   "lng": 112.751651,
+   "kelurahan_code": "35.78.10.1006",
+   "osm_ref": "way/447609697"
+  },
+  {
+   "id": "FK-080",
+   "nama": "RSUD Dr. Soetomo",
+   "jenis": "RSUD",
+   "buka_24jam": true,
+   "lat": -7.268218,
+   "lng": 112.758303,
+   "kelurahan_code": "35.78.08.1003",
+   "osm_ref": "way/464566820"
+  },
+  {
+   "id": "FK-081",
+   "nama": "Rumah Sakit Spesialis Husada Utama",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.264831,
+   "lng": 112.756191,
+   "kelurahan_code": "35.78.10.1006",
+   "osm_ref": "way/449624602"
+  },
+  {
+   "id": "FK-082",
+   "nama": "Klinik Satelit RS Islam Surabaya",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.262418,
+   "lng": 112.761909,
+   "kelurahan_code": "35.78.10.1004",
+   "osm_ref": "way/448098012"
+  },
+  {
+   "id": "FK-083",
+   "nama": "Waron Hospital",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.26401,
+   "lng": 112.771329,
+   "kelurahan_code": "35.78.08.1002",
+   "osm_ref": "way/467861431"
+  },
+  {
+   "id": "FK-084",
+   "nama": "Puskesmas Tambak Rejo",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.248461,
+   "lng": 112.755554,
+   "kelurahan_code": "35.78.11.1005",
+   "osm_ref": "way/448252098"
+  },
+  {
+   "id": "FK-085",
+   "nama": "RSUD Dr.M.Soewandhie",
+   "jenis": "RSUD",
+   "buka_24jam": true,
+   "lat": -7.245971,
+   "lng": 112.757987,
+   "kelurahan_code": "35.78.11.1005",
+   "osm_ref": "way/450927051"
+  },
+  {
+   "id": "FK-086",
+   "nama": "Puskesmas Pacar Keling",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.25716,
+   "lng": 112.762685,
+   "kelurahan_code": "35.78.10.1006",
+   "osm_ref": "way/449624588"
+  },
+  {
+   "id": "FK-087",
+   "nama": "Puskesmas Rangkah",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.246308,
+   "lng": 112.767227,
+   "kelurahan_code": "35.78.10.1005",
+   "osm_ref": "way/448232177"
+  },
+  {
+   "id": "FK-088",
+   "nama": "Puskesmas",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.24916,
+   "lng": 112.76505,
+   "kelurahan_code": "35.78.10.1005",
+   "osm_ref": "way/448475017"
+  },
+  {
+   "id": "FK-089",
+   "nama": "Rumah Sakit UPT Vertikal Surabaya",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.240723,
+   "lng": 112.731098,
+   "kelurahan_code": "35.78.15.1002",
+   "osm_ref": "way/457123400"
+  },
+  {
+   "id": "FK-090",
+   "nama": "Puskesmas Krembangan Selatan",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": true,
+   "lat": -7.233072,
+   "lng": 112.731234,
+   "kelurahan_code": "35.78.15.1001",
+   "osm_ref": "way/450956834"
+  },
+  {
+   "id": "FK-091",
+   "nama": "Rumah Sakit Al Irsyad",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.228143,
+   "lng": 112.741122,
+   "kelurahan_code": "35.78.12.1002",
+   "osm_ref": "way/452200878"
+  },
+  {
+   "id": "FK-092",
+   "nama": "Rumah Sakit PKU Muhammadiyah Surabaya",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.229925,
+   "lng": 112.741213,
+   "kelurahan_code": "35.78.12.1002",
+   "osm_ref": "way/452600945"
+  },
+  {
+   "id": "FK-093",
+   "nama": "Puskesmas Sidotopo",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.230346,
+   "lng": 112.745902,
+   "kelurahan_code": "35.78.11.1004",
+   "osm_ref": "way/450538654"
+  },
+  {
+   "id": "FK-094",
+   "nama": "Puskesmas Perak Timur",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.222732,
+   "lng": 112.735462,
+   "kelurahan_code": "",
+   "osm_ref": "way/451832547"
+  },
+  {
+   "id": "FK-095",
+   "nama": "Rumah Sakit Paru",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.224039,
+   "lng": 112.746475,
+   "kelurahan_code": "35.78.16.1002",
+   "osm_ref": "way/452601170"
+  },
+  {
+   "id": "FK-096",
+   "nama": "Puskesmas Sawah Pulo",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.222812,
+   "lng": 112.744675,
+   "kelurahan_code": "35.78.16.1004",
+   "osm_ref": "way/453934622"
+  },
+  {
+   "id": "FK-097",
+   "nama": "Puskesmas Pegirian",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.224643,
+   "lng": 112.746915,
+   "kelurahan_code": "35.78.16.1002",
+   "osm_ref": "way/454803509"
+  },
+  {
+   "id": "FK-098",
+   "nama": "Rumah Sakit Adi Husada Kapasan",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.242679,
+   "lng": 112.751902,
+   "kelurahan_code": "35.78.11.1002",
+   "osm_ref": "way/447610406"
+  },
+  {
+   "id": "FK-099",
+   "nama": "Puskesmas Simolawang",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.234869,
+   "lng": 112.75105,
+   "kelurahan_code": "35.78.11.1004",
+   "osm_ref": "way/449818017"
+  },
+  {
+   "id": "FK-100",
+   "nama": "Puskesmas Gading",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.242491,
+   "lng": 112.764034,
+   "kelurahan_code": "35.78.10.1007",
+   "osm_ref": "way/448591841"
+  },
+  {
+   "id": "FK-101",
+   "nama": "Puskesmas Wonokusumo",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.219618,
+   "lng": 112.752566,
+   "kelurahan_code": "35.78.16.1003",
+   "osm_ref": "way/451296786"
+  },
+  {
+   "id": "FK-102",
+   "nama": "Puskesmas Sidotopo Wetan",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": true,
+   "lat": -7.226592,
+   "lng": 112.763503,
+   "kelurahan_code": "35.78.17.1002",
+   "osm_ref": "way/452173174"
+  },
+  {
+   "id": "FK-103",
+   "nama": "Rumah Sakit Universitas Airlangga",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.26973,
+   "lng": 112.784979,
+   "kelurahan_code": "35.78.26.1001",
+   "osm_ref": "way/257897278"
+  },
+  {
+   "id": "FK-104",
+   "nama": "Rumah Sakit Khusus Infeksi",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.269929,
+   "lng": 112.786326,
+   "kelurahan_code": "35.78.26.1001",
+   "osm_ref": "way/320182744"
+  },
+  {
+   "id": "FK-105",
+   "nama": "Puskesmas Mulyorejo",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": true,
+   "lat": -7.260722,
+   "lng": 112.784748,
+   "kelurahan_code": "35.78.26.1001",
+   "osm_ref": "way/449476756"
+  },
+  {
+   "id": "FK-106",
+   "nama": "Puskesmas Kalijudan",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.257396,
+   "lng": 112.778014,
+   "kelurahan_code": "35.78.26.1006",
+   "osm_ref": "way/448112707"
+  },
+  {
+   "id": "FK-107",
+   "nama": "Rumah Sakit Mitra Keluarga Kenjeran",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.251387,
+   "lng": 112.785009,
+   "kelurahan_code": "35.78.26.1006",
+   "osm_ref": "way/784664351"
+  },
+  {
+   "id": "FK-108",
+   "nama": "Puskesmas Kenjeran",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.241111,
+   "lng": 112.795279,
+   "kelurahan_code": "35.78.29.1003",
+   "osm_ref": "way/448294353"
+  },
+  {
+   "id": "FK-109",
+   "nama": "Puskesmas Tanah Kali Kedinding",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": true,
+   "lat": -7.230402,
+   "lng": 112.774568,
+   "kelurahan_code": "35.78.17.1001",
+   "osm_ref": "way/451271293"
+  },
+  {
+   "id": "FK-110",
+   "nama": "Rumah Sakit PHC Surabaya",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.209604,
+   "lng": 112.735457,
+   "kelurahan_code": "35.78.12.1006",
+   "osm_ref": "way/669873116"
+  },
+  {
+   "id": "FK-111",
+   "nama": "Puskesmas Bulak Banteng",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": true,
+   "lat": -7.217765,
+   "lng": 112.766279,
+   "kelurahan_code": "35.78.17.1003",
+   "osm_ref": "way/453439343"
+  },
+  {
+   "id": "FK-112",
+   "nama": "Puskesmas Tambak Wedi",
+   "jenis": "PUSKESMAS",
+   "buka_24jam": false,
+   "lat": -7.21748,
+   "lng": 112.772402,
+   "kelurahan_code": "35.78.17.1004",
+   "osm_ref": "way/452577922"
+  },
+  {
+   "id": "FK-113",
+   "nama": "Rumah Sakit TNI AL Dr. Oepomo",
+   "jenis": "RS",
+   "buka_24jam": true,
+   "lat": -7.21195,
+   "lng": 112.724599,
+   "kelurahan_code": "35.78.12.1006",
+   "osm_ref": "relation/6703135"
+  }
+ ]
+}

@@ -3,17 +3,20 @@ import { Link } from 'react-router-dom';
 import { ChipPD, ChipStatusKejadian, Kartu, LencanaLabel } from '../components/ui';
 import { KETERANGAN_PARAMETER, NAMA_PD, PARAMS, SEMUA_PD } from '../config/params';
 import { ASET, asetPerId, infoKelurahan } from '../data';
+import { ALAT, POSKO, RUMAH_POMPA, SUMBER_ALAT, SUMBER_POMPA } from '../data/bpbd';
+import { LABEL_STOK, STOK_POSKO } from '../lib/sarana';
 import { useLangkahPerKejadian } from '../hooks/useData';
 import { isoWIB, tanggalJamWIB } from '../lib/waktu';
 import { periksaWebhook } from '../lib/webhook';
 import { NAMA_PERAN, useJejak, useToast } from '../store/useJejak';
 import type { Aset, KodePD, Langkah, PadananID } from '../types';
 
-type Tab = 'KEJADIAN' | 'LOKASI' | 'ASET' | 'PADANAN';
+type Tab = 'KEJADIAN' | 'LOKASI' | 'BPBD' | 'ASET' | 'PADANAN';
 const TAB: [Tab, string][] = [
   ['KEJADIAN', 'Kejadian'],
   ['LOKASI', 'Lokasi'],
-  ['ASET', 'Aset'],
+  ['BPBD', 'Aset BPBD'],
+  ['ASET', 'Aset contoh'],
   ['PADANAN', 'Padanan ID'],
 ];
 
@@ -231,6 +234,8 @@ export default function Registri() {
           </table>
         )}
 
+        {tab === 'BPBD' && <AsetBPBD />}
+
         {tab === 'ASET' && (
           <div className="grid grid-cols-3 gap-4">
             <div>
@@ -439,6 +444,96 @@ export default function Registri() {
           Semua parameter berlabel <LencanaLabel label="ASUMSI" /> dan dapat diubah setelah validasi BPBD tanpa membongkar kode.
         </p>
       </Kartu>
+    </div>
+  );
+}
+
+/** Kunci aset dari berkas BPBD (FAKTA): dipakai Pusat Keputusan dan Siaga Prabencana. */
+function AsetBPBD() {
+  const [kat, setKat] = useState<string>('');
+  const kategori = [...new Set(ALAT.map((a) => a.kategori))];
+  const alat = ALAT.filter((a) => !kat || a.kategori === kat);
+  return (
+    <div className="space-y-3">
+      <p className="text-[12.5px] leading-snug text-muted">
+        Akar masalah 1: berkas BPBD belum punya kode aset. JEJAK memberi kode tetap (<b>PT-xx</b> posko, <b>RP-xxxx</b> rumah pompa,{' '}
+        <b>ALT-xxx</b> peralatan) yang ikut di setiap keputusan: tiket yang dibuka menyebut posko dan alat dengan kode ini, sehingga OPD lain
+        dan Buku Jejak merujuk benda yang sama.
+      </p>
+      <div className="grid grid-cols-[1fr_1fr_1.4fr] gap-4">
+        <div>
+          <h3 className="mb-1 flex items-center gap-2 font-semibold">
+            Posko terpadu ({POSKO.length}) <LencanaLabel label="AKTUAL" />
+          </h3>
+          <p className="mb-2 text-[11px] text-muted">Lokasi Posko Terpadu Kedaruratan (shapefile BPBD). Personel = FAKTA; pembagian alat per posko = {LABEL_STOK === 'CONTOH' ? 'DATA CONTOH' : 'FAKTA'}.</p>
+          <ul className="space-y-1 text-[13px]">
+            {POSKO.map((p) => (
+              <li key={p.id} className="flex justify-between gap-2">
+                <span>
+                  <span className="tabular font-semibold">{p.id}</span> {p.nama.replace('Posko Terpadu ', '')}
+                </span>
+                <span className="shrink-0 tabular text-muted">
+                  {p.personel} org · {[...(STOK_POSKO.get(p.id)?.values() ?? [])].reduce((a, b) => a + b, 0)} alat
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 className="mb-1 flex items-center gap-2 font-semibold">
+            Rumah pompa ({RUMAH_POMPA.length}) <LencanaLabel label="AKTUAL" />
+          </h3>
+          <p className="mb-2 text-[11px] text-muted">{SUMBER_POMPA}</p>
+          <ul className="max-h-[48vh] space-y-0.5 overflow-auto text-[13px]">
+            {RUMAH_POMPA.map((r) => (
+              <li key={r.asset_id} className="flex justify-between gap-2">
+                <span className="truncate">
+                  <span className="tabular font-semibold">{r.asset_id}</span> {r.nama}
+                </span>
+                <span className="shrink-0 text-[11px] text-muted">{infoKelurahan(r.kelurahan_code).kelurahan}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 className="mb-1 flex items-center gap-2 font-semibold">
+            Peralatan Darlog ({ALAT.length}) <LencanaLabel label="AKTUAL" />
+          </h3>
+          <p className="mb-2 text-[11px] text-muted">{SUMBER_ALAT}</p>
+          <select className="isian mb-2 w-full text-[12.5px]" value={kat} onChange={(e) => setKat(e.target.value)}>
+            <option value="">Semua kategori ({ALAT.length})</option>
+            {kategori.map((k) => (
+              <option key={k} value={k}>
+                {k} ({ALAT.filter((a) => a.kategori === k).length})
+              </option>
+            ))}
+          </select>
+          <table className="tabel">
+            <thead>
+              <tr>
+                <th>asset_id</th>
+                <th>Nama</th>
+                <th>Baik</th>
+                <th>Rusak</th>
+              </tr>
+            </thead>
+            <tbody>
+              {alat.map((a) => (
+                <tr key={a.id}>
+                  <td className="tabular whitespace-nowrap">{a.id}</td>
+                  <td>
+                    {a.nama} {a.merk && a.merk !== '-' && <span className="text-[11px] text-muted">{a.merk}</span>}
+                    {!/^\d+$/.test(a.jumlah_teks.trim()) && <span className="ml-1 text-[11px] text-accent">(jumlah tertulis "{a.jumlah_teks}")</span>}
+                    {/\d/.test(a.kondisi_teks) && <span className="ml-1 text-[11px] text-accent">(kondisi tertulis "{a.kondisi_teks}")</span>}
+                  </td>
+                  <td className="tabular">{a.baik}</td>
+                  <td className="tabular">{a.rusak || ''}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   );
 }

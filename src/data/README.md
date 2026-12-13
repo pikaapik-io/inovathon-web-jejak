@@ -9,11 +9,21 @@ Semua data di folder ini dibaca saat build, tanpa server. Setiap record membawa 
 | `gazetteer_luas.json` | Seluruh kota: 14.294 titik ruas jalan bernama (jalan > 1,2 km dipecah per ±1 km) dan 6.777 tempat (sekolah, tempat ibadah, kantor, pasar, RS, perumahan/kampung, dll.) di 153 kelurahan | CONTOH | OpenStreetMap, diambil 10 Des 2026, **belum dicek visual**. Dimuat belakangan (±474 KB gzip) hanya di Catat Laporan |
 | `batas_wilayah.json` | Batas Kota Surabaya dan 153 kelurahan, disederhanakan ±25 m | CONTOH | Batas administratif OpenStreetMap. Dipakai untuk menentukan kelurahan dari titik dan menolak titik di luar kota |
 | `assets.json` | 15 rumah pompa + pompa, 22 pos pantau, 4 truk DPKP, 3 unit BPBD | CONTOH | Rumah pompa dan pos pemadam dari OSM; jumlah pompa, status, pos pantau, unit BPBD = ilustrasi |
+| `jaringan_jalan.json` | Graf jalan kota: 38.157 simpul, 48.737 ruas (kelas, nama, satu arah, geometri), komponen terhubung terbesar | CONTOH | OpenStreetMap (Overpass), `scripts/build_jaringan_jalan.py`. Dimuat belakangan (±604 KB gzip) hanya di Pusat Keputusan |
+| `bpbd/posko.json` | 10 Posko Terpadu Kedaruratan: titik, personel, wilayah tanggung jawab (seluruh/sebagian/kolaborasi) per kode kelurahan | AKTUAL | Shapefile "Lokasi Posko Terpadu Kedaruratan Kota Surabaya" (BPBD) |
+| `bpbd/rumah_pompa.json` | 83 rumah pompa berkoordinat, kode `RP-xxxx` | AKTUAL | "Data Rumah Pompa Tahun 2025" (996 baris, 913 kosong; lihat `mutu_sumber.json`) |
+| `bpbd/peralatan.json` | 132 jenis alat, kode `ALT-xxx`, jumlah baik/rusak | AKTUAL | "Peralatan Darlog.xlsx". Pembagian ke posko di `src/lib/sarana.ts` = CONTOH sampai BPBD mengisi `PEMBAGIAN_NYATA` |
+| `bpbd/patahan.json` | 3 segmen patahan aktif (UTM 49S → WGS84) | AKTUAL | Shapefile "PATAHAN AKTIF SURABAYA" |
+| `bpbd/risiko_kelurahan.json` | Indeks 11 bahaya × 153 kelurahan (rata-rata, cakupan, porsi tinggi) | AKTUAL (turunan) | Diturunkan dari warna piksel peta JPG "Peta Risiko Bencana" BPBD, `scripts/build_risiko_krb.py` (georeferensi dari garis grid, sisa ≤ 0,2 px) |
+| `bpbd/faskes.json`, `bpbd/damkar.json` | 113 faskes (RS/RSUD/puskesmas, tanda buka 24 jam), 13 pos pemadam | CONTOH | OpenStreetMap; 23 puskesmas 24 jam dicocokkan dengan paparan Command Center 112 |
+| `bpbd/mutu_sumber.json` | Temuan mutu berkas BPBD (kelengkapan, konsistensi, keunikan, akurasi, keterlacakan) | AKTUAL | Dihitung `scripts/build_data_bpbd.py`; tampil di Gerbang Mutu |
 | `bpbd_kejadian_2026.csv` | **Belum ada.** Unduhan Satu Data asli, 141 baris, tanpa dibersihkan | AKTUAL | Taruh di sini; tombol "Muat dataset BPBD 2026 (AKTUAL)" dan uji kalibrasi aktif otomatis |
 
 `gazetteer.json`, `assets.json`, dan `wilayah.json` dibuat oleh `scripts/build_data_osm.py` (lihat docstring di skrip untuk cara mengunduh masukannya).
 
 `gazetteer_luas.json` dan `batas_wilayah.json` dibuat oleh `scripts/build_gazetteer_luas.py` dari tiga unduhan Overpass API (bbox `-7.36,112.58,-7.14,112.86`; query tertulis di docstring skrip). Nama yang sudah ada di `gazetteer.json` dilewati agar tidak ganda. Nama tanpa kata khas ("Jalan Masjid", "Gang Buntu") dibuang karena tidak bisa menunjuk satu tempat. Untuk produksi, ganti dengan gazetteer resmi Pemkot (nama jalan dan kampung dari DSDABM/Bappedalitbang, POI dari Satu Data) dengan format yang sama.
+
+Statistik Command Center 112 (standar respons 7 menit, kecelakaan per jam, 10 ruas rawan) disalin ke konstanta `CC112` di `src/data/bpbd.ts` dari paparan "Command Center 2026 (Inovasi)". Kecelakaan per jam dipakai sebagai pendekatan kepadatan lalu lintas; kecepatan per kelas jalan dan bobot skor = ASUMSI (`PARAMS_RUTE`, `PARAMS_KEPUTUSAN`, `PARAMS_SIAGA`).
 
 ## Mengganti dengan file tim
 

@@ -76,6 +76,14 @@ const kotakKelurahan = Object.entries(BATAS.kelurahan).map(([kode, p]) => {
 });
 const entriKelurahanPerKode = new Map(ENTRI_KELURAHAN.map((e) => [e.kelurahan_code, e]));
 
+/** Cincin luar batas satu kelurahan (untuk disorot di peta). */
+export function batasKelurahan(kode: string): Cincin[] {
+  return BATAS.kelurahan[kode]?.luar ?? [];
+}
+
+/** Semua kode kelurahan yang punya poligon batas. */
+export const KODE_KELURAHAN_BERBATAS = Object.keys(BATAS.kelurahan);
+
 /** Titik berada di dalam batas administratif Kota Surabaya (bukan sekadar kotak BBOX). */
 export function dalamKota(lat: number, lng: number): boolean {
   return GARIS_KOTA.some((c) => dalamCincin(lat, lng, c));

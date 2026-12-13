@@ -3,6 +3,7 @@ import { useState, type ChangeEvent } from 'react';
 import { ChipStatusTemuan, ChipTingkat, Kartu, Kosong, LencanaLabel } from '../components/ui';
 import { PARAMS } from '../config/params';
 import { ADA_CSV_BPBD, muatCsvBPBD } from '../data';
+import { MUTU_SUMBER } from '../data/bpbd';
 import { buatContohSintetis } from '../lib/contohDataset';
 import { NAMA_DIMENSI, nilaiDataset, type TabelData } from '../lib/dqs';
 import { buatIdAcak } from '../lib/keys';
@@ -176,6 +177,8 @@ export default function GerbangMutu() {
           </div>
         )}
       </Kartu>
+
+      <MutuBerkasBPBD />
 
       {!ds ? (
         <Kartu>
@@ -392,5 +395,59 @@ export default function GerbangMutu() {
         </>
       )}
     </div>
+  );
+}
+
+/** Temuan mutu pada berkas BPBD yang dipakai Pusat Keputusan dan Siaga Prabencana (akar masalah 3). */
+function MutuBerkasBPBD() {
+  const [buka, setBuka] = useState(true);
+  const sumber = [
+    ...Object.entries(MUTU_SUMBER).map(([k, v]) => ({ k, ...v })),
+    {
+      k: 'krb',
+      nama: 'Peta Risiko Bencana (KRB) BPBD, 11 bahaya',
+      baris: 11,
+      temuan: [
+        { aturan: 'Keterlacakan', jumlah: 11, pesan: 'peta hanya tersedia sebagai gambar JPG; JEJAK menurunkan indeks per kelurahan dari warna piksel (bukan data atribut resmi)' },
+        { aturan: 'Konsistensi', jumlah: 1, pesan: 'legenda kelas risiko (rendah/sedang/tinggi) tidak disertai nilai indeks; dokumen KRB masih memuat bagian templat' },
+      ],
+    },
+  ];
+  const total = sumber.reduce((a, s) => a + s.temuan.filter((t) => t.jumlah > 0).length, 0);
+  return (
+    <Kartu
+      judul={`Mutu berkas BPBD yang dipakai rekomendasi (${total} temuan)`}
+      label="AKTUAL"
+      aksi={
+        <button className="text-[12px] font-semibold text-muted underline" onClick={() => setBuka((b) => !b)}>
+          {buka ? 'ringkas' : 'rinci'}
+        </button>
+      }
+    >
+      <p className="mb-2 text-[12.5px] leading-snug text-muted">
+        Rekomendasi Pusat Keputusan dan Siaga Prabencana hanya sebaik data di bawahnya. Temuan ini diperiksa otomatis saat berkas BPBD diolah
+        (<code>scripts/build_data_bpbd.py</code>, <code>scripts/build_risiko_krb.py</code>) dan perlu diperbaiki di sumbernya sebelum terbit di Satu Data.
+      </p>
+      {buka && (
+        <div className="grid grid-cols-3 gap-3">
+          {sumber.map((s) => (
+            <div key={s.k} className="rounded-lg border border-line p-2.5">
+              <div className="text-[13px] font-semibold">{s.nama}</div>
+              <div className="mb-1.5 text-[11px] text-muted">{s.baris} baris/berkas diperiksa</div>
+              <ul className="space-y-1.5">
+                {s.temuan
+                  .filter((t) => t.jumlah > 0)
+                  .map((t, i) => (
+                    <li key={i} className="text-[12px] leading-snug">
+                      <span className="mr-1 rounded bg-paper px-1 py-px text-[10.5px] font-semibold uppercase tracking-wide">{t.aturan}</span>
+                      <b className="tabular">{t.jumlah}</b> {t.pesan}
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      )}
+    </Kartu>
   );
 }

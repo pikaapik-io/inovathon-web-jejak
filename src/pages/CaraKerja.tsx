@@ -101,6 +101,55 @@ export default function CaraKerja() {
         </div>
       </section>
 
+      {/* ------------------------------------------------ dua dashboard di BPBD */}
+      <h2 className="mt-8 text-[18px] font-bold">Di BPBD: dua layar, satu alur</h2>
+      <p className="mt-1 max-w-[860px] text-[14px] leading-snug text-g5">
+        Dashboard 1 (SIPPHONE, sudah ada) menerima telepon dan membuka tiket. JEJAK menjadi dashboard 2: begitu tiket masuk, sistem mencari
+        bantuan dan menyusun opsi pengerahan, operator memilih, lalu tiket dibuka ke semua OPD dengan satu nomor kejadian. Sebelum bencana,
+        Siaga Prabencana membaca prakiraan BMKG untuk menyiagakan posko lebih dulu.
+      </p>
+      <div className="mt-3 grid gap-3 md:grid-cols-4">
+        {(
+          [
+            ['telepon', 'Tiket masuk', 'SIPPHONE / 112: jenis, alamat, uraian. Lokasi dicocokkan ke kode kelurahan.', null],
+            ['target', 'Rekomendasi', '10 posko dipindai, rute dihitung di jaringan jalan pada jam itu (ramai vs sepi), personel dan alat dicek. Keluar 2–3 opsi dengan alasan.', '/keputusan'],
+            ['tautan', 'Tiket ke semua OPD', 'Satu event_id untuk BPBD, DSDABM, DPKP, Dinsos, faskes. Alasan bila operator memilih opsi lain ikut tercatat.', '/jejak'],
+            ['awas', 'Sebelum bencana', 'Prakiraan BMKG × peta risiko KRB → kelurahan Waspada/Siaga/Awas, rumah pompa yang mulai meluap, posko yang perlu disiagakan.', '/siaga'],
+          ] satisfies [NamaIkon, string, string, string | null][]
+        ).map(([ikon, judul, isi, ke], i) => (
+          <div key={judul} className="anim-masuk rounded-2xl bg-white p-4 shadow-sm ring-1 ring-line" style={{ animationDelay: `${150 + i * 80}ms` }}>
+            <div className="flex items-center gap-2">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-ink text-white">
+                <Ikon nama={ikon} ukuran={16} />
+              </span>
+              <span className="text-[12px] font-semibold uppercase tracking-wider text-muted">langkah {i + 1}</span>
+            </div>
+            <h3 className="mt-2 text-[15px] font-bold">{judul}</h3>
+            <p className="mt-1 text-[13px] leading-snug text-g5">{isi}</p>
+            {ke && (
+              <Link to={ke} className="mt-2 inline-flex items-center gap-1 text-[13px] font-semibold text-ink hover:underline">
+                Buka <Ikon nama="panah" ukuran={13} />
+              </Link>
+            )}
+          </div>
+        ))}
+      </div>
+      <div className="mt-3 grid gap-3 md:grid-cols-3">
+        {(
+          [
+            ['1 · Kunci bersama', 'Setiap keputusan menempelkan event_id, kode kelurahan, dan kode aset (posko PT-xx, rumah pompa RP-xxxx, alat ALT-xxx). Nomor tiket SIPPHONE dipadankan otomatis.', '/registri'],
+            ['2 · Analitik untuk keputusan', 'Bukan rekap kejadian: pilihan posko, rute, dan alat dihitung saat itu juga dengan bobot terbuka. Kesesuaian dengan saran dan selisih waktu tiba terekam untuk evaluasi.', '/keputusan'],
+            ['3 · Mutu data', 'Setiap angka berlabel FAKTA / ASUMSI / DATA CONTOH. Temuan mutu berkas BPBD (rumah pompa kosong, alat tanpa lokasi, KRB hanya gambar) tampil di Gerbang Mutu.', '/mutu'],
+          ] as const
+        ).map(([judul, isi, ke]) => (
+          <Link key={judul} to={ke} className="rounded-2xl bg-paper p-4 ring-1 ring-line hover:ring-ink">
+            <div className="text-[12px] font-semibold uppercase tracking-wider text-muted">akar masalah</div>
+            <div className="text-[15px] font-bold">{judul}</div>
+            <p className="mt-1 text-[13px] leading-snug text-g5">{isi}</p>
+          </Link>
+        ))}
+      </div>
+
       {/* ------------------------------------------------ tiga cara data masuk */}
       <h2 className="mt-8 text-[18px] font-bold">Tiga cara catatan masuk, dari yang paling ringan</h2>
       <div className="mt-3 grid gap-4 md:grid-cols-3">

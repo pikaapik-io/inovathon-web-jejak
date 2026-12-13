@@ -5,10 +5,13 @@ import { useRingkasanKejadian, useSekarang } from '../hooks/useData';
 import { jamDetikWIB, tanggalWIB } from '../lib/waktu';
 import { KUNCI_PERAN_DIPILIH } from '../pages/Masuk';
 import { useJejak, useToast } from '../store/useJejak';
+import { useKomando } from '../store/useKomando';
 import Ikon, { type NamaIkon } from './Ikon';
 
 /** inti = bagian dari alur inti yang diperagakan (Bimtek: satu alur yang dapat dicoba); tambahan = sudah ada, bukan inti. */
 const MENU: { ke: string; label: string; ket: string; ikon: NamaIkon; bagian?: 'inti' | 'tambahan' }[] = [
+  { ke: '/keputusan', label: 'Pusat Keputusan', ket: 'tiket → rekomendasi → OPD', ikon: 'target', bagian: 'inti' },
+  { ke: '/siaga', label: 'Siaga Prabencana', ket: 'cuaca BMKG × risiko KRB', ikon: 'awas', bagian: 'inti' },
   { ke: '/', label: 'Peta Dispatch', ket: 'semua kejadian, langsung', ikon: 'monitor', bagian: 'inti' },
   { ke: '/lapor', label: 'Catat Laporan', ket: 'alamat teks → titik peta', ikon: 'telepon', bagian: 'inti' },
   { ke: '/jejak', label: 'Catatan Kejadian', ket: 'kronologi per kejadian', ikon: 'dokumen', bagian: 'inti' },
@@ -21,6 +24,8 @@ const MENU: { ke: string; label: string; ket: string; ikon: NamaIkon; bagian?: '
 
 const JUDUL: [RegExp, string][] = [
   [/^\/$/, 'Peta Dispatch · Pusdalops BPBD'],
+  [/^\/keputusan/, 'Pusat Keputusan · rekomendasi pengerahan bantuan'],
+  [/^\/siaga/, 'Siaga Prabencana · peringatan dini per kelurahan'],
   [/^\/cara-kerja/, 'Cara Kerja JEJAK'],
   [/^\/lapor/, 'Lapor Kejadian · Penerjemah Lokasi'],
   [/^\/jejak\/.+/, 'Buku Jejak Kejadian'],
@@ -62,8 +67,9 @@ export default function Layout() {
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   function reset() {
-    if (!window.confirm('Kembalikan semua data ke seed demo? Laporan, langkah, padanan, dan dataset yang dibuat akan dihapus.')) return;
+    if (!window.confirm('Kembalikan semua data ke seed demo? Laporan, langkah, padanan, dataset, tiket, penugasan, dan peringatan yang dibuat akan dihapus.')) return;
     resetDemo();
+    useKomando.getState().resetKomando();
     tampilkan('Data demo dikembalikan ke seed (waktu dihitung ulang dari sekarang).');
     navigasi('/');
   }

@@ -17,12 +17,14 @@ Deploy Vercel: impor repo, preset Vite. `vercel.json` sudah mengarahkan semua ru
 
 | Rute | Halaman | Status |
 | --- | --- | --- |
+| `/keputusan` | **Pusat Keputusan** (dashboard 2 BPBD): tiket SIPPHONE masuk → animasi pencarian bantuan (10 posko, rute jalan pada jam itu, personel, alat Darlog, damkar, faskes 24 jam, rumah pompa) → 2–3 opsi pengerahan (tercepat / jalan sepi / posko wilayah / gabungan) dengan skor terbuka → tiket dibuka ke semua OPD dengan satu `event_id`; penugasan berjalan dan riwayat kesesuaian saran | hasil kunjungan BPBD |
+| `/siaga` | **Siaga Prabencana**: prakiraan BMKG langsung (31 kecamatan, 3 hari per 3 jam) atau skenario latihan × indeks risiko KRB → kelurahan Waspada/Siaga/Awas, muka air rumah pompa, usulan pra-posisi posko, kirim peringatan dini; lapisan patahan aktif + likuefaksi | hasil kunjungan BPBD |
 | `/` | Dasbor Komando: 4 kartu, peta sel H3, kejadian aktif urut SLA, linimasa, peringatan | P0 selesai |
 | `/lapor` | Lapor Kejadian: penerjemah lokasi, pita keyakinan, kandidat, klik peta, laporan ganda, terbitkan `event_id` | P0 selesai |
 | `/jejak`, `/jejak/:eventId` | Buku Jejak: linimasa, SLA, catat langkah, tanda "tidak urut", padanan ID | P0 selesai |
 | `/pd/dpkp`, `/pd/dsdabm`, `/pd/dinsos` | Mode PD (HP 390 px): satu ketukan per langkah | P0 selesai |
-| `/mutu` | Gerbang Mutu: unggah CSV/XLSX, skor 5 dimensi, karantina, temuan, konfirmasi/bantah + riwayat | P0 selesai, menunggu CSV asli |
-| `/registri` | Registri Kunci: 4 tab, PD terpetakan x/5, simulasi webhook, tabel parameter | P0 selesai |
+| `/mutu` | Gerbang Mutu: unggah CSV/XLSX, skor 5 dimensi, karantina, temuan, konfirmasi/bantah + riwayat; temuan mutu berkas BPBD (rumah pompa, peralatan, KRB) | P0 selesai, menunggu CSV asli |
+| `/registri` | Registri Kunci: 5 tab (termasuk kode aset BPBD PT-xx, RP-xxxx, ALT-xxx), PD terpetakan x/5, simulasi webhook, tabel parameter | P0 selesai |
 | `/analisis` | Peta Risiko dan Pos Pantau: analisis pos pantau dengan titik contoh | tambahan |
 | `/validasi` | Bahan Bimtek: lembar satu halaman, asumsi + konfirmasi PIC, 5 pertanyaan, kebutuhan data, sistem tiap dinas, 11 uji kasus biasa/sulit | untuk validasi 11 Des |
 
@@ -69,10 +71,14 @@ Lihat `src/data/README.md`. Ringkasnya:
 - Kode wilayah berlabel AKTUAL (Kepmendagri 2025).
 - Gazetteer dan aset berlabel CONTOH, dari OpenStreetMap, dan **belum dicek visual**.
 - Tidak ada koordinat yang dikarang. Asal-usulnya bisa diulang dengan `scripts/build_data_osm.py` dan `scripts/build_gazetteer_luas.py` (gazetteer seluruh kota + batas kelurahan).
+- Berkas BPBD (posko terpadu, rumah pompa 2025, peralatan Darlog, patahan aktif, peta risiko KRB) diolah ke `src/data/bpbd/` dengan `scripts/build_data_bpbd.py` dan `scripts/build_risiko_krb.py`; jaringan jalan untuk rute dengan `scripts/build_jaringan_jalan.py`.
+- Prakiraan cuaca diambil langsung dari API publik BMKG di peramban (tanpa server); sumber selalu ditulis "BMKG".
 
 ## Catatan demo
 
 - Tekan **Reset data demo** tepat sebelum tampil. Seed dihitung mundur dari jam reset: 0047 merah, 0045 kuning. 0045 menjadi merah ±6 menit setelah reset.
 - **HP dan laptop belum sinkron** (localStorage, P0). Sebelum Supabase (P1), pakai tombol *Mode PD* di sidebar: jendela seukuran HP terbuka di laptop yang sama dan sinkron otomatis antar-tab.
 - **Tanpa internet**: build produksi memasang service worker. Buka situs sekali saat online, lalu geser peta ke area demo (Kertajaya, Darmo, Ahmad Yani) agar tile tersimpan. Setelah itu aplikasi bisa dimuat ulang tanpa internet.
+- Pusat Keputusan: menu Operator Pusdalops. Empat tiket contoh muncul saat pertama dibuka; centang "Simulasi panggilan masuk" agar tiket baru datang tiap 25–60 detik. Animasi pencarian bisa dimatikan (centang Animasi) untuk kerja nyata.
+- Siaga Prabencana: bila BMKG sedang cerah, pilih skenario "Hujan lebat" lalu "Lihat puncak" untuk peragaan. Label berubah menjadi DATA CONTOH saat skenario dipakai.
 - Gerbang Mutu: tombol "Muat dataset BPBD 2026 (AKTUAL)" aktif setelah `src/data/bpbd_kejadian_2026.csv` ada. Sebelum itu tersedia "contoh sintetis (CONTOH)", yang sengaja dibuat berbeda angkanya.

@@ -8,8 +8,10 @@ import Dasbor from './pages/Dasbor';
 import GerbangMutu from './pages/GerbangMutu';
 import Lapor from './pages/Lapor';
 import Masuk from './pages/Masuk';
+import PusatKeputusan from './pages/PusatKeputusan';
 import ModePD from './pages/ModePD';
 import Registri from './pages/Registri';
+import SiagaPrabencana from './pages/SiagaPrabencana';
 import Validasi from './pages/Validasi';
 
 export default function App() {
@@ -18,6 +20,8 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<Dasbor />} />
+          <Route path="/keputusan" element={<PusatKeputusan />} />
+          <Route path="/siaga" element={<SiagaPrabencana />} />
           <Route path="/lapor" element={<Lapor />} />
           <Route path="/jejak" element={<BukuJejakIndeks />} />
           <Route path="/jejak/:eventId" element={<BukuJejak />} />
