@@ -1,22 +1,13 @@
 @import 'tailwindcss';
 
-/* Token visual dari "Panduan visual" brief: hitam-putih, satu aksen merah untuk hal yang menuntut tindakan. */
+/* Gaya JEJAK CC112: ramah untuk pegawai non-IT. Huruf besar, tombol besar, sudut membulat,
+   satu warna per makna: biru = lanjut, merah = darurat/kirim, hijau = aman/angkat. */
 @theme {
   --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --color-ink: #111111;
-  --color-muted: #6b6b6b;
-  --color-line: #e2e2e2;
-  --color-paper: #faf8f5;
-  --color-card: #ffffff;
+  --color-ink: #0f172a;
+  --color-muted: #64748b;
+  --color-line: #e2e8f0;
   --color-accent: #c8102e;
-  --color-accent-soft: #fbe9ec;
-  --color-warn: #d99a00;
-  --color-warn-soft: #fdf3d9;
-  --color-g1: #f0f0f0;
-  --color-g2: #cfcfcf;
-  --color-g3: #a6a6a6;
-  --color-g4: #7a7a7a;
-  --color-g5: #4a4a4a;
 }
 
 html,
@@ -26,350 +17,510 @@ body,
 }
 
 body {
-  background: var(--color-paper);
+  background: #f3f5f8;
   color: var(--color-ink);
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
 }
 
 .tabular {
   font-variant-numeric: tabular-nums;
 }
 
-.leaflet-container {
-  font-family: inherit;
-  background: #f2f1ee;
-}
-
-/* Tile OSM dibuat abu-abu agar netral seperti Positron; merah hanya untuk kejadian. */
-.peta-dasar {
-  filter: grayscale(1) contrast(0.9) brightness(1.07);
-}
-
-.leaflet-popup-content {
-  margin: 10px 12px;
-  font-size: 13px;
-}
-
-.ikon-aset {
-  background: transparent;
-  border: 0;
-}
-
-input,
-select,
-textarea {
-  font: inherit;
-}
-
-.isian {
-  width: 100%;
-  border: 1px solid var(--color-line);
-  border-radius: 6px;
-  background: #fff;
-  padding: 6px 9px;
-  outline: none;
-}
-
-.isian:focus {
-  border-color: var(--color-ink);
-}
-
-.tombol {
+/* ------------------------------------------------------------------ tombol */
+.tbl {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  border-radius: 6px;
-  padding: 7px 12px;
-  font-weight: 600;
-  border: 1px solid var(--color-ink);
-  background: var(--color-ink);
-  color: #fff;
+  gap: 8px;
+  border-radius: 12px;
+  padding: 9px 16px;
+  font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease,
+    opacity 0.15s ease;
 }
-
-.tombol:disabled {
+.tbl:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.tbl:disabled {
   opacity: 0.4;
   cursor: not-allowed;
 }
-
-.tombol-garis {
+.tbl-besar {
+  padding: 14px 20px;
+  font-size: 16px;
+  border-radius: 14px;
+}
+.tbl-kecil {
+  padding: 5px 11px;
+  font-size: 13px;
+  border-radius: 10px;
+  gap: 5px;
+}
+.tbl-biru {
+  background: #1d4ed8;
+  color: #fff;
+  box-shadow: 0 4px 14px -6px rgb(29 78 216 / 0.7);
+}
+.tbl-biru:hover:not(:disabled) {
+  background: #1e40af;
+}
+.tbl-merah {
+  background: #c8102e;
+  color: #fff;
+  box-shadow: 0 4px 14px -6px rgb(200 16 46 / 0.75);
+}
+.tbl-merah:hover:not(:disabled) {
+  background: #a50d26;
+}
+.tbl-hijau {
+  background: #16a34a;
+  color: #fff;
+  box-shadow: 0 4px 14px -6px rgb(22 163 74 / 0.75);
+}
+.tbl-hijau:hover:not(:disabled) {
+  background: #15803d;
+}
+.tbl-putih {
   background: #fff;
-  color: var(--color-ink);
+  color: #0f172a;
+  box-shadow: inset 0 0 0 1px #cbd5e1;
+}
+.tbl-putih:hover:not(:disabled) {
+  background: #f8fafc;
 }
 
-.tombol-merah {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-}
-
-.tombol-kecil {
-  padding: 3px 8px;
-  font-size: 12px;
-}
-
-.label-isian {
-  display: block;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--color-muted);
-  margin-bottom: 3px;
-}
-
-.tabel {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.tabel th {
-  text-align: left;
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  color: var(--color-muted);
-  border-bottom: 1px solid var(--color-line);
-  padding: 6px 8px;
-  white-space: nowrap;
-}
-
-.tabel td {
-  border-bottom: 1px solid var(--color-line);
-  padding: 6px 8px;
-  vertical-align: top;
-}
-
-/* ------------------------------------------------------------------ animasi
-   Halus dan pendek: gerak hanya untuk memberi tahu "ada yang berubah" atau "ini butuh perhatian". */
-@keyframes jejak-denyut {
-  0% { transform: scale(0.6); opacity: 0.75; }
-  100% { transform: scale(2.6); opacity: 0; }
-}
-@keyframes jejak-masuk {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes jejak-geser-kanan {
-  from { opacity: 0; transform: translateX(-14px); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes jejak-sorot {
-  0% { background-color: #fff4c2; }
-  100% { background-color: transparent; }
-}
-@keyframes jejak-alir {
-  to { stroke-dashoffset: -24; }
-}
-@keyframes jejak-kedip {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.35; }
-}
-@keyframes jejak-skala {
-  from { opacity: 0; transform: scale(0.96); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes jejak-gelombang {
-  0% { transform: scale(0.2); opacity: 0.9; }
-  100% { transform: scale(4); opacity: 0; }
-}
-
-.anim-masuk { animation: jejak-masuk 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-.anim-geser { animation: jejak-geser-kanan 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-.anim-sorot { animation: jejak-sorot 2.4s ease-out both; }
-.anim-kedip { animation: jejak-kedip 1.4s ease-in-out infinite; }
-.anim-skala { animation: jejak-skala 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-.garis-alir { stroke-dasharray: 6 6; animation: jejak-alir 0.9s linear infinite; }
-
-/* Titik berdenyut (dipakai di daftar dan penanda peta). */
-.titik-denyut {
-  position: relative;
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  border-radius: 999px;
-  background: currentColor;
-  flex-shrink: 0;
-}
-.titik-denyut::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: currentColor;
-  animation: jejak-denyut 1.6s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
-}
-
-/* Penanda kejadian di peta: inti + cincin berdenyut; warna lewat --w. */
-.penanda-kejadian {
-  position: relative;
-  width: 22px;
-  height: 22px;
-}
-.penanda-kejadian .inti {
-  position: absolute;
-  inset: 4px;
-  border-radius: 999px;
-  background: var(--w);
-  border: 2.5px solid #fff;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
-}
-.penanda-kejadian .cincin {
-  position: absolute;
-  inset: 0;
-  border-radius: 999px;
-  background: var(--w);
-  animation: jejak-denyut 1.8s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
-}
-.penanda-kejadian.tenang .cincin { animation-duration: 3s; opacity: 0.4; }
-.penanda-kejadian .gelombang {
-  position: absolute;
-  inset: 0;
-  border-radius: 999px;
-  border: 3px solid var(--w);
-  animation: jejak-gelombang 1.6s ease-out 3;
-}
-.penanda-kejadian.dipilih .inti { inset: 1px; border-width: 3px; }
-
-/* Batang progres yang bergerak halus saat nilainya berubah. */
-.batang-isi { transition: width 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
+/* ------------------------------------------------------------------ animasi */
+@keyframes muncul {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
+.muncul {
+  animation: muncul 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes muncul-besar {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.muncul-besar {
+  animation: muncul-besar 0.4s cubic-bezier(0.2, 0.8, 0.2, 1.1) both;
+}
+@keyframes denyut-lembut {
+  50% {
+    opacity: 0.45;
+  }
+}
+.denyut-lembut {
+  animation: denyut-lembut 1.4s ease-in-out infinite;
+}
+@keyframes ketik {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  40% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+.titik-ketik {
+  display: inline-flex;
+  gap: 4px;
+}
+.titik-ketik i {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #64748b;
+  animation: ketik 1s infinite;
+}
+.titik-ketik i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.titik-ketik i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes putar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.putar-kecil {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  border: 2.5px solid currentColor;
+  border-right-color: transparent;
+  animation: putar 0.7s linear infinite;
+}
+@keyframes gelombang-dering {
+  from {
+    transform: scale(0.85);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+.gelombang-dering {
+  animation: gelombang-dering 1.2s ease-out infinite;
+}
+@keyframes getar {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  10%,
+  30% {
+    transform: rotate(-12deg);
+  }
+  20%,
+  40% {
+    transform: rotate(12deg);
+  }
+  50% {
+    transform: rotate(0);
+  }
+}
+.getar {
+  animation: getar 1.1s ease-in-out infinite;
+}
+.memuat-titik::after {
+  content: '…';
+  animation: denyut-lembut 1s infinite;
+}
 
-/* Penanda kejadian v2: ikon jenis di tengah + lencana proses di pojok. */
-.penanda-kejadian.v2 { width: 34px; height: 34px; transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.3, 1.3); }
-.penanda-kejadian.v2 .inti { inset: 3px; display: flex; align-items: center; justify-content: center; border-width: 2.5px; }
-.penanda-kejadian.v2.dipilih .inti { inset: 0; border-width: 3px; box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.85), 0 3px 10px rgba(0, 0, 0, 0.35); }
-.penanda-kejadian.v2 .cincin { inset: -2px; }
-.penanda-kejadian .lencana {
-  position: absolute;
-  right: -7px;
-  top: -7px;
-  width: 19px;
-  height: 19px;
-  border-radius: 999px;
-  background: #fff;
-  border: 2px solid var(--w);
+/* ------------------------------------------------------------------ penanda peta */
+.pk-posko {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: opacity 0.4s ease;
+}
+.pk-posko-bulat {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
-  animation: jejak-letup 0.45s cubic-bezier(0.2, 0.8, 0.3, 1.3) both;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: var(--w);
+  border: 2px solid #fff;
+  box-shadow: 0 3px 10px -2px rgb(15 23 42 / 0.45);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1.2);
 }
-.penanda-kejadian .lencana.kedip { animation: jejak-letup 0.45s both, jejak-kedip-tegas 1s ease-in-out 0.45s infinite; }
-@keyframes jejak-kedip-tegas {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.15; transform: scale(0.85); }
+.pk-posko-angka {
+  position: absolute;
+  right: -9px;
+  top: -9px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 4px;
+  border-radius: 9999px;
+  background: #fff;
+  color: #0f172a;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 19px;
+  text-align: center;
+  box-shadow: 0 1px 4px rgb(15 23 42 / 0.35);
 }
-.leaflet-marker-icon:hover .penanda-kejadian.v2,
-.penanda-disorot .penanda-kejadian.v2 { transform: scale(1.3); }
-.penanda-disorot { z-index: 2000 !important; }
-
-/* Ikon aset (rumah pompa, pos pantau) membesar saat disentuh; yang terkait kejadian terpilih berdenyut. */
-.ikon-aset .aset { transition: transform 0.15s ease; cursor: pointer; }
-.leaflet-marker-icon:hover .aset { transform: scale(1.35); }
-.aset-sorot { animation: jejak-cincin-aset 1.6s ease-out infinite; }
-@keyframes jejak-cincin-aset {
-  0% { box-shadow: 0 0 0 0 rgba(17, 17, 17, 0.55); }
-  100% { box-shadow: 0 0 0 12px rgba(17, 17, 17, 0); }
+.pk-posko-nama {
+  margin-top: 3px;
+  padding: 1px 7px;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.92);
+  color: #0f172a;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgb(15 23 42 / 0.2);
+  opacity: 0;
+  transform: translateY(-3px);
+  transition: all 0.25s ease;
+  pointer-events: none;
+}
+.pk-posko:hover .pk-posko-nama,
+.pk-posko.terpilih .pk-posko-nama {
+  opacity: 1;
+  transform: none;
+}
+.pk-posko.terpilih .pk-posko-bulat {
+  transform: scale(1.3);
+}
+.pk-posko.redup {
+  opacity: 0.35;
+}
+.pk-posko.dipindai .pk-posko-bulat {
+  animation: pindai 0.9s ease-in-out infinite;
+}
+@keyframes pindai {
+  50% {
+    box-shadow:
+      0 0 0 7px rgb(29 78 216 / 0.18),
+      0 3px 10px -2px rgb(15 23 42 / 0.45);
+  }
 }
 
-.tooltip-kejadian { padding: 6px 9px; border-radius: 8px; }
-
-@keyframes jejak-letup {
-  0% { transform: scale(0.4); }
-  60% { transform: scale(1.18); }
-  100% { transform: scale(1); }
+/* kejadian = pin merah berbentuk tetes (satu-satunya yang merah di peta); ujung bawah = titik lokasi */
+.pk-pin {
+  --s: 34px;
+  --w: #dc2626;
+  position: relative;
+  width: var(--s);
+  height: calc(var(--s) * 1.21);
+  transform-origin: 50% 100%;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1.2);
 }
-.anim-letup { animation: jejak-letup 0.5s cubic-bezier(0.2, 0.8, 0.3, 1.2) both; }
-
-/* Deret yang bisa digeser tanpa bilah gulir. */
-.tanpa-gulir { scrollbar-width: none; }
-.tanpa-gulir::-webkit-scrollbar { display: none; }
-/* Titik kejadian yang belum terjangkau pos (halaman Analisis). */
-.titik-luput { animation: jejak-kedip 1.4s ease-in-out infinite; }
-
-/* ------------------------------------------------------------------ Pusat Keputusan */
-/* Radar "mencari bantuan" di titik kejadian: tiga cincin menyebar bergantian. */
-.radar { position: relative; width: 44px; height: 44px; }
-.radar .r {
-  position: absolute; inset: 0; border-radius: 999px; border: 2px solid var(--w, #c8102e);
-  animation: jejak-radar 2.4s cubic-bezier(0.1, 0.6, 0.3, 1) infinite; opacity: 0;
+.pk-pin.RINGAN {
+  --s: 29px;
 }
-.radar .r:nth-child(2) { animation-delay: 0.8s; }
-.radar .r:nth-child(3) { animation-delay: 1.6s; }
-.radar.diam .r { animation: none; }
-.radar .inti {
-  position: absolute; inset: 9px; border-radius: 999px; background: var(--w, #c8102e); border: 3px solid #fff;
-  display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,.35);
+.pk-pin.BESAR {
+  --s: 41px;
+  --w: #b91c1c;
 }
-@keyframes jejak-radar {
-  0% { transform: scale(0.5); opacity: 0.85; }
-  100% { transform: scale(5.5); opacity: 0; }
+.pk-pin.besar {
+  --s: 50px;
+  animation: pin-jatuh 0.55s cubic-bezier(0.2, 0.8, 0.2, 1.1) both;
+}
+.pk-pin.aktif {
+  transform: scale(1.28);
+}
+.pk-pin-tetes {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: var(--w);
+  border: 2.5px solid #fff;
+  box-shadow: -3px 4px 10px -1px rgb(15 23 42 / 0.5);
+}
+.pk-pin-tetes > span {
+  display: flex;
+  transform: rotate(45deg);
+}
+.pk-pin-riak {
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  width: 36px;
+  height: 18px;
+  margin-left: -18px;
+  border-radius: 9999px;
+  background: var(--w);
+  opacity: 0;
+}
+.pk-pin.denyut .pk-pin-riak {
+  animation: gelombang-dering 1.6s ease-out infinite;
+}
+.pk-pin.denyut .pk-pin-tetes {
+  animation: pin-kedip 1.6s ease-in-out infinite;
+}
+.pk-pin-label {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 5px);
+  transform: translateX(-50%);
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: #7f1d1d;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgb(15 23 42 / 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.pk-pin.aktif .pk-pin-label,
+.pk-pin:hover .pk-pin-label {
+  opacity: 1;
+}
+@keyframes pin-kedip {
+  50% {
+    filter: brightness(1.25);
+  }
+}
+@keyframes pin-jatuh {
+  from {
+    opacity: 0;
+    transform: translateY(-26px);
+  }
+}
+.pk-radar {
+  position: absolute;
+  left: 50%;
+  bottom: -30px;
+  width: 60px;
+  height: 60px;
+  margin-left: -30px;
+  border-radius: 9999px;
+  border: 2px solid var(--w);
+  pointer-events: none;
+  animation: radar 2.2s ease-out infinite;
+}
+.pk-radar.r2 {
+  animation-delay: 1.1s;
+}
+@keyframes radar {
+  from {
+    transform: scale(0.5);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2.4);
+    opacity: 0;
+  }
 }
 
-/* Penanda posko: kotak hitam dengan jumlah personel siap. */
-.posko {
-  position: relative; display: flex; align-items: center; gap: 4px; padding: 3px 7px 3px 4px; border-radius: 8px;
-  background: #111; color: #fff; font: 700 11px/14px Inter, sans-serif; white-space: nowrap;
-  box-shadow: 0 1px 4px rgba(0,0,0,.35); border: 2px solid #fff; transition: transform .2s cubic-bezier(.2,.8,.3,1.3), background .3s;
-  transform-origin: left center;
+.pk-mitra-kotak {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--w);
+  border: 2px solid #fff;
+  box-shadow: 0 2px 8px -1px rgb(15 23 42 / 0.45);
+  animation: muncul-besar 0.4s ease both;
 }
-.posko .n { background: #fff; color: #111; border-radius: 4px; padding: 0 4px; font-size: 10.5px; }
-.posko.redup { background: #8f8f8f; }
-.posko.dipindai { animation: jejak-pindai 0.9s ease-out 1; }
-.posko.terpilih { background: #c8102e; transform: scale(1.15); z-index: 10; }
-.posko.siaga::after {
-  content: ''; position: absolute; inset: -5px; border-radius: 11px; border: 2px solid #d99a00; animation: jejak-kedip 1.2s ease-in-out infinite;
+
+/* ------------------------------------------------------------------ MapLibre */
+.maplibregl-map {
+  font-family: inherit;
 }
-@keyframes jejak-pindai {
-  0% { box-shadow: 0 0 0 0 rgba(200,16,46,.7); }
-  100% { box-shadow: 0 0 0 16px rgba(200,16,46,0); }
+.maplibregl-ctrl-group {
+  border-radius: 12px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 14px -6px rgb(15 23 42 / 0.4) !important;
 }
-.leaflet-marker-icon:hover .posko { transform: scale(1.12); }
-
-/* Label waktu tempuh di ujung garis pindai. */
-.label-eta { background: #fff; border: 1.5px solid #111; border-radius: 6px; padding: 1px 6px; font: 700 11px/16px Inter, sans-serif; box-shadow: 0 1px 3px rgba(0,0,0,.25); white-space: nowrap; }
-.label-eta.terbaik { background: #c8102e; border-color: #c8102e; color: #fff; }
-.leaflet-tooltip.tt-bersih { background: transparent; border: 0; box-shadow: none; padding: 0; }
-.leaflet-tooltip.tt-bersih::before { display: none; }
-
-/* Unit bergerak di rute. */
-.unit {
-  width: 26px; height: 26px; border-radius: 999px; background: #fff; border: 2.5px solid #111; display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 2px 6px rgba(0,0,0,.35);
+.maplibregl-ctrl-attrib {
+  font-size: 10px;
 }
-.unit.jalan { animation: jejak-letup .4s both; }
-.titik-mitra { width: 18px; height: 18px; border-radius: 5px; display: flex; align-items: center; justify-content: center; border: 1.5px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
-.titik-mitra.pindai { animation: jejak-pindai .9s ease-out 2; }
 
-/* Kartu opsi rekomendasi. */
-.kartu-opsi { transition: box-shadow .2s, transform .2s, border-color .2s; }
-.kartu-opsi:hover { box-shadow: 0 4px 14px rgba(0,0,0,.08); }
-.kartu-opsi.dipilih { border-color: #111; box-shadow: 0 0 0 2px #111; }
-
-/* Langkah analisis: centang muncul bergantian. */
-.langkah-analisis .bulat { transition: background .3s, border-color .3s, color .3s; }
-@keyframes jejak-putar { to { transform: rotate(360deg); } }
-.putar { animation: jejak-putar 0.9s linear infinite; }
-
-/* Pita tiket baru masuk */
-@keyframes jejak-tiket-baru {
-  0% { background: #fbe9ec; transform: translateX(-10px); opacity: 0; }
-  30% { opacity: 1; transform: none; }
-  100% { background: #fff; }
+/* kendali peta digeser ke kiri agar tidak tertutup panel kanan */
+.peta-utama .maplibregl-ctrl-bottom-right {
+  right: var(--panel-kanan, 0px);
+  transition: right 0.35s ease;
 }
-.tiket-baru { animation: jejak-tiket-baru 2.2s ease-out both; }
+.maplibregl-popup-content {
+  border-radius: 14px !important;
+  padding: 12px 14px !important;
+  box-shadow: 0 10px 30px -8px rgb(15 23 42 / 0.45) !important;
+}
+.maplibregl-popup {
+  z-index: 8;
+}
+.maplibregl-popup-close-button {
+  width: 26px;
+  height: 26px;
+  font-size: 18px;
+  color: #64748b;
+}
+.pp {
+  font-size: 12px;
+  line-height: 1.4;
+  color: #0f172a;
+}
+.pp-jenis {
+  font-size: 11px;
+  font-weight: 700;
+}
+.pp-nama {
+  margin: 1px 18px 6px 0;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.pp dl > div {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 8px;
+  padding: 3px 0;
+  border-top: 1px solid #f1f5f9;
+}
+.pp dt {
+  color: #64748b;
+}
+.pp dd {
+  font-weight: 600;
+}
+.pp-sumber {
+  margin-top: 6px;
+  font-size: 10px;
+  color: #64748b;
+}
 
-/* Status siaga kelurahan (prabencana) */
-.pompa-sensor { width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.35); }
-.pompa-sensor.meluap { animation: jejak-pindai 1.1s ease-out infinite; }
+/* gulir halus di panel */
+aside ::-webkit-scrollbar,
+.overflow-y-auto::-webkit-scrollbar {
+  width: 8px;
+}
+.overflow-y-auto::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* kartu yang melayang di atas peta */
+.kartu-peta {
+  border-radius: 16px;
+  background: rgb(255 255 255 / 0.97);
+  box-shadow:
+    0 0 0 1px rgb(15 23 42 / 0.07),
+    0 10px 28px -12px rgb(15 23 42 / 0.35);
+}
+@keyframes alir {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+.alir {
+  animation: alir 1.4s linear infinite;
+}

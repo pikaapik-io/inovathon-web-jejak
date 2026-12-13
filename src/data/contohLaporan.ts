@@ -1,6 +1,6 @@
 import type { SumberLaporan } from '../types';
 
-/** Lima contoh laporan untuk tombol "Contoh laporan" (tabel brief). Label: CONTOH. */
+/** Lima contoh ucapan alamat untuk menguji penerjemah lokasi (geocode.test.ts). Label: CONTOH. */
 export const CONTOH_LAPORAN: { teks: string; sumber: SumberLaporan; harapan: string; uji: string }[] = [
   {
     teks: 'Banjir depan SD Negeri Kertajaya, air setinggi lutut',

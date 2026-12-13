@@ -8,7 +8,7 @@ import { POSKO, RUMAH_POMPA, indeksRisiko, type Posko, type RumahPompa } from '.
 import { KODE_PETIR, type PrakiraanKota, type SlotCuaca } from './cuaca';
 import { wilayahPosko } from './rekomendasi';
 import { ID_GUDANG, stokTersedia } from './sarana';
-import { acakBerbenih } from './tiketContoh';
+import { acakBerbenih } from './panggilan';
 
 export const PARAMS_SIAGA = {
   /** Hujan 3 jam (mm) yang dianggap penuh (indeks 1): batas bawah "sangat lebat" BMKG per 3 jam. */

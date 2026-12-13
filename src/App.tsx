@@ -1,40 +1,30 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import Layout from './components/Layout';
-import Analisis from './pages/Analisis';
-import BukuJejak from './pages/BukuJejak';
-import BukuJejakIndeks from './pages/BukuJejakIndeks';
-import CaraKerja from './pages/CaraKerja';
-import Dasbor from './pages/Dasbor';
-import GerbangMutu from './pages/GerbangMutu';
-import Lapor from './pages/Lapor';
-import Masuk from './pages/Masuk';
-import PusatKeputusan from './pages/PusatKeputusan';
-import ModePD from './pages/ModePD';
-import Registri from './pages/Registri';
-import SiagaPrabencana from './pages/SiagaPrabencana';
-import Validasi from './pages/Validasi';
+
+// Tiap halaman dimuat sendiri-sendiri: Mutu Data dan Kunci Bersama tidak perlu mengunduh mesin peta.
+const LayarCC112 = lazy(() => import('./pages/CC112'));
+const Petugas = lazy(() => import('./pages/Petugas'));
+const MutuData = lazy(() => import('./pages/MutuData'));
+const KunciBersama = lazy(() => import('./pages/KunciBersama'));
+
+const Memuat = () => (
+  <div className="flex h-full items-center justify-center text-[15px] text-slate-600">
+    <span className="memuat-titik">Memuat</span>
+  </div>
+);
 
 export default function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route element={<Layout />}>
-          <Route path="/" element={<Dasbor />} />
-          <Route path="/keputusan" element={<PusatKeputusan />} />
-          <Route path="/siaga" element={<SiagaPrabencana />} />
-          <Route path="/lapor" element={<Lapor />} />
-          <Route path="/jejak" element={<BukuJejakIndeks />} />
-          <Route path="/jejak/:eventId" element={<BukuJejak />} />
-          <Route path="/mutu" element={<GerbangMutu />} />
-          <Route path="/registri" element={<Registri />} />
-          <Route path="/analisis" element={<Analisis />} />
-          <Route path="/cara-kerja" element={<CaraKerja />} />
-          <Route path="/validasi" element={<Validasi />} />
-        </Route>
-        <Route path="/masuk" element={<Masuk />} />
-        <Route path="/pd/:kode" element={<ModePD />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+      <Suspense fallback={<Memuat />}>
+        <Routes>
+          <Route path="/" element={<LayarCC112 />} />
+          <Route path="/petugas" element={<Petugas />} />
+          <Route path="/mutu" element={<MutuData />} />
+          <Route path="/kunci" element={<KunciBersama />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Suspense>
     </BrowserRouter>
   );
 }

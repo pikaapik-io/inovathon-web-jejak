@@ -111,12 +111,3 @@ export function namaEntri(e: Pick<EntriGazetteer, 'nama' | 'segmen'>): string {
 }
 
 export const asetPerId = new Map(ASET.map((a) => [a.asset_id, a]));
-
-// Dataset BPBD asli (AKTUAL) — taruh file di src/data/bpbd_kejadian_2026.csv; tombol di Gerbang Mutu aktif otomatis.
-const berkasCsv = import.meta.glob('./*.csv', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>;
-const JALUR_CSV_BPBD = './bpbd_kejadian_2026.csv';
-export const ADA_CSV_BPBD = JALUR_CSV_BPBD in berkasCsv;
-export async function muatCsvBPBD(): Promise<string | null> {
-  const muat = berkasCsv[JALUR_CSV_BPBD];
-  return muat ? muat() : null;
-}

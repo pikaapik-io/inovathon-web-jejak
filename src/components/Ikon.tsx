@@ -13,6 +13,7 @@ const PATH: Record<string, string[]> = {
   perbesar: ['M8 3H5a2 2 0 0 0-2 2v3', 'M21 8V5a2 2 0 0 0-2-2h-3', 'M16 21h3a2 2 0 0 0 2-2v-3', 'M3 16v3a2 2 0 0 0 2 2h3'],
   perkecil: ['M8 3v3a2 2 0 0 1-2 2H3', 'M21 8h-3a2 2 0 0 1-2-2V3', 'M16 21v-3a2 2 0 0 1 2-2h3', 'M3 16h3a2 2 0 0 1 2 2v3'],
   putar: ['M6 3l14 9-14 9V3z'],
+  ulang: ['M3 12a9 9 0 1 0 3-6.7L3 8', 'M3 3v5h5'],
   henti: ['M6 6h12v12H6z'],
   otomatis: ['M13 2 3 14h9l-1 8 10-12h-9l1-8z'],
   hp: ['M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z', 'M12 18h.01'],
@@ -65,6 +66,23 @@ const PATH: Record<string, string[]> = {
     'm22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65',
   ],
   target: ['C12 12 10', 'C12 12 6', 'C12 12 2'],
+  cari: ['C11 11 8', 'm21 21-4.3-4.3'],
+  navigasi: ['M3 11l19-9-9 19-2-8-8-2z'],
+  suara: ['M11 5 6 9H2v6h4l5 4V5z', 'M15.54 8.46a5 5 0 0 1 0 7.07', 'M19.07 4.93a10 10 0 0 1 0 14.14'],
+  bisu: ['M11 5 6 9H2v6h4l5 4V5z', 'm23 9-6 6', 'm17 9 6 6'],
+  kiri: ['m15 18-6-6 6-6'],
+  kanan: ['m9 18 6-6-6-6'],
+  bawah: ['m6 9 6 6 6-6'],
+  kubus: ['M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z', 'm3.3 7 8.7 5 8.7-5', 'M12 22V12'],
+  tutupTelepon: [
+    'M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91',
+    'M22 2 2 22',
+  ],
+  pesan: ['M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'],
+  tambah: ['M12 5v14', 'M5 12h14'],
+  telinga: ['M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0', 'M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4'],
+  centang: ['M20 6 9 17l-5-5'],
+  lalin: ['M9 2h6a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z', 'C12 7 1.5', 'C12 12 1.5', 'C12 17 1.5'],
 };
 
 export type NamaIkon = keyof typeof PATH;
@@ -94,7 +112,7 @@ export default function Ikon({ nama, ukuran = 18, className = '', tebal = 2 }: {
   );
 }
 
-/** Versi string SVG untuk ikon Leaflet (divIcon). */
+/** Versi string SVG untuk penanda peta (elemen HTML MapLibre). */
 export function svgIkon(nama: NamaIkon, ukuran = 14, warna = '#fff', tebal = 2.2): string {
   const isi = PATH[nama]
     .map((d) => {

@@ -51,12 +51,18 @@ const KATA_RAWAN: [string, string][] = [
   ['margomulyo', 'Margomulyo'],
 ];
 
-/** Tingkat kepadatan kota per jam 0..1 dari profil kecelakaan per jam CC112 (proksi keramaian lalu lintas). */
+/**
+ * Pola jam berangkat-pulang kerja kota besar (ASUMSI): puncak pagi 07.00 dan sore 17.00.
+ * Dipadukan dengan profil kecelakaan per jam CC112 (AKTUAL) yang puncaknya pagi saja.
+ */
+export const POLA_KOMUTER = [0.1, 0.06, 0.05, 0.05, 0.1, 0.3, 0.7, 1, 0.85, 0.6, 0.55, 0.6, 0.65, 0.6, 0.6, 0.75, 0.95, 1, 0.85, 0.65, 0.5, 0.4, 0.3, 0.18];
+
+/** Tingkat kepadatan kota per jam 0..1: 50% profil kecelakaan CC112 + 50% pola komuter. */
 export function kepadatanJam(jam: number): number {
   const d = CC112.kecelakaan_per_jam;
   const maks = Math.max(...d);
   const j = ((Math.floor(jam) % 24) + 24) % 24;
-  return d[j] / maks;
+  return 0.5 * (d[j] / maks) + 0.5 * POLA_KOMUTER[j];
 }
 
 export interface JaringanMentah {
@@ -374,7 +380,7 @@ export interface Rute {
   lewat: string[];
 }
 
-function titikSisi(g: Graf, e: number, dariA: boolean): [number, number][] {
+export function titikSisi(g: Graf, e: number, dariA: boolean): [number, number][] {
   const pts: [number, number][] = [];
   let la = g.lat[g.ea[e]];
   let ln = g.lng[g.ea[e]];

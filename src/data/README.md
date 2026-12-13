@@ -1,23 +1,22 @@
 # Data JEJAK
 
-Semua data di folder ini dibaca saat build, tanpa server. Setiap record membawa `label_data`.
+Semua data di folder ini dibaca saat build, tanpa server. Label AKTUAL tampil di layar sebagai "Data resmi", ASUMSI "Perkiraan", CONTOH "Contoh".
 
 | Berkas | Isi | Label | Asal |
 | --- | --- | --- | --- |
 | `wilayah.json` | Kode provinsi, kota, 31 kecamatan, 153 kelurahan | AKTUAL | Kepmendagri No. 300.2.2-2138 Tahun 2025, disalin dari github.com/cahyadsn/wilayah |
 | `gazetteer.json` | 153 kelurahan, 25 landmark, 45 segmen dari 24 jalan rawan genangan | CONTOH | OpenStreetMap, diambil 8 Des 2026, **belum dicek visual** (`terverifikasi: false`) |
-| `gazetteer_luas.json` | Seluruh kota: 14.294 titik ruas jalan bernama (jalan > 1,2 km dipecah per ±1 km) dan 6.777 tempat (sekolah, tempat ibadah, kantor, pasar, RS, perumahan/kampung, dll.) di 153 kelurahan | CONTOH | OpenStreetMap, diambil 10 Des 2026, **belum dicek visual**. Dimuat belakangan (±474 KB gzip) hanya di Catat Laporan |
+| `gazetteer_luas.json` | Seluruh kota: 14.294 titik ruas jalan bernama (jalan > 1,2 km dipecah per ±1 km) dan 6.777 tempat (sekolah, tempat ibadah, kantor, pasar, RS, perumahan/kampung, dll.) di 153 kelurahan | CONTOH | OpenStreetMap, diambil 10 Des 2026, **belum dicek visual**. Dimuat belakangan (±474 KB gzip) hanya saat operator mencari lokasi |
 | `batas_wilayah.json` | Batas Kota Surabaya dan 153 kelurahan, disederhanakan ±25 m | CONTOH | Batas administratif OpenStreetMap. Dipakai untuk menentukan kelurahan dari titik dan menolak titik di luar kota |
 | `assets.json` | 15 rumah pompa + pompa, 22 pos pantau, 4 truk DPKP, 3 unit BPBD | CONTOH | Rumah pompa dan pos pemadam dari OSM; jumlah pompa, status, pos pantau, unit BPBD = ilustrasi |
-| `jaringan_jalan.json` | Graf jalan kota: 38.157 simpul, 48.737 ruas (kelas, nama, satu arah, geometri), komponen terhubung terbesar | CONTOH | OpenStreetMap (Overpass), `scripts/build_jaringan_jalan.py`. Dimuat belakangan (±604 KB gzip) hanya di Pusat Keputusan |
+| `jaringan_jalan.json` | Graf jalan kota: 38.157 simpul, 48.737 ruas (kelas, nama, satu arah, geometri), komponen terhubung terbesar | CONTOH | OpenStreetMap (Overpass), `scripts/build_jaringan_jalan.py`. Dimuat belakangan (±604 KB gzip) di Layar 112 |
 | `bpbd/posko.json` | 10 Posko Terpadu Kedaruratan: titik, personel, wilayah tanggung jawab (seluruh/sebagian/kolaborasi) per kode kelurahan | AKTUAL | Shapefile "Lokasi Posko Terpadu Kedaruratan Kota Surabaya" (BPBD) |
 | `bpbd/rumah_pompa.json` | 83 rumah pompa berkoordinat, kode `RP-xxxx` | AKTUAL | "Data Rumah Pompa Tahun 2025" (996 baris, 913 kosong; lihat `mutu_sumber.json`) |
 | `bpbd/peralatan.json` | 132 jenis alat, kode `ALT-xxx`, jumlah baik/rusak | AKTUAL | "Peralatan Darlog.xlsx". Pembagian ke posko di `src/lib/sarana.ts` = CONTOH sampai BPBD mengisi `PEMBAGIAN_NYATA` |
 | `bpbd/patahan.json` | 3 segmen patahan aktif (UTM 49S → WGS84) | AKTUAL | Shapefile "PATAHAN AKTIF SURABAYA" |
 | `bpbd/risiko_kelurahan.json` | Indeks 11 bahaya × 153 kelurahan (rata-rata, cakupan, porsi tinggi) | AKTUAL (turunan) | Diturunkan dari warna piksel peta JPG "Peta Risiko Bencana" BPBD, `scripts/build_risiko_krb.py` (georeferensi dari garis grid, sisa ≤ 0,2 px) |
 | `bpbd/faskes.json`, `bpbd/damkar.json` | 113 faskes (RS/RSUD/puskesmas, tanda buka 24 jam), 13 pos pemadam | CONTOH | OpenStreetMap; 23 puskesmas 24 jam dicocokkan dengan paparan Command Center 112 |
-| `bpbd/mutu_sumber.json` | Temuan mutu berkas BPBD (kelengkapan, konsistensi, keunikan, akurasi, keterlacakan) | AKTUAL | Dihitung `scripts/build_data_bpbd.py`; tampil di Gerbang Mutu |
-| `bpbd_kejadian_2026.csv` | **Belum ada.** Unduhan Satu Data asli, 141 baris, tanpa dibersihkan | AKTUAL | Taruh di sini; tombol "Muat dataset BPBD 2026 (AKTUAL)" dan uji kalibrasi aktif otomatis |
+| `bpbd/mutu_sumber.json` | Temuan mutu berkas BPBD (kelengkapan, konsistensi, keunikan, akurasi, keterlacakan) | AKTUAL | Dihitung `scripts/build_data_bpbd.py`; tampil di `/mutu` |
 
 `gazetteer.json`, `assets.json`, dan `wilayah.json` dibuat oleh `scripts/build_data_osm.py` (lihat docstring di skrip untuk cara mengunduh masukannya).
 
@@ -57,5 +56,3 @@ Entri `JALAN` memakai satu titik wakil per segmen. Jalan lebih dari ±1 km sebai
   "lat": -7.29, "lng": 112.74, "status": "SIAP", "label_data": "CONTOH" }
 { "asset_id": "AST-RP012-P03", "jenis": "POMPA", "induk_id": "AST-RP012", ... }
 ```
-
-Seed demo (`seed.ts`) mencari lokasi lewat nama jalan di gazetteer, misalnya "Jalan Kenjeran" segmen 2. Bila nama itu tidak ada di file pengganti, seed memakai kelurahan cadangan, jadi demo tetap jalan.
