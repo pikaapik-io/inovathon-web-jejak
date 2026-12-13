@@ -67,13 +67,17 @@ const TAB: [Tab, string][] = [
   ['SARANA', 'Pos & sarana'],
 ];
 type Warnai = 'SIAGA' | 'BANJIR' | null;
+const IKON_TAB: Record<Tab, NamaIkon> = { PREDIKSI: 'gelombang', ANALITIK: 'grafik', SARANA: 'rumah' };
 const LABEL_LAPIS: Record<JenisFasilitas, string> = { posko: 'Posko', damkar: 'Damkar', faskes: 'RS', pompa: 'Pompa', pantau: 'Pos pantau' };
 const WARNA_RISIKO = { RENDAH: '#93C5FD', SEDANG: '#3B82F6', TINGGI: '#1E3A8A' } as const;
 
 /** Bagian peta yang tertutup panel (px). */
 const RUANG_TELEPON = { top: 10, bottom: 10, left: 480, right: 10 };
-const RUANG_SIAGA = { top: 134, bottom: 150, left: 350, right: 380 };
-const RUANG_LEGA = { ...RUANG_SIAGA, bottom: 60 };
+/** Lebar rel tab di tepi kiri/kanan dan panel yang dibuka darinya (px). */
+const REL = 76;
+const JARAK = 8;
+const PANEL_KIRI = 336;
+const PANEL_KANAN = 360;
 
 const jumlahOPD = (unit: UnitTugas[]) => new Set(unit.map((u) => (u.opd === 'MITRA' ? u.id : u.opd))).size;
 
@@ -142,6 +146,9 @@ export default function LayarCC112() {
   const [unitPilih, setUnitPilih] = useState<{ kejadian: string; unit: string } | null>(null);
   const [kecil, setKecil] = useState(() => localStorage.getItem('jejak-lapisan-kecil') === '1');
   const [tab, setTab] = useState<Tab>('PREDIKSI');
+  // panel kiri/kanan bisa ditutup agar peta lega; pilihan diingat di peramban
+  const [kiriBuka, setKiriBuka] = useState(() => localStorage.getItem('jejak-panel-kiri') !== '0');
+  const [kananBuka, setKananBuka] = useState(() => localStorage.getItem('jejak-panel-kanan') === '1');
   const [saring, setSaring] = useState<KelompokJenis | null>(null);
   const [warnai, setWarnai] = useState<Warnai>('SIAGA');
   const [patahan, setPatahan] = useState(true);
@@ -524,7 +531,29 @@ export default function LayarCC112() {
     // selama telepon pos pantau disembunyikan: tidak mengirim bantuan
     return tel ? semua.filter((j) => j !== 'pantau') : semua;
   }, [sarana, !!tel]); // eslint-disable-line react-hooks/exhaustive-deps
-  const ruang = tel ? RUANG_TELEPON : kecil ? RUANG_LEGA : RUANG_SIAGA;
+  const aturKiri = (x: boolean) => {
+    localStorage.setItem('jejak-panel-kiri', x ? '1' : '0');
+    setKiriBuka(x);
+  };
+  const aturKanan = (x: boolean) => {
+    localStorage.setItem('jejak-panel-kanan', x ? '1' : '0');
+    setKananBuka(x);
+  };
+  /** tab kanan: klik tab yang sedang terbuka menutup panel, tab lain membukanya */
+  const klikTabKanan = (t: Tab) => {
+    if (kananBuka && tab === t && !kejadianFokus) return aturKanan(false);
+    setFokus(null);
+    if (tab !== t) pilihTab(t);
+    aturKanan(true);
+  };
+  // rincian kejadian terpilih selalu tampil di kanan; ditutup kembali ke keadaan semula
+  const kananTampil = !!kejadianFokus || kananBuka;
+  const lebarKiri = 12 + REL + (kiriBuka ? JARAK + PANEL_KIRI : 0);
+  const lebarKanan = 12 + REL + (kananTampil ? JARAK + PANEL_KANAN : 0);
+  const ruang = useMemo(
+    () => (tel ? RUANG_TELEPON : { top: 134, bottom: kecil ? 60 : 150, left: lebarKiri + 14, right: lebarKanan + 20 }),
+    [!!tel, kecil, lebarKiri, lebarKanan], // eslint-disable-line react-hooks/exhaustive-deps
+  );
 
   const klikPeta = useCallback(
     (lat: number, lng: number) => {
@@ -598,7 +627,7 @@ export default function LayarCC112() {
         }
       />
 
-      <main className="peta-utama relative min-h-0 flex-1 overflow-hidden" style={{ '--panel-kanan': tel ? '0px' : '376px' } as CSSProperties}>
+      <main className="peta-utama relative min-h-0 flex-1 overflow-hidden" style={{ '--panel-kanan': tel ? '0px' : `${lebarKanan + 4}px` } as CSSProperties}>
         <Peta3D
           className="absolute inset-0"
           graf={graf}
@@ -790,12 +819,20 @@ export default function LayarCC112() {
               </div>
             </section>
 
-            <aside className="absolute bottom-3 left-3 top-[84px] z-10 flex w-[336px] flex-col gap-2.5">
-              <PanelKiri berjalan={terlihat} semua={kejadian} sekarang={sekarang} fokus={fokus} onFokus={setFokus} judul={saring ? LABEL_SINGKAT[saring] : 'Berjalan'} />
+            <aside className="pointer-events-none absolute bottom-3 left-3 top-[84px] z-10 flex gap-2">
+              <Rel>
+                <TombolRel ikon="awas" label="Kejadian" aktif={kiriBuka} jumlah={mendesak.length} merah={nada.MERAH > 0} onKlik={() => aturKiri(!kiriBuka)} />
+              </Rel>
+              {kiriBuka && (
+                <div className="muncul pointer-events-auto relative flex min-h-0 flex-col gap-2.5" style={{ width: PANEL_KIRI }}>
+                  <PanelKiri berjalan={terlihat} semua={kejadian} sekarang={sekarang} fokus={fokus} onFokus={setFokus} judul={saring ? LABEL_SINGKAT[saring] : 'Berjalan'} />
+                  <TombolTutup onKlik={() => aturKiri(false)} label="Tutup panel kejadian" />
+                </div>
+              )}
             </aside>
 
             {/* saring jenis kejadian */}
-            <div className="pointer-events-none absolute left-[358px] right-[384px] top-[84px] z-10 flex justify-center">
+            <div className="pointer-events-none absolute top-[84px] z-10 flex justify-center transition-[left,right] duration-300" style={{ left: lebarKiri + 10, right: lebarKanan + 10 }}>
               <div className="kartu-peta pointer-events-auto flex flex-wrap justify-center gap-0.5 p-1">
                 <Chip aktif={!saring} onKlik={() => setSaring(null)} jumlah={mendesak.length} label="Semua" />
                 {/* hanya jenis yang sedang terjadi, supaya baris tetap pendek */}
@@ -814,7 +851,14 @@ export default function LayarCC112() {
               </div>
             </div>
 
-            <aside key={kejadianFokus?.id ?? 'umum'} className="kartu-peta muncul absolute bottom-3 right-3 top-[84px] z-10 flex w-[360px] flex-col overflow-hidden !bg-[#F8FAFC]">
+            <aside className="pointer-events-none absolute bottom-3 right-3 top-[84px] z-10 flex flex-row-reverse gap-2">
+              <Rel>
+                {TAB.map(([t, l]) => (
+                  <TombolRel key={t} ikon={IKON_TAB[t]} label={l} aktif={kananBuka && !kejadianFokus && tab === t} onKlik={() => klikTabKanan(t)} />
+                ))}
+              </Rel>
+              {kananTampil && (
+            <div key={kejadianFokus?.id ?? 'umum'} className="kartu-peta muncul pointer-events-auto flex flex-col overflow-hidden !bg-[#F8FAFC]" style={{ width: PANEL_KANAN }}>
               {kejadianFokus ? (
                 <PanelKejadian
                   k={kejadianFokus}
@@ -844,6 +888,9 @@ export default function LayarCC112() {
                         {l}
                       </button>
                     ))}
+                    <button className="my-1.5 ml-1 shrink-0 rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900" onClick={() => aturKanan(false)} title="Tutup panel" aria-label="Tutup panel kanan">
+                      <Ikon nama="tutup" ukuran={17} />
+                    </button>
                   </div>
                   <div key={tab} className="muncul min-h-0 flex-1 overflow-y-auto">
                     {tab === 'PREDIKSI' && <PanelPrediksi p={prediksi} jam={jamSekarang} onSorot={sorotFasilitas} />}
@@ -852,10 +899,12 @@ export default function LayarCC112() {
                   </div>
                 </>
               )}
+            </div>
+              )}
             </aside>
 
             {/* lalu lintas & lapisan peta */}
-            <div className="pointer-events-none absolute bottom-3 left-[358px] right-[424px] z-10 flex justify-center">
+            <div className="pointer-events-none absolute bottom-3 z-10 flex justify-center transition-[left,right] duration-300" style={{ left: lebarKiri + 10, right: lebarKanan + 50 }}>
               {kecil ? (
                 <button className="kartu-peta muncul pointer-events-auto flex items-center gap-2 px-3.5 py-2 text-[13px] font-bold text-slate-900 hover:bg-white" onClick={() => aturKecil(false)} aria-expanded={false}>
                   <Ikon nama="lapisan" ukuran={16} /> Lalu lintas dan lapisan peta
@@ -975,6 +1024,36 @@ function Chip({ aktif, onKlik, ikon, label, jumlah }: { aktif: boolean; onKlik: 
 }
 
 /** Tombol nyala/mati satu lapisan peta. */
+/** Rel tab tegak di tepi layar; tiap tombol membuka atau menutup panel di sebelahnya. */
+function Rel({ children }: { children: ReactNode }) {
+  return <nav className="kartu-peta pointer-events-auto flex shrink-0 flex-col gap-1 self-start p-1.5" style={{ width: REL }}>{children}</nav>;
+}
+
+function TombolRel({ ikon, label, aktif, onKlik, jumlah, merah }: { ikon: NamaIkon; label: string; aktif: boolean; onKlik: () => void; jumlah?: number; merah?: boolean }) {
+  return (
+    <button
+      onClick={onKlik}
+      aria-pressed={aktif}
+      title={aktif ? `Tutup ${label}` : `Buka ${label}`}
+      className={`relative flex w-full flex-col items-center gap-1 rounded-xl px-1 py-2 text-[11px] font-bold leading-tight tracking-tight transition ${aktif ? 'bg-slate-900 text-[#fff]' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}`}
+    >
+      <Ikon nama={ikon} ukuran={20} />
+      <span className="w-full text-center" style={{ fontSize: 11, lineHeight: 1.2 }}>{label}</span>
+      {jumlah !== undefined && jumlah > 0 && (
+        <span className={`absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-[10px] font-extrabold text-white ${merah ? 'bg-red-600' : 'bg-slate-500'}`}>{jumlah}</span>
+      )}
+    </button>
+  );
+}
+
+function TombolTutup({ onKlik, label }: { onKlik: () => void; label: string }) {
+  return (
+    <button onClick={onKlik} title={label} aria-label={label} className="absolute -right-3 top-1/2 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-white text-slate-600 shadow-md ring-1 ring-slate-200 hover:text-slate-900">
+      <Ikon nama="kiri" ukuran={15} />
+    </button>
+  );
+}
+
 function Lapis({ aktif, onKlik, warna, label }: { aktif: boolean; onKlik: () => void; warna: string; label: string }) {
   return (
     <button
