@@ -58,7 +58,8 @@ export function nilaiMutuTiket(k: Kejadian, semua: Kejadian[], sekarang: number)
 
   // ---- Kelengkapan
   if (!k.pelapor.nama || /tanpa nama/i.test(k.pelapor.nama)) t('LENGKAP', 0.2, 'Nama pelapor kosong');
-  if (!k.pelapor.telepon || k.pelapor.telepon === '-') t('LENGKAP', 0.25, 'Nomor telepon pelapor kosong (tidak bisa dihubungi balik)');
+  // tiket dari alat EWS memang tidak punya nomor pelapor
+  if (!k.ews && (!k.pelapor.telepon || k.pelapor.telepon === '-')) t('LENGKAP', 0.25, 'Nomor telepon pelapor kosong (tidak bisa dihubungi balik)');
   if (!k.alamat.trim()) t('LENGKAP', 0.2, 'Alamat kejadian kosong');
   if (!k.patokan.trim() && k.lokasi.jenis_cocok !== 'LANDMARK') t('LENGKAP', 0.1, 'Tanpa patokan lokasi');
   const terjawab = Object.keys(k.jawaban).length;
@@ -70,7 +71,7 @@ export function nilaiMutuTiket(k: Kejadian, semua: Kejadian[], sekarang: number)
   else if (k.lokasi.keyakinan < 0.6) t('LOKASI', 0.3, `Keyakinan lokasi rendah (${Math.round(k.lokasi.keyakinan * 100)}%)`);
 
   // ---- Ketepatan waktu
-  if (k.durasi_detik > PARAMS_MUTU.KIRIM_DETIK) t('WAKTU', 0.25, `Tiket baru terkirim ${Math.round(k.durasi_detik / 60)} menit setelah telepon diangkat`);
+  if (k.durasi_detik > PARAMS_MUTU.KIRIM_DETIK) t('WAKTU', 0.25, `Tiket baru terkirim ${Math.round(k.durasi_detik / 60)} menit setelah ${k.ews ? 'alarm EWS mulai' : 'telepon diangkat'}`);
   for (const u of k.unit) {
     if (u.opd === 'MITRA') continue;
     if (u.status === 'DIKIRIM' && sekarang - k.waktu_kirim > PARAMS_MUTU.TERIMA_MENIT * 60_000) t('WAKTU', 0.2, `${u.nama} belum menerima tiket > ${PARAMS_MUTU.TERIMA_MENIT} menit`);

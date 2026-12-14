@@ -9,10 +9,12 @@ import { formatJarak, jarakM } from '../../lib/geo';
 import { jumlahBarang } from '../../lib/kirim';
 import { DIMENSI, kataSkor, nilaiMutuTiket, URUT_DIMENSI, warnaSkor } from '../../lib/mutuTiket';
 import { daftarAktivitas, KATA_NADA, kalimatStatus, nadaKejadian, WARNA_NADA } from '../../lib/nada';
+import { responTime, statusLaporan, teksOpenTiket, teksPenanganan, tipeKejadian } from '../../lib/tiket112';
 import { KELOMPOK } from '../../lib/triase';
 import { aksiUnit, kataStatusUnit, langkahUnit, OPD, type StatusUnit, type UnitTugas } from '../../lib/unit';
 import { sisaMenitUnit, type Kejadian } from '../../store/useCC112';
 import Ikon, { type NamaIkon } from '../Ikon';
+import TeksLaporan from './TeksLaporan';
 import { ChipSkala, LabelData } from './umum';
 
 function Bagian({ judul, ikon, label, children }: { judul: string; ikon: NamaIkon; label?: ReactNode; children: ReactNode }) {
@@ -157,9 +159,37 @@ export default function PanelKejadian({
               <p className="mt-1.5 text-[12px] leading-snug text-slate-600">Catatannya tetap tersimpan di daftar Selesai untuk laporan.</p>
             </div>
           )}
-          {k.ucapan && <blockquote className="rounded-xl bg-slate-100 px-3 py-2 text-[13px] italic leading-snug text-slate-700">“{k.ucapan}”</blockquote>}
-          {k.alasan_skala.length > 0 && <p className="text-[12px] text-slate-600">Dari jawaban penelepon: {k.alasan_skala.join(', ')}.</p>}
         </div>
+
+        <Bagian judul="Open ticket" ikon="dokumen">
+          <dl className="mb-2 text-[12px]">
+            {[
+              ['No Laporan', k.id],
+              ['Tipe kejadian', tipeKejadian(k)],
+              ['Kejadian', k.uraian || '-'],
+              ['Catatan lokasi', k.patokan || '-'],
+              ['Pelapor', `${k.pelapor.nama}${k.pelapor.peran ? ` (${k.pelapor.peran})` : ''}, ${k.pelapor.telepon}`],
+              ['Call taker', k.call_taker || '-'],
+              ['Status laporan', statusLaporan(k)],
+            ].map(([a, b]) => (
+              <div key={a} className="grid grid-cols-[100px_1fr] gap-2 border-b border-slate-100 py-1.5">
+                <dt className="text-slate-600">{a}</dt>
+                <dd className="font-semibold leading-snug text-slate-900 [overflow-wrap:anywhere]">{b}</dd>
+              </div>
+            ))}
+          </dl>
+          <TeksLaporan judul="Teks open ticket" buat={(samar) => teksOpenTiket(k, samar)} />
+        </Bagian>
+
+        {(k.waktu_status.TIBA || k.penanganan) && (
+          <Bagian judul="Laporan penanganan" ikon="centang">
+            <p className="mb-2 text-[12px] leading-snug text-slate-600">
+              Respon time <b className="text-slate-900">{responTime(k) ?? '-'} menit</b> sejak open ticket.{' '}
+              {k.penanganan ? `Diisi ${k.penanganan.oleh} pukul ${jamMenit(k.penanganan.waktu)}.` : 'Petugas belum mengisi kronologi dan catatan di HP.'}
+            </p>
+            <TeksLaporan judul="Teks laporan penanganan" buat={(samar) => teksPenanganan(k, samar)} />
+          </Bagian>
+        )}
 
         <Bagian judul={`Unit dikerahkan (${k.unit.length})`} ikon="truk">
           <p className="mb-2 text-[12px] leading-snug text-slate-600">
@@ -199,7 +229,7 @@ export default function PanelKejadian({
         <Bagian judul="Langkah demi langkah" ikon="jam">
           <ol className="relative space-y-2.5 before:absolute before:bottom-2 before:left-[5px] before:top-2 before:w-px before:bg-slate-300">
             {[
-              { kunci: 'masuk', waktu: k.waktu_masuk, warna: '#0f172a', teks: `Telepon dari ${k.pelapor.nama} diterima` },
+              { kunci: 'masuk', waktu: k.waktu_masuk, warna: '#0f172a', teks: k.ews ? `Alarm ${k.ews.id} mulai berbunyi` : `Telepon dari ${k.pelapor.nama} diterima` },
               { kunci: 'kirim', waktu: k.waktu_kirim, warna: '#0f172a', teks: `Tiket dikirim ke ${k.unit.length} unit` },
               ...kronologi.map((a) => ({ kunci: a.kunci, waktu: a.waktu, warna: OPD[a.unit.opd].warna, teks: `${a.unit.nama} ${a.teks}` })),
             ].map((b) => (
@@ -219,7 +249,7 @@ export default function PanelKejadian({
           </div>
           <dl className="mt-2 text-[12px]">
             {[
-              ['Tiket 112', k.id],
+              ['No Laporan 112', k.id],
               ...k.unit.filter((u) => u.opd !== 'MITRA').map((u) => [u.nama, u.nomor_lokal ?? 'menunggu diterima']),
               ['Kode kelurahan', k.lokasi.kelurahan_code],
               ['Kode aset posko', k.unit.filter((u) => u.posko_id).map((u) => u.posko_id).join(', ') || '-'],

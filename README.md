@@ -25,11 +25,33 @@ Deploy Vercel: impor repo, preset Vite. `vercel.json` sudah mengarahkan semua ru
 
 | Rute | Isi |
 | --- | --- |
-| `/` | **Layar 112** (layar ≥ 1024 px): peta 3D, daftar kejadian, telepon simulasi, alur terima telepon → lokasi → pertanyaan → bantuan → kirim, tab Prediksi, Kinerja, Pos & sarana. Jalur unit mengalir ke lokasi dengan status menuju / tiba / selesai; klik kartu unit untuk melihat satu pos saja; kejadian selesai bisa dihapus dari peta |
+| `/` | **Layar 112** (layar ≥ 1024 px): peta 3D, daftar kejadian, telepon simulasi, alur terima telepon → lokasi → pertanyaan → bantuan → kirim, tab Prediksi, EWS, Kinerja, Pos & sarana. Jalur unit mengalir ke lokasi dengan status menuju / tiba / selesai; klik kartu unit untuk melihat satu pos saja; kejadian selesai bisa dihapus dari peta |
 | `/petugas` | **HP petugas**: pilih unit (10 posko BPBD, Damkar, Dinkes, DSDABM, Dinsos), terima tiket, lalu satu tombol per langkah |
 | `/mutu` | **Mutu Data**: nilai tiket hari ini, pemeriksa CSV, temuan di berkas BPBD |
 | `/kunci` | **Kunci Bersama**: cari kejadian dari nomor dinas mana pun, daftar kode posko, rumah pompa, peralatan, kelurahan |
 | `/analitik` | **Analitik**: titik rawan per kelurahan, tren bulanan, dan usulan memindah atau menambah posko dengan dampak sebelum dan sesudah |
+| `/rekap` | **Rekap bulanan**: ringkasan tiket per bulan, unduh Excel atau PDF |
+
+## Struktur tiket
+
+Kode: `src/lib/tiket112.ts`. Susunannya mengikuti dua teks yang dipakai CC112 (Desember 2026):
+
+- **Open ticket** ("LAPORAN DARURAT 112"): No Laporan, tipe kejadian, kepada, uraian kejadian, pelapor dan perannya, lokasi, catatan lokasi, tautan titik, channel, call taker, status laporan, waktu respon terakhir, lat/long. Dibuat saat operator mengirim tiket.
+- **Laporan penanganan**: waktu open ticket, tiba, respon time, identitas pasien (kejadian medis dan kecelakaan), kronologi, catatan, petugas di lokasi. Diisi petugas di `/petugas` setelah tiba.
+- **No Laporan** = `D` + YYMMDD + 10 digit. Arti 10 digit terakhir di sistem CC112 belum diketahui; JEJAK memakai milidetik hari itu + urutan 2 digit.
+- **Respon time** = menit penuh dari open ticket sampai unit lapangan pertama tiba.
+- Status "Baru" berasal dari contoh CC112. "Diproses" dan "Selesai" adalah padanan buatan tim.
+- Teks yang disalin menyamarkan nama, nomor, dan alamat pribadi kecuali operator mematikannya. Uraian, kronologi, dan catatan ditulis bebas, jadi tidak ikut disamarkan. Identitas pasien hanya disimpan di browser dan tidak masuk arsip rekap.
+
+## EWS banjir
+
+Kode: `src/lib/ews.ts` (alat, pesan, alarm), `src/hooks/useEWS.ts` (putaran simulasi), `src/components/cc112/PanelEWS.tsx`. Alat mengikuti diagram alir tim: siapkan komponen, sambungkan internet dan MQTT sampai berhasil, baca sensor, tampilkan di LCD, nyalakan alarm bila di luar batas aman, kirim data, ulangi.
+
+- **Semua data EWS masih simulasi.** Titik alat (8 rumah pompa di kelurahan rawan banjir), batas aman 5 sampai 100 cm, dan bacaan tiap 3 detik ada di `PARAMS_EWS` dan perlu diganti dengan data alat sebenarnya.
+- **Alarm tidak mengirim bantuan sendiri.** Operator memeriksa keadaan lewat HT, lalu membuat open ticket. Tiketnya ber-channel "Sensor EWS", sebutan buatan tim yang perlu dicocokkan dengan CC112.
+- **Bacaan di bawah batas bawah** ditandai "Cek sensor", bukan banjir. Alat yang tidak mengirim data selama 12 detik ditandai "Putus".
+- **Bila internet putus setelah alat berjalan**, alat tetap membaca dan membunyikan alarm di tempat. Ini tambahan dari diagram alir, yang hanya mengulang sambungan di awal.
+- **Menyambungkan alat asli**: kirim JSON `{"id":"EWS-01","waktu":"2026-12-15T07:05:00.000Z","tinggi_cm":121,"alarm":true}` ke topik `jejak/ews/EWS-01`, lalu teruskan topik dan isinya ke fungsi `terima` di `useEWS.ts` dan matikan putaran simulasinya. Browser hanya bisa memakai MQTT lewat WebSocket (wss).
 
 ## Yang perlu diketahui
 

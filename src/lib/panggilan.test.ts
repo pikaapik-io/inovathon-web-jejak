@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { GAZETTEER, WILAYAH } from '../data';
-import { acakBerbenih, buatPanggilanContoh, nomorTiket, samarkanNomor } from './panggilan';
+import { acakBerbenih, buatPanggilanContoh, samarkanNomor } from './panggilan';
 import { KELOMPOK, nilaiTriase } from './triase';
 
 describe('telepon simulasi CC112', () => {
@@ -12,12 +12,6 @@ describe('telepon simulasi CC112', () => {
     for (const v of x) expect(v).toBeGreaterThanOrEqual(0), expect(v).toBeLessThan(1);
   });
 
-  test('nomor tiket berformat 112-YYYYMMDD-NNNN dan tidak bentrok', () => {
-    const w = Date.UTC(2026, 11, 13, 3);
-    const n1 = nomorTiket(w, []);
-    expect(n1).toMatch(/^112-20261213-\d{4}$/);
-    expect(nomorTiket(w, [n1])).toBe('112-20261213-0002');
-  });
 
   test('nomor telepon disamarkan', () => {
     expect(samarkanNomor('0812-3456-7890')).toBe('0812-****-7890');

@@ -4,6 +4,7 @@ import type { Skala } from '../config/kebutuhan';
 import type { Kejadian } from '../store/useCC112';
 import type { HasilGeocode } from '../types';
 import { alatPerPosko, type HasilRekomendasi, type Opsi } from './rekomendasi';
+import type { TiketEWS } from './ews';
 import type { HasilTriase } from './triase';
 import { tibaPertama, type UnitTugas } from './unit';
 import { tanggalKunci } from './waktu';
@@ -47,7 +48,9 @@ export interface InputKejadian {
   event_id: string;
   waktu_masuk: number;
   waktu_kirim: number;
-  pelapor: { nama: string; telepon: string };
+  pelapor: Kejadian['pelapor'];
+  call_taker: string;
+  uraian: string;
   alamat: string;
   patokan: string;
   lokasi: HasilGeocode;
@@ -61,6 +64,7 @@ export interface InputKejadian {
   /** unit yang dicentang operator */
   unit: UnitTugas[];
   ucapan?: string;
+  ews?: TiketEWS;
   sumber: Kejadian['sumber'];
 }
 
@@ -75,6 +79,10 @@ export function buatKejadian(x: InputKejadian): Kejadian {
     waktu_kirim: x.waktu_kirim,
     durasi_detik: Math.round((x.waktu_kirim - x.waktu_masuk) / 1000),
     pelapor: x.pelapor,
+    channel: x.ews ? 'Sensor EWS' : 'Telepon',
+    ews: x.ews,
+    call_taker: x.call_taker,
+    uraian: x.uraian,
     alamat: x.alamat,
     patokan: x.patokan,
     lokasi: x.lokasi,

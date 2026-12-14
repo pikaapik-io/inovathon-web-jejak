@@ -59,6 +59,16 @@ export interface PenandaMitra {
   jenis: 'damkar' | 'faskes' | 'pompa';
   nama: string;
 }
+/** Alat EWS di rumah pompa: angka muka air, merah berdenyut saat alarm. */
+export interface PenandaEWS {
+  id: string;
+  lat: number;
+  lng: number;
+  judul: string;
+  teks: string;
+  warna: string;
+  alarm: boolean;
+}
 export interface GarisRute {
   id: string;
   titik: LatLng[];
@@ -123,6 +133,8 @@ interface Props {
   rute?: GarisRute[];
   pindai?: GarisPindai[];
   lacak?: PenandaLacak[];
+  ews?: PenandaEWS[];
+  onPilihEWS?: (id: string) => void;
   kamera?: Kamera | null;
   onKlik?: (lat: number, lng: number) => void;
   onPilihKejadian?: (id: string) => void;
@@ -239,6 +251,8 @@ export default function Peta3D(p: Props) {
   klikRef.current = p.onKlik;
   const pilihRef = useRef(p.onPilihKejadian);
   pilihRef.current = p.onPilihKejadian;
+  const pilihEwsRef = useRef(p.onPilihEWS);
+  pilihEwsRef.current = p.onPilihEWS;
   const popupRef = useRef(p.isiPopup);
   popupRef.current = p.isiPopup;
   const wilayahRef = useRef(p.wilayah);
@@ -264,7 +278,7 @@ export default function Peta3D(p: Props) {
     const f = FASILITAS.find((x) => x.id === id);
     if (f && popupRef.current) bukaPopup(f.lat, f.lng, popupRef.current(id), geser);
   };
-  const penanda = useRef({ posko: new Map(), kejadian: new Map(), mitra: new Map(), titik: new Map(), lacak: new Map() } as Record<string, Simpanan>);
+  const penanda = useRef({ posko: new Map(), kejadian: new Map(), mitra: new Map(), titik: new Map(), lacak: new Map(), ews: new Map() } as Record<string, Simpanan>);
 
   // ------------------------------------------------------------ buat peta sekali
   useEffect(() => {
@@ -416,6 +430,30 @@ export default function Peta3D(p: Props) {
       },
     );
   }, [p.lacak, gaya]);
+
+  // ------------------------------------------------------------ alat EWS banjir
+  useEffect(() => {
+    const peta = petaRef.current;
+    if (!peta) return;
+    sinkron(
+      peta,
+      penanda.current.ews,
+      p.ews ?? [],
+      (x) => `${x.teks}|${x.warna}|${x.alarm}`,
+      (el, x) => {
+        el.title = x.judul;
+        el.style.zIndex = x.alarm ? '5' : '2';
+        // kelas alarm dipasang pada elemen yang sama agar denyutnya tidak mulai ulang tiap angka berubah
+        const isi = `${svgIkon('air', 13, '#fff', 2.5)}<b>${x.teks}</b>`;
+        const pil = (el.firstElementChild as HTMLElement | null) ?? el.appendChild(document.createElement('div'));
+        pil.className = `pk-ews${x.alarm ? ' alarm' : ''}`;
+        pil.style.setProperty('--w', x.warna);
+        pil.innerHTML = isi;
+      },
+      (x) => pilihEwsRef.current?.(x.id),
+      'bottom',
+    );
+  }, [p.ews, gaya]);
 
   // ------------------------------------------------------------ titik panggilan berjalan
   useEffect(() => {

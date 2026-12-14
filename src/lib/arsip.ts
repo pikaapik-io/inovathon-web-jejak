@@ -9,6 +9,7 @@ import { CC112, POSKO } from '../data/bpbd';
 import { menitTiba, useCC112, type Kejadian, type StatusKejadian } from '../store/useCC112';
 import { nilaiMutuTiket } from './mutuTiket';
 import { acakBerbenih } from './panggilan';
+import { nomorLaporan } from './tiket112';
 import { KELOMPOK, type KelompokJenis } from './triase';
 import { OPD, type KodeOPD } from './unit';
 
@@ -112,6 +113,12 @@ export const useArsip = create<DataArsip>()(
     { name: KUNCI_ARSIP, version: 1, storage: createJSONStorage(() => localStorage) },
   ),
 );
+
+/** ID bersama yang pernah terbit, termasuk milik tiket yang sudah dihapus dari layar 112, agar tidak terbit dua kali. */
+export const eventIdTerpakai = () => [
+  ...useCC112.getState().kejadian.map((k) => k.event_id),
+  ...Object.values(useArsip.getState().baris).filter((b) => b.sumber !== 'CONTOH_BULAN').map((b) => b.event_id),
+];
 
 /** Setiap perubahan di layar 112 ikut dicatat ke arsip. */
 export function aktifkanArsip() {
@@ -225,7 +232,7 @@ export function buatContohBulan(bulan: string, tempat: { kelurahan_nama: string;
     const kode = `${tgl.getUTCFullYear()}${String(tgl.getUTCMonth() + 1).padStart(2, '0')}${String(tgl.getUTCDate()).padStart(2, '0')}`;
     const urut = String(900 + i).padStart(4, '0');
     hasil.push({
-      id: `112-${kode}-${urut}`,
+      id: nomorLaporan(kirim, []),
       event_id: `SBY-${kode}-${urut}`,
       waktu_masuk: kirim - 90_000,
       waktu_kirim: kirim,

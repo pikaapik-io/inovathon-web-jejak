@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import LogoJejak from '../components/LogoJejak';
 import Ikon from '../components/Ikon';
 import Peta3D from '../components/Peta3D';
+import FormPenanganan from '../components/cc112/FormPenanganan';
 import { ChipSkala, LabelData } from '../components/cc112/umum';
 import { POSKO, poskoPerId } from '../data/bpbd';
 import { FASILITAS } from '../lib/fasilitas';
@@ -280,6 +281,8 @@ function Rincian({ k, unit, sekarang, onKembali }: { k: Kejadian; unit: string; 
           </a>
         </div>
 
+        {u.jenis === 'LAPANGAN' && u.waktu_status.TIBA && <FormPenanganan k={k} oleh={u.nama} />}
+
         <div className="mt-2.5 rounded-2xl bg-white p-3.5 ring-1 ring-slate-200">
           <div className="flex items-center justify-between text-[12px] font-semibold text-slate-500">
             Tugas Anda {u.pimpin && <span className="rounded bg-slate-900 px-1.5 text-[11px] leading-[18px] text-white">Memimpin di lapangan</span>}
@@ -330,6 +333,7 @@ function Rincian({ k, unit, sekarang, onKembali }: { k: Kejadian; unit: string; 
 
         <div className="mt-2.5 rounded-2xl bg-white p-3.5 ring-1 ring-slate-200">
           <div className="text-[12px] font-semibold text-slate-500">Laporan penelepon</div>
+          {k.uraian && <p className="mt-0.5 text-[15px] font-semibold leading-snug text-slate-900">{k.uraian}</p>}
           <ul className="mt-1 space-y-0.5 text-[13px] text-slate-700">
             {Object.entries(k.jawaban).map(([q, p]) => {
               const tanya = KELOMPOK[k.kelompok].pertanyaan.find((x) => x.id === q);
@@ -342,10 +346,11 @@ function Rincian({ k, unit, sekarang, onKembali }: { k: Kejadian; unit: string; 
             })}
           </ul>
           <div className="mt-1.5 text-[12px] text-slate-500">
-            Pelapor: {k.pelapor.nama} · {k.pelapor.telepon}
+            Pelapor: {k.pelapor.nama}
+            {k.pelapor.peran && ` (${k.pelapor.peran})`} · {k.pelapor.telepon}
           </div>
           <div className="mt-1 text-[12px] text-slate-500">
-            Tiket 112: {k.id}
+            No Laporan 112: {k.id}
             <br />
             Nomor {opd.singkat}: {u.nomor_lokal ?? 'dibuat saat tugas diterima'}
           </div>

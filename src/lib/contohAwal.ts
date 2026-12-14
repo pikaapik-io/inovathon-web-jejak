@@ -4,10 +4,12 @@
 import type { Skala } from '../config/kebutuhan';
 import { GAZETTEER } from '../data';
 import { hitungSibuk, useCC112 } from '../store/useCC112';
+import { eventIdTerpakai } from './arsip';
 import { buatEventId, buatKejadian } from './kirim';
-import { acakBerbenih, buatPanggilanContoh, lokasiDariTitik, nomorTiket, samarkanNomor, type PanggilanContoh } from './panggilan';
+import { acakBerbenih, buatPanggilanContoh, lokasiDariTitik, samarkanNomor, type PanggilanContoh } from './panggilan';
 import { hitungRekomendasi } from './rekomendasi';
 import type { Graf } from './rute';
+import { nomorLaporan, uraianOtomatis } from './tiket112';
 import { nilaiTriase, type KelompokJenis } from './triase';
 import { langkahUnit, susunUnit, type KodeOPD, type StatusUnit } from './unit';
 
@@ -70,11 +72,13 @@ export function isiContohAwal(g: Graf) {
     const tempuh = Math.max(0, ...unit.filter((u) => ['TIBA', 'SELESAI'].includes(r.status[u.opd] ?? r.status.lain)).map((u) => u.menit ?? 0));
     const t0 = kini - Math.max(r.menitLalu, tempuh && tempuh + 3) * 60_000;
     const k = buatKejadian({
-      id: nomorTiket(t0, ada.map((x) => x.id)),
-      event_id: buatEventId(t0, ada.map((x) => x.event_id)),
+      id: nomorLaporan(t0, ada.map((x) => x.id)),
+      event_id: buatEventId(t0, eventIdTerpakai()),
       waktu_masuk: t0 - 70_000,
       waktu_kirim: t0,
       pelapor: { nama: `${p.sapaan} ${p.nama}`, telepon: samarkanNomor(p.telepon) },
+      call_taker: 'Operator Contoh_BPBD',
+      uraian: uraianOtomatis(triase, p.ucapan.kejadian),
       alamat: p.ucapan.lokasi.replace(/^Di /, '').replace(/\.$/, ''),
       patokan: '',
       lokasi,

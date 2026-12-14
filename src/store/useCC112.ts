@@ -11,6 +11,8 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import type { Skala } from '../config/kebutuhan';
+import type { TiketEWS } from '../lib/ews';
+import type { Penanganan } from '../lib/tiket112';
 import type { KelompokJenis } from '../lib/triase';
 import { awalanLokal, majukanUnit, statusGabungan, URUT_STATUS_UNIT, type StatusUnit, type UnitTugas } from '../lib/unit';
 import { tanggalKunci } from '../lib/waktu';
@@ -29,15 +31,27 @@ export const KATA_STATUS: Record<StatusKejadian, string> = {
 };
 
 export interface Kejadian {
-  /** nomor tiket CC112 (setara nomor SIPPHONE, CONTOH): 112-20261213-0001 */
+  /** No Laporan CC112: D + YYMMDD + 10 digit (lib/tiket112.ts) */
   id: string;
   /** kunci bersama lintas OPD: SBY-20261213-0001 */
   event_id: string;
+  /** telepon masuk, atau awal alarm untuk tiket dari EWS */
   waktu_masuk: number;
+  /** open ticket: tiket dibuat dan dikirim ke OPD; awal hitungan respon time */
   waktu_kirim: number;
   durasi_detik: number;
-  pelapor: { nama: string; telepon: string };
+  /** peran = hubungan pelapor dengan kejadian, mis. "RT" atau "keluarga" */
+  pelapor: { nama: string; telepon: string; peran?: string };
+  /** 'Sensor EWS' = sebutan buatan tim; contoh dari CC112 baru memuat 'Telepon' */
+  channel: 'Telepon' | 'Sensor EWS';
+  /** alarm yang menjadi asal tiket */
+  ews?: TiketEWS;
+  /** petugas penerima telepon, format CC112: Nama_OPD */
+  call_taker: string;
+  /** isian "Kejadian" di tiket: keadaan yang diceritakan pelapor; operator boleh menulis ulang */
+  uraian: string;
   alamat: string;
+  /** isian "Catatan Lokasi" di tiket */
   patokan: string;
   lokasi: HasilGeocode;
   kelompok: KelompokJenis;
@@ -65,6 +79,8 @@ export interface Kejadian {
   /** operator sudah menghapusnya dari peta; catatannya tetap ada di daftar Selesai */
   lepas_peta?: boolean;
   waktu_status: Partial<Record<StatusKejadian, number>>;
+  /** laporan petugas setelah di lokasi */
+  penanganan?: Penanganan;
   sumber: 'SIMULASI' | 'MANUAL' | 'CONTOH_AWAL';
   label_data: 'CONTOH';
 }
@@ -91,6 +107,7 @@ interface AksiCC112 {
   selesaikanSemua: (kejadianId: string, waktu?: number) => void;
   /** hapus kejadian SELESAI dari peta, atau tampilkan lagi; kejadian yang masih berjalan tidak tersentuh */
   aturDiPeta: (ids: string[], tampil: boolean) => void;
+  simpanPenanganan: (kejadianId: string, p: Penanganan) => void;
   tandaiDibaca: (kejadianId: string, unitId: string) => void;
   tandaiSudahIsi: () => void;
   reset: () => void;
@@ -155,6 +172,7 @@ export const useCC112 = create<DataCC112 & AksiCC112>()(
       },
       aturDiPeta: (ids, tampil) =>
         set({ kejadian: get().kejadian.map((k) => (ids.includes(k.id) && k.status === 'SELESAI' ? { ...k, lepas_peta: !tampil } : k)) }),
+      simpanPenanganan: (kejadianId, penanganan) => set({ kejadian: get().kejadian.map((k) => (k.id === kejadianId ? { ...k, penanganan } : k)) }),
       tandaiDibaca: (kejadianId, unitId) =>
         set({
           kejadian: get().kejadian.map((k) =>
@@ -164,7 +182,16 @@ export const useCC112 = create<DataCC112 & AksiCC112>()(
       tandaiSudahIsi: () => set({ sudah_isi_awal: true }),
       reset: () => set(awal()),
     }),
-    { name: KUNCI_CC112, version: 2, storage: createJSONStorage(() => localStorage) },
+    {
+      name: KUNCI_CC112,
+      version: 3,
+      storage: createJSONStorage(() => localStorage),
+      // versi 2 belum punya isian open ticket: tiket lama dilengkapi, nomornya tidak diubah
+      migrate: (s) => {
+        const d = s as DataCC112;
+        return { ...d, kejadian: d.kejadian.map((k) => ({ ...k, channel: k.channel ?? 'Telepon', call_taker: k.call_taker ?? '', uraian: k.uraian ?? k.ucapan ?? '' })) } as DataCC112 & AksiCC112;
+      },
+    },
   ),
 );
 

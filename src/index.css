@@ -605,3 +605,42 @@ aside ::-webkit-scrollbar,
 .pk-lacak i.sudah {
   background: var(--w);
 }
+
+/* ------------------------------------------------------------------ alat EWS banjir */
+.pk-ews {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 12px;
+  padding: 2px 7px 2px 5px;
+  border: 2px solid #fff;
+  border-radius: 9999px;
+  background: var(--w);
+  color: #fff;
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px -1px rgb(15 23 42 / 0.45);
+}
+.pk-ews b {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.pk-ews.alarm {
+  padding: 4px 10px 4px 8px;
+  font-size: 13px;
+  animation: denyut-ews 1.4s ease-out infinite;
+}
+@keyframes denyut-ews {
+  from {
+    box-shadow: 0 0 0 0 rgb(200 16 46 / 0.6);
+  }
+  to {
+    box-shadow: 0 0 0 16px rgb(200 16 46 / 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pk-ews.alarm {
+    animation: none;
+  }
+}

@@ -44,7 +44,7 @@ export function unduhExcel(bulan: string, baris: BarisArsip[], r: Ringkasan) {
   ];
   const tebal = ringkasan.map((row, i) => (i === 0 || ['Ringkasan', 'Jenis kejadian', 'Kecamatan', 'Dinas dikerahkan'].includes(String(row[0])) ? i : -1)).filter((i) => i >= 0);
   const tiket: Sel[][] = [
-    ['No. tiket 112', 'ID bersama', 'Telepon masuk', 'Tiket dikirim', 'Tim tiba', 'Selesai', 'Waktu tiba (menit)', 'Jenis', 'Tingkat', 'Kelurahan', 'Kecamatan', 'Lokasi', 'Dinas', 'Unit', 'Personel', 'Status', 'Mutu data', 'Sumber'],
+    ['No Laporan 112', 'ID bersama', 'Telepon masuk', 'Open ticket', 'Tim tiba', 'Selesai', 'Respon time (menit)', 'Jenis', 'Tingkat', 'Kelurahan', 'Kecamatan', 'Lokasi', 'Dinas', 'Unit', 'Personel', 'Status', 'Mutu data', 'Sumber'],
     ...baris.map((b) => [
       b.id,
       b.event_id,

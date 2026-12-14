@@ -8,7 +8,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import LogoJejak from '../components/LogoJejak';
 import Ikon, { type NamaIkon } from '../components/Ikon';
-import Peta3D, { type GarisPindai, type GarisRute, type Kamera, type PenandaKejadian, type PenandaLacak, type PenandaMitra, type PenandaPosko, type WarnaWilayah } from '../components/Peta3D';
+import Peta3D, { type GarisPindai, type GarisRute, type Kamera, type PenandaEWS, type PenandaKejadian, type PenandaLacak, type PenandaMitra, type PenandaPosko, type WarnaWilayah } from '../components/Peta3D';
 import Dering from '../components/cc112/Dering';
 import Kepala, { TombolIkon } from '../components/cc112/Kepala';
 import LangkahBantuan, { JEDA_FASE, URUT_FASE, type FaseCari } from '../components/cc112/LangkahBantuan';
@@ -17,6 +17,7 @@ import LangkahLokasi from '../components/cc112/LangkahLokasi';
 import LangkahPesan from '../components/cc112/LangkahPesan';
 import LangkahTingkat from '../components/cc112/LangkahTingkat';
 import PanelAnalitik from '../components/cc112/PanelAnalitik';
+import PanelEWS from '../components/cc112/PanelEWS';
 import PanelKejadian from '../components/cc112/PanelKejadian';
 import PanelKiri from '../components/cc112/PanelKiri';
 import PanelPrediksi, { sebab } from '../components/cc112/PanelPrediksi';
@@ -26,19 +27,23 @@ import type { Skala } from '../config/kebutuhan';
 import { GAZETTEER, infoKelurahan, KODE_KELURAHAN_BERBATAS } from '../data';
 import { CC112, indeksRisiko, kelasRisiko, POSKO } from '../data/bpbd';
 import { muatGazetteerLuas } from '../data/gazetteerLuas';
+import { useEWS, type BarisEWS } from '../hooks/useEWS';
 import { usePrediksi } from '../hooks/usePrediksi';
 import { durasi, jamWIB, pad2, useSekarang } from '../hooks/useSekarang';
+import { eventIdTerpakai } from '../lib/arsip';
 import { contohSudahBasi, isiContohAwal } from '../lib/contohAwal';
+import { KATA_EWS, kalimatEWS, WARNA_EWS, type TiketEWS } from '../lib/ews';
 import { FASILITAS, fasilitasPerId, INFO_FASILITAS, isiPopupFasilitas, URUT_FASILITAS, type JenisFasilitas } from '../lib/fasilitas';
 import { hasilManual, indeksSeluruhKota, type EntriTerindeks } from '../lib/geocode';
 import { buatEventId, buatKejadian } from '../lib/kirim';
 import { KATA_LALIN, ringkasLalin, WARNA_LALIN } from '../lib/lalin';
 import { kataSkor, nilaiMutuTiket, warnaSkor } from '../lib/mutuTiket';
 import { KATA_NADA, kalimatStatus, nadaKejadian, urutMendesak, WARNA_NADA, type Nada } from '../lib/nada';
-import { buatPanggilanContoh, nomorTiket, samarkanNomor, type PanggilanContoh } from '../lib/panggilan';
+import { buatPanggilanContoh, samarkanNomor, type PanggilanContoh } from '../lib/panggilan';
 import { hitungRekomendasi, type HasilRekomendasi } from '../lib/rekomendasi';
 import { muatGraf, type Graf } from '../lib/rute';
 import { KATA_TINGKAT, WARNA_TINGKAT } from '../lib/siaga';
+import { nomorLaporan, uraianOtomatis } from '../lib/tiket112';
 import { LABEL_SINGKAT, KELOMPOK, nilaiTriase, URUT_KELOMPOK, type KelompokJenis } from '../lib/triase';
 import { lencanaUnit, OPD, susunUnit, type UnitTugas } from '../lib/unit';
 import { tanggalKunci } from '../lib/waktu';
@@ -54,20 +59,25 @@ interface Telepon {
   angkat: number;
   nomor: string;
   nama: string;
+  /** hubungan dengan kejadian, mis. RT, keluarga, saksi */
+  peran: string;
   sapaan: string;
   sim: PanggilanContoh | null;
+  /** tiket berawal dari alarm alat, bukan dari penelepon */
+  ews?: TiketEWS;
 }
 
 const KAMERA_KOTA: Kamera = { kunci: 'kota', pusat: [-7.2735, 112.7321], zoom: 11.05, pitch: 42, bearing: -10 };
 
-type Tab = 'PREDIKSI' | 'ANALITIK' | 'SARANA';
+type Tab = 'PREDIKSI' | 'EWS' | 'ANALITIK' | 'SARANA';
 const TAB: [Tab, string][] = [
   ['PREDIKSI', 'Prediksi'],
+  ['EWS', 'EWS'],
   ['ANALITIK', 'Kinerja'],
   ['SARANA', 'Pos & sarana'],
 ];
 type Warnai = 'SIAGA' | 'BANJIR' | null;
-const IKON_TAB: Record<Tab, NamaIkon> = { PREDIKSI: 'gelombang', ANALITIK: 'grafik', SARANA: 'rumah' };
+const IKON_TAB: Record<Tab, NamaIkon> = { PREDIKSI: 'gelombang', EWS: 'air', ANALITIK: 'grafik', SARANA: 'rumah' };
 const LABEL_LAPIS: Record<JenisFasilitas, string> = { posko: 'Posko', damkar: 'Damkar', faskes: 'RS', pompa: 'Pompa', pantau: 'Pos pantau' };
 const WARNA_RISIKO = { RENDAH: '#93C5FD', SEDANG: '#3B82F6', TINGGI: '#1E3A8A' } as const;
 
@@ -155,6 +165,9 @@ export default function LayarCC112() {
   const [sarana, setSarana] = useState<Record<JenisFasilitas, boolean>>({ posko: true, damkar: true, faskes: true, pompa: true, pantau: true });
   const [sorot, setSorot] = useState<{ kunci: string; id: string } | null>(null);
   const prediksi = usePrediksi();
+  const [lapisEws, setLapisEws] = useState(true);
+  const [ewsPilih, setEwsPilih] = useState<string | null>(null);
+  const ews = useEWS((b) => tampilkan(`Alarm EWS: ${b.alat.rp.nama} ${b.cm} cm, batas aman ${b.alat.aman.maks} cm`, 'galat'));
 
   // ------------------------------------------------------------ telepon berjalan
   const [dering, setDering] = useState<{ sim: PanggilanContoh; mulai: number } | null>(null);
@@ -166,6 +179,9 @@ export default function LayarCC112() {
   const [kelompok, setKelompok] = useState<KelompokJenis | null>(null);
   const [jawaban, setJawaban] = useState<Record<string, string>>({});
   const [ubah, setUbah] = useState<{ skala: Skala; alasan: string } | null>(null);
+  /** null = uraian disusun otomatis dari jawaban; teks = ditulis ulang operator */
+  const [uraianTulis, setUraianTulis] = useState<string | null>(null);
+  const [callTaker, setCallTaker] = useState(() => localStorage.getItem('jejak-call-taker') ?? '');
   const [hasil, setHasil] = useState<HasilRekomendasi | null>(null);
   const [fase, setFase] = useState<FaseCari>('KEBUTUHAN');
   const [galatCari, setGalatCari] = useState<string | null>(null);
@@ -181,6 +197,7 @@ export default function LayarCC112() {
   const jamLalin = jamGeser ?? jamSekarang;
   const triase = kelompok ? nilaiTriase(kelompok, jawaban, lokasi?.kelurahan_code) : null;
   const skala: Skala | null = triase ? ubah?.skala ?? triase.skala : null;
+  const uraian = uraianTulis ?? (triase ? uraianOtomatis(triase, tel?.ews ? kalimatEWS(tel.ews) : tel?.sim?.kelompok === triase.kelompok ? tel.sim.ucapan.kejadian : undefined) : '');
 
   // ------------------------------------------------------------ muat data jalan dan daftar tempat
   useEffect(() => {
@@ -222,6 +239,7 @@ export default function LayarCC112() {
     setKelompok(null);
     setJawaban({});
     setUbah(null);
+    setUraianTulis(null);
     setHasil(null);
     setGalatCari(null);
     setOpsiPilih(null);
@@ -245,7 +263,7 @@ export default function LayarCC112() {
     if (!d) return;
     const p = d.sim;
     kosongkanTelepon();
-    setTel({ mulai: d.mulai, angkat: Date.now(), nomor: samarkanNomor(p.telepon), nama: `${p.sapaan} ${p.nama}`, sapaan: `${p.sapaan} ${p.nama}`, sim: p });
+    setTel({ mulai: d.mulai, angkat: Date.now(), nomor: samarkanNomor(p.telepon), nama: `${p.sapaan} ${p.nama}`, peran: '', sapaan: `${p.sapaan} ${p.nama}`, sim: p });
     setDering(null);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -253,12 +271,42 @@ export default function LayarCC112() {
     kosongkanTelepon();
     setFokus(null);
     const t = Date.now();
-    setTel({ mulai: t, angkat: t, nomor: '', nama: '', sapaan: 'Bapak/Ibu', sim: null });
+    setTel({ mulai: t, angkat: t, nomor: '', nama: '', peran: '', sapaan: 'Bapak/Ibu', sim: null });
+  }
+
+  /** Alarm EWS: lokasi dan jenis sudah diketahui dari alat, operator tinggal memastikan keadaannya. */
+  function tiketDariEWS({ alat, catatan: c }: BarisEWS) {
+    const akhir = c?.riwayat[c.riwayat.length - 1];
+    if (tel || !akhir) return;
+    const h = hasilManual(alat.rp.lat, alat.rp.lng);
+    if ('galat' in h) return tampilkan(h.galat, 'galat');
+    kosongkanTelepon();
+    setFokus(null);
+    setTel({
+      mulai: c?.alarm_sejak ?? akhir.waktu,
+      angkat: Date.now(),
+      nomor: '-',
+      nama: `Alat ${alat.id}`,
+      peran: 'sensor muka air',
+      sapaan: '',
+      sim: null,
+      ews: { id: alat.id, cm: akhir.cm, batas: alat.aman.maks, waktu: akhir.waktu },
+    });
+    setLokasi({ ...h, cocok_dengan: `Titik alat ${alat.id}` });
+    setAlamat(alat.rp.alamat || alat.rp.nama);
+    setPatokan(`Rumah pompa ${alat.rp.nama} (${alat.rp.asset_id})`);
+    setKelompok('BANJIR');
+    setLangkah(2);
+  }
+
+  function batalkanEWS() {
+    setTel(null);
+    kosongkanTelepon();
   }
 
   function selesaiTelepon(hasilPanggilan: CatatanPanggilan['hasil']) {
     if (!tel) return;
-    useCC112.getState().catatPanggilan({ waktu: tel.mulai, durasi_detik: Math.round((Date.now() - tel.angkat) / 1000), hasil: hasilPanggilan, kejadian_id: terkirim?.id });
+    if (!tel.ews) useCC112.getState().catatPanggilan({ waktu: tel.mulai, durasi_detik: Math.round((Date.now() - tel.angkat) / 1000), hasil: hasilPanggilan, kejadian_id: terkirim?.id });
     if (terkirim) setFokus(terkirim.id);
     setTel(null);
     kosongkanTelepon();
@@ -313,11 +361,13 @@ export default function LayarCC112() {
     const kini = Date.now();
     const ada = useCC112.getState().kejadian;
     const k = buatKejadian({
-      id: nomorTiket(kini, ada.map((x) => x.id)),
-      event_id: buatEventId(kini, ada.map((x) => x.event_id)),
+      id: nomorLaporan(kini, ada.map((x) => x.id)),
+      event_id: buatEventId(kini, eventIdTerpakai()),
       waktu_masuk: tel.mulai,
       waktu_kirim: kini,
-      pelapor: { nama: tel.nama.trim() || 'Tanpa nama', telepon: tel.nomor.trim() || '-' },
+      pelapor: { nama: tel.nama.trim() || 'Tanpa nama', telepon: tel.nomor.trim() || '-', peran: tel.peran.trim() || undefined },
+      call_taker: callTaker.trim(),
+      uraian: uraian.trim(),
       alamat,
       patokan,
       lokasi,
@@ -330,7 +380,8 @@ export default function LayarCC112() {
       alasan_pilih: alasanPilih,
       unit: unitAktif,
       ucapan: tel.sim?.kelompok === triase.kelompok ? tel.sim.ucapan.kejadian : undefined,
-      sumber: tel.sim ? 'SIMULASI' : 'MANUAL',
+      ews: tel.ews,
+      sumber: tel.sim || tel.ews ? 'SIMULASI' : 'MANUAL',
     });
     useCC112.getState().tambahKejadian(k);
     setTerkirim(k);
@@ -344,7 +395,7 @@ export default function LayarCC112() {
   const sudahTercatat = new Set(catatan.map((c) => c.kejadian_id));
   const panggilanHariIni =
     catatan.filter((c) => tanggalKunci(c.waktu) === hariIni).length +
-    kejadian.filter((k) => !sudahTercatat.has(k.id) && tanggalKunci(k.waktu_kirim) === hariIni).length;
+    kejadian.filter((k) => !k.ews && !sudahTercatat.has(k.id) && tanggalKunci(k.waktu_kirim) === hariIni).length;
   const berjalan = useMemo(() => kejadian.filter((k) => k.status !== 'SELESAI'), [kejadian]);
   const sibuk = useMemo(() => hitungSibuk(kejadian), [kejadian]);
   const totalPersonel = POSKO.reduce((a, p) => a + p.personel, 0);
@@ -498,6 +549,30 @@ export default function LayarCC112() {
     return { kunci: 'banjir', nilai };
   }, [!!tel, warnai, kelSiaga]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // ------------------------------------------------------------ alat EWS
+  const ewsBahaya = ews.baris.filter((b) => b.bahaya);
+  const tiketEws = useMemo(() => new Map(berjalan.flatMap((k) => (k.ews ? [[k.ews.id, k] as const] : []))), [berjalan]);
+  const ewsBelumTiket = ewsBahaya.filter((b) => !tiketEws.has(b.alat.id));
+  const penandaEws = useMemo(
+    (): PenandaEWS[] =>
+      (lapisEws ? ews.baris : []).map((b) => ({
+        id: b.alat.id,
+        lat: b.alat.rp.lat,
+        lng: b.alat.rp.lng,
+        judul: `${b.alat.id} di ${b.alat.rp.nama}: ${KATA_EWS[b.status]}`,
+        teks: b.cm === null ? '…' : `${b.cm} cm`,
+        warna: b.bahaya ? WARNA_EWS.ALARM : WARNA_EWS[b.status],
+        alarm: b.bahaya,
+      })),
+    [ews.baris, lapisEws],
+  );
+  const bukaEWS = (id: string) => {
+    setFokus(null);
+    if (tab !== 'EWS') pilihTab('EWS');
+    setEwsPilih(id);
+    aturKanan(true);
+  };
+
   const pilihTab = (t: Tab) => {
     setTab(t);
     // tab Prediksi otomatis menyalakan lapisan siaga dan patahan; tab lain mengembalikan peta yang bersih
@@ -586,16 +661,16 @@ export default function LayarCC112() {
             <div className="ml-2 flex min-w-0 items-center gap-3 rounded-full bg-red-50 py-1.5 pl-2 pr-1.5 ring-1 ring-red-200">
               <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-red-600 text-white">
                 <span className="absolute inset-0 animate-ping rounded-full bg-red-500 opacity-40" />
-                <Ikon nama="telepon" ukuran={15} />
+                <Ikon nama={tel.ews ? 'air' : 'telepon'} ukuran={15} />
               </span>
               <div className="min-w-0 leading-tight">
-                <div className="text-[13px] font-bold text-red-700">Sedang menerima telepon</div>
-                <div className="truncate text-[12px] text-slate-600">{tel.sim ? `${tel.nama} · ${tel.nomor}` : 'Telepon sungguhan (dicatat manual)'}</div>
+                <div className="text-[13px] font-bold text-red-700">{tel.ews ? 'Memeriksa alarm EWS' : 'Sedang menerima telepon'}</div>
+                <div className="truncate text-[12px] text-slate-600">{tel.ews ? `${tel.ews.id}, muka air ${tel.ews.cm} cm` : tel.sim ? `${tel.nama} · ${tel.nomor}` : 'Telepon sungguhan (dicatat manual)'}</div>
               </div>
               <span className="text-[20px] font-extrabold text-slate-900 tabular">{durasi(Math.max(0, Math.floor((sekarang - tel.angkat) / 1000)))}</span>
               {langkah < 4 && (
-                <button className="tbl tbl-kecil bg-white text-red-700 ring-1 ring-red-200 hover:bg-red-100" onClick={() => setTanyaAkhiri(true)}>
-                  <Ikon nama="tutupTelepon" ukuran={14} /> Akhiri
+                <button className="tbl tbl-kecil bg-white text-red-700 ring-1 ring-red-200 hover:bg-red-100" onClick={() => (tel.ews ? batalkanEWS() : setTanyaAkhiri(true))}>
+                  <Ikon nama={tel.ews ? 'tutup' : 'tutupTelepon'} ukuran={14} /> {tel.ews ? 'Batalkan' : 'Akhiri'}
                 </button>
               )}
             </div>
@@ -642,6 +717,8 @@ export default function LayarCC112() {
           rute={peta.rute}
           pindai={peta.pindai}
           lacak={peta.lacak}
+          ews={tel ? undefined : penandaEws}
+          onPilihEWS={bukaEWS}
           kamera={peta.kamera}
           sarana={saranaPeta}
           wilayah={wilayah}
@@ -659,6 +736,20 @@ export default function LayarCC112() {
             <aside className="muncul absolute bottom-3 left-3 top-3 z-10 flex w-[460px] flex-col overflow-hidden rounded-2xl bg-[#F3F5F8] shadow-2xl ring-1 ring-black/10">
               <div className="border-b border-slate-200 bg-white px-4 pb-3 pt-3">
                 <Penelepon tel={tel} onUbah={(t) => setTel(t)} />
+                {langkah < 4 && (
+                  <label className="mt-2 flex items-center gap-2 text-[12px] text-slate-600">
+                    <span className="shrink-0 font-semibold">Call taker</span>
+                    <input
+                      className="min-w-0 flex-1 rounded-lg border border-slate-300 px-2.5 py-1.5 text-[13px] text-slate-900 outline-none focus:border-blue-500"
+                      placeholder="Nama Anda_OPD, contoh: Rina_BPBD"
+                      value={callTaker}
+                      onChange={(e) => {
+                        localStorage.setItem('jejak-call-taker', e.target.value);
+                        setCallTaker(e.target.value);
+                      }}
+                    />
+                  </label>
+                )}
                 <Stepper
                   langkah={langkah}
                   bisaKe={(i) => langkah < 4 && i < langkah}
@@ -692,11 +783,17 @@ export default function LayarCC112() {
                       if (k !== kelompok) {
                         setJawaban({});
                         setUbah(null);
+                        setUraianTulis(null);
                       }
                       setKelompok(k);
                       setLangkah(2);
                     }}
                   />
+                )}
+                {langkah === 2 && tel.ews && (
+                  <p className="mb-3 rounded-xl bg-amber-50 p-3 text-[13px] leading-snug text-amber-900 ring-1 ring-amber-200">
+                    Alarm datang dari alat, belum ada penelepon. Tanyakan keadaan di sekitar lokasi ke petugas lewat HT. Angka sensor adalah muka air di saluran, bukan tinggi genangan di jalan.
+                  </p>
                 )}
                 {langkah === 2 && kelompok && triase && (
                   <LangkahTingkat
@@ -705,6 +802,8 @@ export default function LayarCC112() {
                     jawaban={jawaban}
                     triase={triase}
                     ubah={ubah}
+                    uraian={uraian}
+                    onUraian={setUraianTulis}
                     onJawab={(q, p) => setJawaban((j) => ({ ...j, [q]: p }))}
                     onHapus={(q) =>
                       setJawaban((j) => {
@@ -832,7 +931,7 @@ export default function LayarCC112() {
             </aside>
 
             {/* saring jenis kejadian */}
-            <div className="pointer-events-none absolute top-[84px] z-10 flex justify-center transition-[left,right] duration-300" style={{ left: lebarKiri + 10, right: lebarKanan + 10 }}>
+            <div className="pointer-events-none absolute top-[84px] z-10 flex flex-col items-center gap-2 transition-[left,right] duration-300" style={{ left: lebarKiri + 10, right: lebarKanan + 10 }}>
               <div className="kartu-peta pointer-events-auto flex flex-wrap justify-center gap-0.5 p-1">
                 <Chip aktif={!saring} onKlik={() => setSaring(null)} jumlah={mendesak.length} label="Semua" />
                 {/* hanya jenis yang sedang terjadi, supaya baris tetap pendek */}
@@ -849,12 +948,25 @@ export default function LayarCC112() {
                   </button>
                 )}
               </div>
+              {/* alarm alat yang belum jadi tiket */}
+              {ewsBelumTiket.length > 0 && (
+                <button
+                  className="muncul pointer-events-auto flex max-w-full items-center gap-2.5 rounded-xl bg-red-700 px-3.5 py-2 text-left text-[13px] font-semibold leading-snug text-white shadow-lg hover:bg-red-800"
+                  onClick={() => bukaEWS(ewsBelumTiket[0].alat.id)}
+                >
+                  <Ikon nama="awas" ukuran={18} />
+                  <span className="min-w-0">
+                    Alarm EWS: {ewsBelumTiket[0].alat.rp.nama} <span className="tabular">{ewsBelumTiket[0].cm} cm</span>, batas aman {ewsBelumTiket[0].alat.aman.maks} cm
+                    {ewsBelumTiket.length > 1 && `, dan ${ewsBelumTiket.length - 1} alat lain`}
+                  </span>
+                </button>
+              )}
             </div>
 
             <aside className="pointer-events-none absolute bottom-3 right-3 top-[84px] z-10 flex flex-row-reverse gap-2">
               <Rel>
                 {TAB.map(([t, l]) => (
-                  <TombolRel key={t} ikon={IKON_TAB[t]} label={l} aktif={kananBuka && !kejadianFokus && tab === t} onKlik={() => klikTabKanan(t)} />
+                  <TombolRel key={t} ikon={IKON_TAB[t]} label={l} aktif={kananBuka && !kejadianFokus && tab === t} jumlah={t === 'EWS' ? ewsBahaya.length : undefined} merah onKlik={() => klikTabKanan(t)} />
                 ))}
               </Rel>
               {kananTampil && (
@@ -883,7 +995,7 @@ export default function LayarCC112() {
                         role="tab"
                         aria-selected={tab === t}
                         onClick={() => pilihTab(t)}
-                        className={`flex-1 border-b-[3px] px-1 py-3 text-[14px] font-bold ${tab === t ? 'border-slate-900 text-slate-900' : 'border-transparent text-slate-500 hover:text-slate-800'}`}
+                        className={`flex-auto whitespace-nowrap border-b-[3px] px-1.5 py-3 text-[13px] font-bold ${tab === t ? 'border-slate-900 text-slate-900' : 'border-transparent text-slate-500 hover:text-slate-800'}`}
                       >
                         {l}
                       </button>
@@ -894,6 +1006,7 @@ export default function LayarCC112() {
                   </div>
                   <div key={tab} className="muncul min-h-0 flex-1 overflow-y-auto">
                     {tab === 'PREDIKSI' && <PanelPrediksi p={prediksi} jam={jamSekarang} onSorot={sorotFasilitas} />}
+                    {tab === 'EWS' && <PanelEWS ews={ews} pilih={ewsPilih} onPilih={setEwsPilih} tiketAktif={tiketEws} onSorot={sorotFasilitas} onTiket={tiketDariEWS} onLihatTiket={setFokus} />}
                     {tab === 'ANALITIK' && <PanelAnalitik hariIni={tiketHariIni} panggilan={panggilanHariIni} jam={jamSekarang} />}
                     {tab === 'SARANA' && <PanelSarana sibuk={sibuk} onSorot={sorotFasilitas} sorot={sorot?.id ?? null} />}
                   </div>
@@ -950,6 +1063,7 @@ export default function LayarCC112() {
                   {URUT_FASILITAS.map((j) => (
                     <Lapis key={j} aktif={sarana[j]} onKlik={() => setSarana((s) => ({ ...s, [j]: !s[j] }))} warna={INFO_FASILITAS[j].warna} label={LABEL_LAPIS[j]} />
                   ))}
+                  <Lapis aktif={lapisEws} onKlik={() => setLapisEws((x) => !x)} warna={WARNA_EWS.AMAN} label="EWS" />
                   <Lapis aktif={warnai === 'SIAGA'} onKlik={() => setWarnai((x) => (x === 'SIAGA' ? null : 'SIAGA'))} warna={WARNA_TINGKAT.SIAGA} label="Siaga cuaca" />
                   <Lapis aktif={warnai === 'BANJIR'} onKlik={() => setWarnai((x) => (x === 'BANJIR' ? null : 'BANJIR'))} warna={WARNA_RISIKO.SEDANG} label="Risiko banjir" />
                   <Lapis aktif={patahan} onKlik={() => setPatahan((x) => !x)} warna="#7C2D12" label="Patahan" />
@@ -1110,6 +1224,22 @@ function Stepper({ langkah, bisaKe, onKe }: { langkah: number; bisaKe: (i: numbe
 }
 
 function Penelepon({ tel, onUbah }: { tel: Telepon; onUbah: (t: Telepon) => void }) {
+  if (tel.ews) {
+    return (
+      <div className="flex items-center gap-2.5">
+        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-red-100 text-red-700">
+          <Ikon nama="air" ukuran={18} />
+        </span>
+        <div className="min-w-0 flex-1 leading-tight">
+          <div className="text-[15px] font-bold text-slate-900">Alarm {tel.ews.id}</div>
+          <div className="text-[12px] text-slate-600">
+            Muka air {tel.ews.cm} cm, batas aman {tel.ews.batas} cm
+          </div>
+        </div>
+        <LabelData jenis="CONTOH" />
+      </div>
+    );
+  }
   if (tel.sim) {
     return (
       <div className="flex items-center gap-2.5">
@@ -1138,6 +1268,12 @@ function Penelepon({ tel, onUbah }: { tel: Telepon; onUbah: (t: Telepon) => void
         inputMode="tel"
         value={tel.nomor}
         onChange={(e) => onUbah({ ...tel, nomor: e.target.value })}
+      />
+      <input
+        className="col-span-2 rounded-xl border border-slate-300 px-3 py-2 text-[14px] outline-none focus:border-blue-500"
+        placeholder="Hubungan dengan kejadian, contoh: RT, keluarga, saksi"
+        value={tel.peran}
+        onChange={(e) => onUbah({ ...tel, peran: e.target.value })}
       />
     </div>
   );

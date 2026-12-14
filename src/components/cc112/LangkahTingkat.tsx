@@ -63,6 +63,8 @@ export default function LangkahTingkat({
   jawaban,
   triase,
   ubah,
+  uraian,
+  onUraian,
   onJawab,
   onHapus,
   onUbah,
@@ -73,6 +75,9 @@ export default function LangkahTingkat({
   jawaban: Record<string, string>;
   triase: HasilTriase;
   ubah: { skala: Skala; alasan: string } | null;
+  /** isian "Kejadian" di open ticket */
+  uraian: string;
+  onUraian: (x: string) => void;
   onJawab: (q: string, p: string) => void;
   onHapus: (q: string) => void;
   onUbah: (u: { skala: Skala; alasan: string } | null) => void;
@@ -152,7 +157,7 @@ export default function LangkahTingkat({
           </div>
           <p className="mt-2 text-[15px] font-semibold text-slate-800">{ARTI_SKALA[skala]}</p>
           {triase.alasan.length === 0 && (
-            <p className="mt-1.5 text-[14px] text-slate-600">Dari jawaban penelepon tidak ada tanda bahaya.</p>
+            <p className="mt-1.5 text-[14px] text-slate-600">Dari jawaban di atas tidak ada tanda bahaya.</p>
           )}
           {triase.alasan.length > 0 && (
             <ul className="mt-2 space-y-0.5 text-[14px] text-slate-700">
@@ -200,6 +205,19 @@ export default function LangkahTingkat({
             </div>
           )}
         </div>
+      )}
+
+      {!q && (
+        <label className="block rounded-2xl border border-slate-200 bg-white p-3.5">
+          <span className="block text-[13px] font-semibold text-slate-900">Uraian kejadian di tiket</span>
+          <span className="block text-[12px] text-slate-600">Dibaca semua dinas. Tambahkan nama korban atau keadaan khusus bila disebut penelepon.</span>
+          <textarea
+            className="mt-2 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-[15px] leading-snug outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+            rows={3}
+            value={uraian}
+            onChange={(e) => onUraian(e.target.value)}
+          />
+        </label>
       )}
 
       {!q && (

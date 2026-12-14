@@ -68,7 +68,7 @@ export default function KunciBersama() {
             </div>
             <label className="flex items-center gap-3 rounded-2xl border border-slate-300 bg-white px-4 py-3 focus-within:border-blue-600 focus-within:ring-4 focus-within:ring-blue-100">
               <Ikon nama="cari" ukuran={19} className="text-slate-500" />
-              <input className="min-w-0 flex-1 bg-transparent text-[16px] outline-none" placeholder="Contoh: DPKP/LKB/1213/001, SBY-…, 112-…, atau nama kelurahan" value={cari} onChange={(e) => setCari(e.target.value)} aria-label="Cari nomor kejadian" />
+              <input className="min-w-0 flex-1 bg-transparent text-[16px] outline-none" placeholder="Contoh: DPKP/LKB/1213/001, SBY-…, D261213…, atau nama kelurahan" value={cari} onChange={(e) => setCari(e.target.value)} aria-label="Cari nomor kejadian" />
               {cari && (
                 <button onClick={() => setCari('')} aria-label="Hapus pencarian" className="rounded-full p-1 text-slate-500 hover:bg-slate-100">
                   <Ikon nama="tutup" ukuran={17} />
@@ -131,7 +131,7 @@ export default function KunciBersama() {
 
 /** Enam sistem berbeda terhubung ke satu ID kejadian. */
 function Diagram() {
-  const baris = [{ nama: 'Tiket CC112', contoh: '112-20261213-0001', warna: '#C8102E', ikon: 'telepon' as const }, ...SISTEM.map((s) => ({ nama: OPD[s.opd].singkat, contoh: s.contoh, warna: OPD[s.opd].warna, ikon: OPD[s.opd].ikon }))];
+  const baris = [{ nama: 'Tiket CC112', contoh: 'D2612135046000000', warna: '#C8102E', ikon: 'telepon' as const }, ...SISTEM.map((s) => ({ nama: OPD[s.opd].singkat, contoh: s.contoh, warna: OPD[s.opd].warna, ikon: OPD[s.opd].ikon }))];
   const T = 46; // tinggi satu baris
   const tinggi = baris.length * T;
   return (

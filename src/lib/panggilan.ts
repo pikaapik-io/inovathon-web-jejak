@@ -8,7 +8,6 @@ import { kelurahanDariTitik } from '../data';
 import type { EntriGazetteer, HasilGeocode } from '../types';
 import { selH3 } from './geo';
 import { KELOMPOK, nilaiTriase, type KelompokJenis, type Pilihan } from './triase';
-import { tanggalKunci } from './waktu';
 
 /** Sebaran jenis dari paparan CC112 2026 (dipetakan ke kelompok pertanyaan). */
 export const SEBARAN_CC112: [KelompokJenis, number][] = [
@@ -45,13 +44,6 @@ export function undi<T>(daftar: [T, number][], r: number): T {
 
 const pad = (n: number, w: number) => String(n).padStart(w, '0');
 
-/** Nomor tiket CC112 (CONTOH): 112-YYYYMMDD-NNNN, urut per hari. */
-export function nomorTiket(waktu: number, ada: Iterable<string>): string {
-  const awal = `112-${tanggalKunci(waktu)}-`;
-  let maks = 0;
-  for (const id of ada) if (id.startsWith(awal)) maks = Math.max(maks, Number(id.slice(awal.length)) || 0);
-  return awal + pad(maks + 1, 4);
-}
 
 /** Lokasi dari titik (koordinat) beserta kelurahan dan kecamatannya. Null bila di luar Surabaya. */
 export function lokasiDariTitik(lat: number, lng: number, cocok: string): HasilGeocode | null {
